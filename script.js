@@ -1443,6 +1443,11 @@ function initSanAndreasPauseMenu() {
 
   const photos = [
     'pics/gta_slide_1.png',
+    'pics/gta_slide_8.png',
+    'pics/gta_slide_9.png',
+    'pics/gta_slide_10.png',
+    'pics/gta_slide_11.png',
+    'pics/gta_slide_12.png',
     'pics/gta_slide_2.jpg',
     'pics/gta_slide_3.jpg',
     'pics/gta_slide_4.png',

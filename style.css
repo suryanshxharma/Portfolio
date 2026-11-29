@@ -2426,6 +2426,26 @@ html[data-theme="light"] .badge-emblem {
   background-image: linear-gradient(to bottom, rgba(13, 2, 33, 0.65), rgba(13, 2, 33, 0.85)), url('pics/gta_slide_7.jpg');
 }
 
+.gta-slide.slide-7 {
+  background-image: linear-gradient(to bottom, rgba(13, 2, 33, 0.65), rgba(13, 2, 33, 0.85)), url('pics/gta_slide_8.png');
+}
+
+.gta-slide.slide-8 {
+  background-image: linear-gradient(to bottom, rgba(13, 2, 33, 0.65), rgba(13, 2, 33, 0.85)), url('pics/gta_slide_9.png');
+}
+
+.gta-slide.slide-9 {
+  background-image: linear-gradient(to bottom, rgba(13, 2, 33, 0.65), rgba(13, 2, 33, 0.85)), url('pics/gta_slide_10.png');
+}
+
+.gta-slide.slide-10 {
+  background-image: linear-gradient(to bottom, rgba(13, 2, 33, 0.65), rgba(13, 2, 33, 0.85)), url('pics/gta_slide_11.png');
+}
+
+.gta-slide.slide-11 {
+  background-image: linear-gradient(to bottom, rgba(13, 2, 33, 0.65), rgba(13, 2, 33, 0.85)), url('pics/gta_slide_12.png');
+}
+
 .gta-slide.active {
   opacity: 1;
   transform: scale(1);
