@@ -967,6 +967,24 @@ html[data-theme="light"] .moon-icon { display: block; }
               var(--color-bg-subtle);
 }
 
+.bg-grad-lunar {
+  background: radial-gradient(circle at 25% 25%, oklch(35% 0.16 210 / 35%), transparent),
+              radial-gradient(circle at 80% 75%, oklch(30% 0.14 140 / 28%), transparent),
+              var(--color-bg-subtle);
+}
+
+.bg-grad-gameqa {
+  background: radial-gradient(circle at 25% 20%, oklch(35% 0.16 340 / 35%), transparent),
+              radial-gradient(circle at 80% 80%, oklch(30% 0.14 260 / 30%), transparent),
+              var(--color-bg-subtle);
+}
+
+.bg-grad-gamepad {
+  background: radial-gradient(circle at 25% 20%, oklch(35% 0.18 45 / 35%), transparent),
+              radial-gradient(circle at 80% 80%, oklch(30% 0.15 320 / 28%), transparent),
+              var(--color-bg-subtle);
+}
+
 /* ExamBro Visual Preview Card */
 .exambro-preview {
   display: flex;
@@ -3750,6 +3768,182 @@ html[data-mode="pro"] .mode-toggle-btn:hover {
   border-color: var(--gta-cyan);
   color: #ffffff;
   box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+/* New Project Card Mini-Interactives (Lunar Lander, GameQA AI, Gamepad AI) */
+.lunar-mini-interactive,
+.gameqa-mini-interactive,
+.gamepad-mini-interactive {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lunar-interactive-svg {
+  width: 100%;
+  height: 68px;
+  margin: 4px 0;
+  filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.3));
+}
+
+.lunar-policy-btn,
+.gameqa-persona-btn,
+.gamepad-stage-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lunar-policy-btn:hover,
+.lunar-policy-btn.active,
+.gameqa-persona-btn:hover,
+.gameqa-persona-btn.active,
+.gamepad-stage-btn:hover,
+.gamepad-stage-btn.active {
+  background: rgba(0, 240, 255, 0.2);
+  border-color: var(--gta-cyan);
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+.gameqa-status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 71, 87, 0.18);
+  color: #ff6b81;
+  border: 1px solid rgba(255, 71, 87, 0.45);
+}
+
+.gameqa-status-pill.pass {
+  background: rgba(46, 204, 113, 0.18);
+  color: #2ecc71;
+  border-color: rgba(46, 204, 113, 0.45);
+}
+
+.gameqa-telemetry-bar {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xs);
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #e2e8f0;
+  text-align: center;
+  margin: 6px 0;
+}
+
+.gamepad-progress-track {
+  width: 100%;
+  height: 12px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.gamepad-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff007f, #00f0ff, #2ecc71);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+/* Modal Interactive Demos (Lunar, GameQA, Gamepad) */
+.lunar-sim-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.lunar-sim-controls .custom-select {
+  flex: 1;
+  min-width: 180px;
+}
+
+.lunar-sim-canvas {
+  width: 100%;
+  height: 200px;
+  background: radial-gradient(circle at 50% 20%, #0d1528 0%, #050811 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.lunar-telemetry-grid,
+.gamepad-hud-readout {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.gamepad-hud-readout {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 12px;
+}
+
+.lunar-telemetry-grid .metric-item,
+.gamepad-hud-readout .metric-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 6px 8px;
+  text-align: center;
+}
+
+.lunar-telemetry-grid .m-label,
+.gamepad-hud-readout .m-label {
+  display: block;
+  font-size: 0.62rem;
+  color: var(--color-text-dim);
+  font-family: var(--font-mono);
+}
+
+.lunar-telemetry-grid .m-val,
+.gamepad-hud-readout .m-val {
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--color-primary);
+}
+
+.gamepad-operators-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gamepad-op-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.gamepad-op-toggle input[type="checkbox"] {
+  accent-color: var(--color-primary);
+  cursor: pointer;
 }
 
 /* ==========================================================================

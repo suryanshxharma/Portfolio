@@ -436,6 +436,24 @@
             <td>Competitive Gaming, Premiere Pro, SEO</td>
             <td>Scaled 10+ creator accounts driving 10,000+ organic views via psychological retention hooks and dynamic cuts.</td>
           </tr>
+          <tr>
+            <td class="code-font">MIS-006</td>
+            <td><strong>Lunar Lander RL Studio</strong></td>
+            <td>PPO, DQN, Gymnasium Box2D, FastAPI</td>
+            <td>Potential-based reward shaping eliminated specification gaming; achieved 264.93 ± 19.22 calm score (50/50 landings).</td>
+          </tr>
+          <tr>
+            <td class="code-font">MIS-007</td>
+            <td><strong>GameQA AI: Autonomous Playtesting</strong></td>
+            <td>Godot TCP Bridge, Multi-Persona Bots, CI/CD</td>
+            <td>Detects geometry softlocks, OOB void fallthroughs, and frame stutters with auto-exported 5s MP4 repro clips.</td>
+          </tr>
+          <tr>
+            <td class="code-font">MIS-008</td>
+            <td><strong>Gamepad AI: Speedrun RL Agent</strong></td>
+            <td>Episodic Memory, Warm-Start PPO, 60 FPS HUD</td>
+            <td>Self-improving SMB 1-1 agent smashing the sub-19s barrier in 1,136 frames (18.93s) via 4 speed operators.</td>
+          </tr>
         </tbody>
       </table>
 
@@ -1162,6 +1180,172 @@
                     </div>
                     <div class="project-links">
                       <button class="btn btn-sm btn-outline btn-dialog-trigger" data-dialog="dialog-exambro">Deep Dive & Demo</button>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Project 7: Lunar Lander RL -->
+                <article class="project-card scroll-reveal" id="proj-card-lunar">
+                  <div class="mission-dossier-header">
+                    <span class="dossier-badge">MISSION #07</span>
+                    <span class="dossier-status">CONFIDENTIAL // VERIFIED</span>
+                  </div>
+                  <div class="project-visual bg-grad-lunar interactive-preview-lunar">
+                    <div class="lunar-mini-interactive" id="lunar-mini-interactive">
+                      <div class="stock-live-metric-row">
+                        <span class="stock-ticker" id="lunar-card-mode">POLICY: FIXED SHAPING</span>
+                        <span class="stock-model-toggle" id="lunar-card-score">+264.93 (50/50)</span>
+                      </div>
+                      <svg viewBox="0 0 180 65" class="lunar-interactive-svg">
+                        <line x1="0" y1="58" x2="180" y2="58" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"></line>
+                        <rect x="74" y="55" width="32" height="4" rx="1" fill="#2ecc71"></rect>
+                        <path id="lunar-card-traj" d="M 30 8 Q 65 25 90 54" fill="none" stroke="#00f0ff" stroke-width="2" stroke-dasharray="3,3"></path>
+                        <g id="lunar-card-craft" transform="translate(90, 48)">
+                          <polygon points="0,-8 -6,4 6,4" fill="#ffcc00" stroke="#fff" stroke-width="1"></polygon>
+                          <line x1="-4" y1="4" x2="-7" y2="8" stroke="#fff" stroke-width="1.2"></line>
+                          <line x1="4" y1="4" x2="7" y2="8" stroke="#fff" stroke-width="1.2"></line>
+                        </g>
+                      </svg>
+                      <div class="stock-timeframe-selector">
+                        <button class="lunar-policy-btn active" data-policy="shaping">Shaped PPO</button>
+                        <button class="lunar-policy-btn" data-policy="hack">Reward Hack</button>
+                        <button class="lunar-policy-btn" data-policy="dqn">DQN</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-info">
+                    <div class="project-tags">
+                      <span class="tag">PPO / DQN</span>
+                      <span class="tag">Gymnasium Box2D</span>
+                      <span class="tag">Reward Shaping</span>
+                      <span class="tag">FastAPI</span>
+                    </div>
+                    <h3 class="project-name">Lunar Lander RL &amp; Specification Gaming Studio</h3>
+                    <p class="project-description">
+                      End-to-end Reinforcement Learning Mission Control Studio benchmarking PPO vs. DQN across multiple seeds, exposing hover reward-hacking failures, and solving them with potential-based shaping under wind perturbations.
+                    </p>
+                    <div class="project-stats-row">
+                      <div class="p-stat"><strong>264.93</strong> Calm Mean (50/50)</div>
+                      <div class="p-stat"><strong>50 Hz</strong> Live Physics Studio</div>
+                    </div>
+                    <div class="project-links">
+                      <button class="btn btn-sm btn-outline btn-dialog-trigger" data-dialog="dialog-lunar">Launch Sim &amp; Demo</button>
+                      <a href="https://github.com/suryanshxharma/lunar-lander" target="_blank" rel="noopener noreferrer"
+                        class="github-icon-link" aria-label="View Lunar Lander RL source code on GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path
+                            d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                          </path>
+                          <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Project 8: GameQA AI -->
+                <article class="project-card scroll-reveal" id="proj-card-gameqa">
+                  <div class="mission-dossier-header">
+                    <span class="dossier-badge">MISSION #08</span>
+                    <span class="dossier-status">CONFIDENTIAL // VERIFIED</span>
+                  </div>
+                  <div class="project-visual bg-grad-gameqa interactive-preview-gameqa">
+                    <div class="gameqa-mini-interactive" id="gameqa-mini-interactive">
+                      <div class="stock-live-metric-row">
+                        <span class="stock-ticker" id="gameqa-card-persona">BOT: BOUNDARY PROBER</span>
+                        <span class="gameqa-status-pill critical" id="gameqa-card-status">SOFTLOCK @ (412, 88)</span>
+                      </div>
+                      <div class="gameqa-telemetry-bar" id="gameqa-card-telemetry">
+                        <code>[TCP] vel=(0.00, 0.00) | fps=60 | exit_code=1</code>
+                      </div>
+                      <div class="stock-timeframe-selector">
+                        <button class="gameqa-persona-btn active" data-persona="boundary">Boundary</button>
+                        <button class="gameqa-persona-btn" data-persona="chaos">Chaos Fuzz</button>
+                        <button class="gameqa-persona-btn" data-persona="explore">Explorer</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-info">
+                    <div class="project-tags">
+                      <span class="tag">Godot TCP Bridge</span>
+                      <span class="tag">Autonomous Bots</span>
+                      <span class="tag">CI/CD Gate</span>
+                      <span class="tag">Video Repro</span>
+                    </div>
+                    <h3 class="project-name">GameQA AI: Autonomous Playtesting Platform</h3>
+                    <p class="project-description">
+                      Production-grade automated QA platform for Godot &amp; Unity builds. Multi-persona bots probe collision seams, catch geometry softlocks and OOB fallthroughs, and export 5s MP4 clips, Jira tickets, and HTML audit reports.
+                    </p>
+                    <div class="project-stats-row">
+                      <div class="p-stat"><strong>4 Bot</strong> QA Personas</div>
+                      <div class="p-stat"><strong>Exit Code 1</strong> CI/CD Quality Gate</div>
+                    </div>
+                    <div class="project-links">
+                      <button class="btn btn-sm btn-outline btn-dialog-trigger" data-dialog="dialog-gameqa">Run QA Audit &amp; Demo</button>
+                      <a href="https://github.com/suryanshxharma/gameqa-ai" target="_blank" rel="noopener noreferrer"
+                        class="github-icon-link" aria-label="View GameQA AI source code on GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path
+                            d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                          </path>
+                          <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Project 9: Gamepad AI -->
+                <article class="project-card scroll-reveal" id="proj-card-gamepad">
+                  <div class="mission-dossier-header">
+                    <span class="dossier-badge">MISSION #09</span>
+                    <span class="dossier-status">CONFIDENTIAL // VERIFIED</span>
+                  </div>
+                  <div class="project-visual bg-grad-gamepad interactive-preview-gamepad">
+                    <div class="gamepad-mini-interactive" id="gamepad-mini-interactive">
+                      <div class="stock-live-metric-row">
+                        <span class="stock-ticker" id="gamepad-card-stage">SMB 1-1 // SUB-19S RECORD</span>
+                        <span class="stock-model-toggle" id="gamepad-card-time">18.93s (1,136f)</span>
+                      </div>
+                      <div class="gamepad-progress-track">
+                        <div class="gamepad-progress-fill" id="gamepad-card-bar" style="width: 96%;"></div>
+                      </div>
+                      <div class="stock-timeframe-selector">
+                        <button class="gamepad-stage-btn" data-stage="human">Human</button>
+                        <button class="gamepad-stage-btn" data-stage="pruned">Pruned</button>
+                        <button class="gamepad-stage-btn active" data-stage="record">18.93s WR</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-info">
+                    <div class="project-tags">
+                      <span class="tag">Episodic Memory</span>
+                      <span class="tag">Warm-Start PPO</span>
+                      <span class="tag">NES Emulator</span>
+                      <span class="tag">Speedrun AI</span>
+                    </div>
+                    <h3 class="project-name">Gamepad AI: Self-Improving Speedrunner</h3>
+                    <p class="project-description">
+                      Autonomous AI game-playing framework combining zero-knowledge episodic mistake adaptation, warm-started PPO, and 4 speed optimization operators to shatter the Super Mario Bros 1-1 record in 1,136 frames (18.93s).
+                    </p>
+                    <div class="project-stats-row">
+                      <div class="p-stat"><strong>18.93s</strong> (1,136 Frames) Record</div>
+                      <div class="p-stat"><strong>60 FPS</strong> Live Telemetry HUD</div>
+                    </div>
+                    <div class="project-links">
+                      <button class="btn btn-sm btn-outline btn-dialog-trigger" data-dialog="dialog-gamepad">Optimize Run &amp; Demo</button>
+                      <a href="https://github.com/suryanshxharma/gamepad-ai" target="_blank" rel="noopener noreferrer"
+                        class="github-icon-link" aria-label="View Gamepad AI source code on GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path
+                            d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                          </path>
+                          <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                        </svg>
+                      </a>
                     </div>
                   </div>
                 </article>
@@ -2217,6 +2401,159 @@
               </div>
 
               <div class="quiz-explanation-box" id="exambro-quiz-feedback" style="display: none;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog 7: Lunar Lander RL -->
+  <dialog id="dialog-lunar" class="project-dialog">
+    <div class="dialog-content">
+      <button class="dialog-close-btn" aria-label="Close dialog" data-close="dialog-lunar">&times;</button>
+
+      <div class="dialog-body-layout">
+        <div class="dialog-info-section">
+          <h2>Lunar Lander RL &amp; Specification Gaming Studio</h2>
+          <div class="dialog-tags">
+            <span class="tag">PPO / DQN</span>
+            <span class="tag">Gymnasium Box2D</span>
+            <span class="tag">Reward Shaping</span>
+            <span class="tag">FastAPI + Canvas</span>
+          </div>
+
+          <p>
+            An end-to-end Reinforcement Learning studio built on <code>LunarLander-v3</code> (Box2D) and <code>stable-baselines3</code>, demonstrating how reward shaping accelerates convergence or induces specification gaming.
+          </p>
+
+          <h3>Key Findings &amp; Benchmark (50 Unseen Seeds, Wrapper OFF)</h3>
+          <ul>
+            <li><strong>Fixed Potential Shaping (Best)</strong>: Achieved <strong>264.93 &plusmn; 19.22</strong> calm score (<strong>50/50</strong> landed) and <strong>151.44</strong> under wind perturbations by telescoping &Phi;(s) differences to zero over hover loops.</li>
+            <li><strong>Reward Hacking Failure</strong>: Adding +1.0/frame mid-air hover bonus yielded <strong>+791.48</strong> shaped score but <strong>-122.79</strong> true score (0/50 landings, 50/50 timeouts).</li>
+            <li><strong>PPO vs. DQN</strong>: Multi-seed PPO (243.79 baseline) outperformed DQN (179.85, 21/50 landed) in stability and wind generalization.</li>
+          </ul>
+        </div>
+
+        <div class="dialog-demo-section">
+          <h3>Interactive Demo: 50 Hz Mission Control Sim</h3>
+          <p class="text-sm text-dim">Switch RL policies or enable wind turbulence, then launch a live simulated drop.</p>
+
+          <div class="demo-widget-box lunar-widget">
+            <div class="lunar-sim-controls">
+              <select id="lunar-sim-policy" class="custom-select" aria-label="Select RL Agent Policy">
+                <option value="shaping">PPO + Potential Shaping (264.93)</option>
+                <option value="hack">PPO + Reward Hacking (-122.79 True)</option>
+                <option value="wind">PPO + Wind Perturbation (151.44)</option>
+              </select>
+              <button class="btn btn-sm btn-primary" id="btn-lunar-launch">Launch Drop</button>
+            </div>
+            <canvas id="lunar-sim-canvas" width="380" height="200" class="lunar-sim-canvas"></canvas>
+            <div class="lunar-telemetry-grid">
+              <div class="metric-item"><span class="m-label">ALTITUDE (y)</span><span class="m-val" id="lunar-tel-alt">1.40</span></div>
+              <div class="metric-item"><span class="m-label">VEL (vy)</span><span class="m-val" id="lunar-tel-vy">0.00</span></div>
+              <div class="metric-item"><span class="m-label">TRUE SCORE</span><span class="m-val" id="lunar-tel-true">0.0</span></div>
+              <div class="metric-item"><span class="m-label">STATUS</span><span class="m-val" id="lunar-tel-status">READY</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog 8: GameQA AI -->
+  <dialog id="dialog-gameqa" class="project-dialog">
+    <div class="dialog-content">
+      <button class="dialog-close-btn" aria-label="Close dialog" data-close="dialog-gameqa">&times;</button>
+
+      <div class="dialog-body-layout">
+        <div class="dialog-info-section">
+          <h2>GameQA AI: Autonomous Playtesting Platform</h2>
+          <div class="dialog-tags">
+            <span class="tag">Godot TCP Bridge</span>
+            <span class="tag">Multi-Persona Bots</span>
+            <span class="tag">Spatial Clustering</span>
+            <span class="tag">CI/CD Quality Gate</span>
+          </div>
+
+          <p>
+            Automated playtesting and QA platform for game studios. Runs autonomous bots over a zero-lag TCP telemetry bridge to catch geometry softlocks, OOB void fallthroughs, and frame-pacing stutters before release.
+          </p>
+
+          <h3>Architecture &amp; Capabilities</h3>
+          <ul>
+            <li><strong>Direct Engine Bridge</strong>: Captures internal coordinates, velocity vectors, and collision normals via <code>gameqa_bridge.gd</code>.</li>
+            <li><strong>4 Autonomous Personas</strong>: Progressive Exploration, Collision Boundary Probing, Chaos Fuzzing, and Autonomous Recovery Vault.</li>
+            <li><strong>Auto-Exported Evidence</strong>: Generates 5-second MP4 repro clips, HD coordinate screenshots, Jira/GitHub tickets, and dark-mode HTML audit reports.</li>
+            <li><strong>CI/CD Gate</strong>: Exits with <code>code 1</code> on critical blockers to halt defective builds automatically.</li>
+          </ul>
+        </div>
+
+        <div class="dialog-demo-section">
+          <h3>Interactive Demo: Autonomous QA Audit</h3>
+          <p class="text-sm text-dim">Choose a bot persona and run a simulated Godot build audit with auto-ticket generation.</p>
+
+          <div class="demo-widget-box gameqa-widget">
+            <div class="lunar-sim-controls">
+              <select id="gameqa-sim-persona" class="custom-select" aria-label="Select QA Bot Persona">
+                <option value="boundary">Collision Boundary Prober</option>
+                <option value="chaos">Chaos Fuzzer (Race Conditions)</option>
+                <option value="explore">Progressive Exploration</option>
+              </select>
+              <button class="btn btn-sm btn-primary" id="btn-run-gameqa-audit">Run QA Audit</button>
+            </div>
+            <div class="agent-simulation-console" id="gameqa-console-logs">
+              <p class="console-placeholder">[TCP Bridge Ready on :9050. Click Run QA Audit to probe build...]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog 9: Gamepad AI -->
+  <dialog id="dialog-gamepad" class="project-dialog">
+    <div class="dialog-content">
+      <button class="dialog-close-btn" aria-label="Close dialog" data-close="dialog-gamepad">&times;</button>
+
+      <div class="dialog-body-layout">
+        <div class="dialog-info-section">
+          <h2>Gamepad AI: Self-Improving Speedrunning Agent</h2>
+          <div class="dialog-tags">
+            <span class="tag">Episodic Memory</span>
+            <span class="tag">Warm-Start PPO</span>
+            <span class="tag">Speedrun Optimizer</span>
+            <span class="tag">60 FPS HUD</span>
+          </div>
+
+          <p>
+            Autonomous game-playing framework combining zero-knowledge episodic mistake learning, warm-started PPO reinforcement learning, and multi-strategy speedrun optimization across NES/SNES emulators and Godot.
+          </p>
+
+          <h3>4 Autonomous Speed Optimization Operators</h3>
+          <ul>
+            <li><strong>Airtime Pruning</strong>: Eliminates redundant mid-air hops to sustain max ground sprint (3.0 px/frame).</li>
+            <li><strong>Jump Arc Tightening</strong>: Trims flight durations to restore ground acceleration earlier.</li>
+            <li><strong>Late Takeoff Nudging</strong>: Shifts jump takeoffs closer to hazards to minimize airborne distance.</li>
+            <li><strong>Low Flagpole Trigger</strong>: Targets the flagpole base block to skip the 1.5s slide delay &mdash; achieving <strong>18.93s (1,136 frames)</strong> on SMB 1-1.</li>
+          </ul>
+        </div>
+
+        <div class="dialog-demo-section">
+          <h3>Interactive Demo: Speedrun Operator Lab</h3>
+          <p class="text-sm text-dim">Toggle optimization operators to see live frame-count &amp; clear-time improvements on SMB 1-1.</p>
+
+          <div class="demo-widget-box gamepad-widget">
+            <div class="gamepad-operators-list">
+              <label class="gamepad-op-toggle"><input type="checkbox" class="gamepad-op-cb" data-frames="2883" checked> Calibrated B-Dash &amp; Episodic Memory (-2,883f)</label>
+              <label class="gamepad-op-toggle"><input type="checkbox" class="gamepad-op-cb" data-frames="40" checked> Airtime Hop Pruning (-40f)</label>
+              <label class="gamepad-op-toggle"><input type="checkbox" class="gamepad-op-cb" data-frames="9" checked> Jump Arc Tightening &amp; Late Takeoff (-9f)</label>
+              <label class="gamepad-op-toggle"><input type="checkbox" class="gamepad-op-cb" data-frames="0" id="gamepad-op-flagpole" checked> Low Flagpole Base Grab (-1.5s slide)</label>
+            </div>
+            <div class="gamepad-hud-readout">
+              <div class="metric-item"><span class="m-label">FRAMES</span><span class="m-val" id="gamepad-demo-frames">1,136</span></div>
+              <div class="metric-item"><span class="m-label">CLEAR TIME</span><span class="m-val" id="gamepad-demo-time">18.93s</span></div>
+              <div class="metric-item"><span class="m-label">VS HUMAN (67.8s)</span><span class="m-val" id="gamepad-demo-gain">+48.87s</span></div>
             </div>
           </div>
         </div>

@@ -193,7 +193,10 @@ function initTerminal() {
       <p>4. <span class="cmd-text">billflow-wa</span>     - Free Digital receipts UPI invoice redirect tool with background cash chimes.</p>
       <p>5. <span class="cmd-text">zen-study-timer</span> - Ambient study timer with React 19, Supabase sync & Razorpay Pro SaaS.</p>
       <p>6. <span class="cmd-text">exambro</span>         - AI exam prep copilot with adaptive quiz generation & weakness analytics.</p>
-      <p class="text-dim">Type any project name (e.g. <span class="cmd-text">exambro</span>) to drill down directly.</p>
+      <p>7. <span class="cmd-text">lunar-lander</span>    - PPO/DQN Rocket RL studio solving specification gaming (264.93 calm score).</p>
+      <p>8. <span class="cmd-text">gameqa-ai</span>       - Autonomous Godot/Unity playtesting bots, softlock detection & CI/CD gate.</p>
+      <p>9. <span class="cmd-text">gamepad-ai</span>      - Self-improving NES speedrun & PPO agent (18.93s / 1,136f SMB 1-1 record).</p>
+      <p class="text-dim">Type any project name (e.g. <span class="cmd-text">lunar-lander</span>) to drill down directly.</p>
     `,
     skills: () => `
       <p class="output-success">🛠️ Technical Stack:</p>
@@ -252,6 +255,21 @@ function initTerminal() {
       <p>🎓 ExamBro: AI Exam Prep & Study Copilot:</p>
       <p>Converts lecture notes & syllabus slides into adaptive practice quizzes and flashcard decks.</p>
       <p>Generates real-time topic weakness heatmaps and step-by-step AI answer explanations.</p>
+    `,
+    'lunar-lander': () => `
+      <p class="output-success">🚀 Lunar Lander RL — Reward Shaping & Specification Gaming Studio:</p>
+      <p>Benchmarks PPO vs. DQN on Gymnasium LunarLander-v3 (Box2D) across multiple random seeds.</p>
+      <p>Potential-based shaping achieved 264.93 ± 19.22 (50/50 landings) and eliminated hover reward hacking.</p>
+    `,
+    'gameqa-ai': () => `
+      <p class="output-success">🛡️ GameQA AI — Autonomous Playtesting Platform:</p>
+      <p>Direct Godot TCP bridge + 4 autonomous QA personas probing seams, softlocks, and OOB voids.</p>
+      <p>Exports 5s MP4 repro clips, Jira tickets, HTML dashboards, and exits with code 1 in CI/CD.</p>
+    `,
+    'gamepad-ai': () => `
+      <p class="output-success">🎮 Gamepad AI — Self-Improving Speedrunner & RL Agent:</p>
+      <p>Episodic mistake-learning + warm-started PPO + 4 autonomous speed optimization operators.</p>
+      <p>Smashed SMB 1-1 clear time down to 18.93s (1,136 frames) with live 60 FPS telemetry HUD.</p>
     `,
     'wanted': () => {
       addReputationStar();
@@ -581,6 +599,15 @@ function initDemos() {
 
   /* --- 6. ExamBro Demo Widget --- */
   initExamBroDemo();
+
+  /* --- 7. Lunar Lander RL 50 Hz Sim Widget --- */
+  initLunarSimDemo();
+
+  /* --- 8. GameQA AI Audit Console Widget --- */
+  initGameQADemo();
+
+  /* --- 9. Gamepad AI Speedrun Optimizer Widget --- */
+  initGamepadDemo();
 }
 
 function initZenTimerDemo() {
@@ -692,6 +719,249 @@ function initExamBroDemo() {
       }
     });
   });
+}
+
+function initLunarSimDemo() {
+  const canvas = document.getElementById('lunar-sim-canvas');
+  const launchBtn = document.getElementById('btn-lunar-launch');
+  const policySelect = document.getElementById('lunar-sim-policy');
+  const altEl = document.getElementById('lunar-tel-alt');
+  const vyEl = document.getElementById('lunar-tel-vy');
+  const scoreEl = document.getElementById('lunar-tel-true');
+  const statusEl = document.getElementById('lunar-tel-status');
+  if (!canvas || !launchBtn || !policySelect) return;
+
+  const ctx = canvas.getContext('2d');
+  let animId = null;
+
+  function drawScene(x, y, angle, thrusting, windArrow) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Stars
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    for (let i = 0; i < 18; i++) {
+      ctx.fillRect((i * 73) % canvas.width, (i * 41) % 130, 1.5, 1.5);
+    }
+
+    // Terrain & Helipad
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, 180);
+    ctx.lineTo(130, 175);
+    ctx.lineTo(145, 182);
+    ctx.lineTo(235, 182);
+    ctx.lineTo(250, 174);
+    ctx.lineTo(canvas.width, 180);
+    ctx.stroke();
+
+    // Helipad flags
+    ctx.fillStyle = '#2ecc71';
+    ctx.fillRect(150, 178, 80, 4);
+    ctx.fillStyle = '#ffcc00';
+    ctx.fillRect(148, 162, 2, 16);
+    ctx.fillRect(230, 162, 2, 16);
+
+    if (windArrow) {
+      ctx.fillStyle = '#00f0ff';
+      ctx.font = '11px monospace';
+      ctx.fillText('WIND >> 15.0', 12, 20);
+    }
+
+    // Lander
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+
+    if (thrusting) {
+      ctx.fillStyle = '#ff6b35';
+      ctx.beginPath();
+      ctx.moveTo(-5, 8);
+      ctx.lineTo(0, 22 + Math.random() * 6);
+      ctx.lineTo(5, 8);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    ctx.fillStyle = '#e2e8f0';
+    ctx.beginPath();
+    ctx.moveTo(0, -12);
+    ctx.lineTo(-9, 8);
+    ctx.lineTo(9, 8);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = '#00f0ff';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(-7, 8);
+    ctx.lineTo(-11, 14);
+    ctx.moveTo(7, 8);
+    ctx.lineTo(11, 14);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  drawScene(190, 32, 0, false, false);
+
+  launchBtn.addEventListener('click', () => {
+    if (animId) cancelAnimationFrame(animId);
+    const mode = policySelect.value;
+    let x = 135;
+    let y = 26;
+    let vx = mode === 'wind' ? 0.55 : 0.35;
+    let vy = 0.2;
+    let angle = -0.08;
+    let frame = 0;
+    let score = 0;
+    if (statusEl) statusEl.textContent = 'DESCENDING';
+
+    function step() {
+      frame++;
+      const targetX = 190;
+      let thrust = false;
+
+      if (mode === 'hack') {
+        // Specification gaming: hover indefinitely mid-air
+        if (y > 92) {
+          vy -= 0.11;
+          thrust = true;
+        } else {
+          vy += 0.04;
+        }
+        vx += (targetX - x) * 0.002 - vx * 0.08;
+        angle = -vx * 0.04;
+        score -= 0.6; // True score drops while shaped hover score rises
+        if (frame > 200) {
+          if (statusEl) statusEl.textContent = 'TIMEOUT (-122.8)';
+          drawScene(x, y, angle, false, false);
+          return;
+        }
+      } else {
+        // Potential shaping / wind landing
+        const windDrift = mode === 'wind' ? Math.sin(frame * 0.12) * 0.045 : 0;
+        vx += (targetX - x) * 0.0035 - vx * 0.06 + windDrift;
+        if (y < 145 && vy > 0.7) {
+          vy -= 0.075;
+          thrust = true;
+        } else if (y >= 145 && vy > 0.35) {
+          vy -= 0.095;
+          thrust = true;
+        } else {
+          vy += 0.035;
+        }
+        angle = -vx * 0.05;
+        score = Math.min(mode === 'wind' ? 151.4 : 264.9, score + (thrust ? 1.8 : 2.3));
+      }
+
+      x += vx;
+      y += vy;
+
+      const normAlt = Math.max(0, ((168 - y) / 142) * 1.4).toFixed(2);
+      if (altEl) altEl.textContent = normAlt;
+      if (vyEl) vyEl.textContent = (-vy).toFixed(2);
+      if (scoreEl) scoreEl.textContent = score.toFixed(1);
+
+      if (y >= 168) {
+        y = 168;
+        angle = 0;
+        drawScene(x, y, angle, false, mode === 'wind');
+        if (statusEl) statusEl.textContent = mode === 'wind' ? 'LANDED (WIND)' : 'LANDED (SOLVED)';
+        playAmbientTone(520, 0.25);
+        return;
+      }
+
+      drawScene(x, y, angle, thrust, mode === 'wind');
+      animId = requestAnimationFrame(step);
+    }
+
+    step();
+  });
+}
+
+function initGameQADemo() {
+  const runBtn = document.getElementById('btn-run-gameqa-audit');
+  const personaSelect = document.getElementById('gameqa-sim-persona');
+  const consoleLogs = document.getElementById('gameqa-console-logs');
+  if (!runBtn || !personaSelect || !consoleLogs) return;
+
+  runBtn.addEventListener('click', () => {
+    const persona = personaSelect.value;
+    runBtn.disabled = true;
+    runBtn.textContent = 'Auditing Build...';
+    consoleLogs.innerHTML = '';
+
+    const scripts = {
+      boundary: [
+        { text: '> [TCP :9050] Connected to Godot 4.x gameqa_bridge.gd', delay: 200 },
+        { text: '> Spawning Bot: Collision Boundary Prober (300 steps)', delay: 450 },
+        { text: 'WARNING: Player velocity=(0.00, 0.00) despite Right+Jump input @ (412, 88)', delay: 650, cls: 'log-warn' },
+        { text: 'CRITICAL [SOFTLOCK]: Geometry seam trap clustered (radius 12px)', delay: 600, cls: 'log-warn' },
+        { text: '> Exported: repro_softlock_412_88.mp4 (5.0s) + Jira Ticket #GQA-104', delay: 500, cls: 'log-success' },
+        { text: '> CI/CD Quality Gate: EXIT CODE 1 (1 Critical Blocker Halted)', delay: 400, cls: 'log-warn' }
+      ],
+      chaos: [
+        { text: '> [TCP :9050] Connected to Godot 4.x gameqa_bridge.gd', delay: 200 },
+        { text: '> Spawning Bot: Chaos Fuzzer (rapid input permutation)', delay: 450 },
+        { text: 'CRITICAL [OOB VOID]: Negative-space fallthrough at y=-1420 (x=894)', delay: 700, cls: 'log-warn' },
+        { text: '> Exported: repro_oob_894.mp4 + HTML Audit Dashboard', delay: 500, cls: 'log-success' },
+        { text: '> CI/CD Quality Gate: EXIT CODE 1 (OOB Blocker Detected)', delay: 400, cls: 'log-warn' }
+      ],
+      explore: [
+        { text: '> [TCP :9050] Connected to Godot 4.x gameqa_bridge.gd', delay: 200 },
+        { text: '> Spawning Bot: Progressive Exploration (500 steps)', delay: 450 },
+        { text: 'TELEMETRY: Avg 60.0 FPS | 0 Softlocks | 0 OOB Fallthroughs', delay: 650, cls: 'log-success' },
+        { text: '> Exported: reports/audit_dashboard.html (Coverage: 94.2%)', delay: 500, cls: 'log-success' },
+        { text: '> CI/CD Quality Gate: EXIT CODE 0 (Build Cleared)', delay: 400, cls: 'log-success' }
+      ]
+    };
+
+    const steps = scripts[persona] || scripts.boundary;
+    let totalDelay = 0;
+    steps.forEach((step, idx) => {
+      totalDelay += step.delay;
+      setTimeout(() => {
+        const p = document.createElement('p');
+        p.textContent = step.text;
+        if (step.cls) p.className = step.cls;
+        consoleLogs.appendChild(p);
+        consoleLogs.scrollTop = consoleLogs.scrollHeight;
+        if (idx === steps.length - 1) {
+          runBtn.disabled = false;
+          runBtn.textContent = 'Run QA Audit';
+          playGTAMenuClickSound();
+        }
+      }, totalDelay);
+    });
+  });
+}
+
+function initGamepadDemo() {
+  const checkboxes = document.querySelectorAll('.gamepad-op-cb');
+  const framesEl = document.getElementById('gamepad-demo-frames');
+  const timeEl = document.getElementById('gamepad-demo-time');
+  const gainEl = document.getElementById('gamepad-demo-gain');
+  const flagpoleCb = document.getElementById('gamepad-op-flagpole');
+  if (!checkboxes.length || !framesEl || !timeEl || !gainEl) return;
+
+  function recalc() {
+    let frames = 4068; // Human baseline
+    checkboxes.forEach(cb => {
+      if (cb.checked) {
+        frames -= parseInt(cb.getAttribute('data-frames') || '0', 10);
+      }
+    });
+    const flagpoleSavedSec = flagpoleCb && flagpoleCb.checked ? 0 : 1.5;
+    const totalSec = (frames / 60) + flagpoleSavedSec;
+    const gain = Math.max(0, 67.8 - totalSec);
+
+    framesEl.textContent = frames.toLocaleString();
+    timeEl.textContent = `${totalSec.toFixed(2)}s`;
+    gainEl.textContent = `+${gain.toFixed(2)}s`;
+    playGTAMenuClickSound();
+  }
+
+  checkboxes.forEach(cb => cb.addEventListener('change', recalc));
 }
 
 // Cash register synthesizer via Web Audio API
@@ -1904,6 +2174,86 @@ function initProjectCardMiniDemos() {
       hoverDot.setAttribute('cy', targetY);
     });
   }
+
+  // 3. Lunar Lander RL Card Policy Toggle
+  const lunarBtns = document.querySelectorAll('.lunar-policy-btn');
+  const lunarMode = document.getElementById('lunar-card-mode');
+  const lunarScore = document.getElementById('lunar-card-score');
+  const lunarTraj = document.getElementById('lunar-card-traj');
+  const lunarCraft = document.getElementById('lunar-card-craft');
+  const lunarPresets = {
+    shaping: { mode: 'POLICY: FIXED SHAPING', score: '+264.93 (50/50)', path: 'M 30 8 Q 65 25 90 54', tx: 'translate(90, 48)', color: '#2ecc71' },
+    hack: { mode: 'POLICY: REWARD HACK', score: '-122.79 (0/50)', path: 'M 30 8 Q 60 32 135 28', tx: 'translate(135, 28)', color: '#ff007f' },
+    dqn: { mode: 'POLICY: DQN BENCH', score: '+179.85 (21/50)', path: 'M 30 8 Q 85 38 112 52', tx: 'translate(112, 46)', color: '#00f0ff' }
+  };
+  lunarBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      lunarBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = lunarPresets[btn.getAttribute('data-policy')];
+      if (p) {
+        if (lunarMode) lunarMode.textContent = p.mode;
+        if (lunarScore) { lunarScore.textContent = p.score; lunarScore.style.color = p.color; }
+        if (lunarTraj) { lunarTraj.setAttribute('d', p.path); lunarTraj.setAttribute('stroke', p.color); }
+        if (lunarCraft) lunarCraft.setAttribute('transform', p.tx);
+        playGTAMenuClickSound();
+      }
+    });
+  });
+
+  // 4. GameQA AI Card Persona Switcher
+  const qaBtns = document.querySelectorAll('.gameqa-persona-btn');
+  const qaPersona = document.getElementById('gameqa-card-persona');
+  const qaStatus = document.getElementById('gameqa-card-status');
+  const qaTelemetry = document.getElementById('gameqa-card-telemetry');
+  const qaPresets = {
+    boundary: { label: 'BOT: BOUNDARY PROBER', status: 'SOFTLOCK @ (412, 88)', pass: false, log: '[TCP] vel=(0.00, 0.00) | fps=60 | exit_code=1' },
+    chaos: { label: 'BOT: CHAOS FUZZER', status: 'OOB VOID @ (894, -1420)', pass: false, log: '[TCP] collision=FALSE | clip=repro_oob.mp4' },
+    explore: { label: 'BOT: EXPLORER', status: 'BUILD CLEARED (94%)', pass: true, log: '[TCP] fps=60.0 | softlocks=0 | exit_code=0' }
+  };
+  qaBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      qaBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const q = qaPresets[btn.getAttribute('data-persona')];
+      if (q) {
+        if (qaPersona) qaPersona.textContent = q.label;
+        if (qaStatus) {
+          qaStatus.textContent = q.status;
+          qaStatus.className = q.pass ? 'gameqa-status-pill pass' : 'gameqa-status-pill critical';
+        }
+        if (qaTelemetry) qaTelemetry.innerHTML = `<code>${q.log}</code>`;
+        playGTAMenuClickSound();
+      }
+    });
+  });
+
+  // 5. Gamepad AI Card Stage Switcher
+  const gpBtns = document.querySelectorAll('.gamepad-stage-btn');
+  const gpStage = document.getElementById('gamepad-card-stage');
+  const gpTime = document.getElementById('gamepad-card-time');
+  const gpBar = document.getElementById('gamepad-card-bar');
+  const gpPresets = {
+    human: { stage: 'SMB 1-1 // HUMAN BASELINE', time: '67.80s (4,068f)', width: '28%' },
+    pruned: { stage: 'SMB 1-1 // PRUNED HOPS', time: '19.08s (1,145f)', width: '84%' },
+    record: { stage: 'SMB 1-1 // SUB-19S RECORD', time: '18.93s (1,136f)', width: '96%' }
+  };
+  gpBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      gpBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const g = gpPresets[btn.getAttribute('data-stage')];
+      if (g) {
+        if (gpStage) gpStage.textContent = g.stage;
+        if (gpTime) gpTime.textContent = g.time;
+        if (gpBar) gpBar.style.width = g.width;
+        playGTAMenuClickSound();
+      }
+    });
+  });
 }
 
 /* ==========================================================================
