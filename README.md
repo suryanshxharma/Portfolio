@@ -1,55 +1,90 @@
-# Suryansh Sharma — Portfolio V2
+# Suryansh Sharma · Portfolio
 
-**Live URL:** `https://suryanshxharma.vercel.app/`
-**Role:** AI/ML Engineer | Applied AI Researcher (`@suryanshxharma`)
+**AI/ML Engineer & Technical Growth Builder**
 
-## Overview
+I build AI systems and automate workflows for engineering teams and founders. I also work with creators on video editing, storytelling and distribution. This portfolio brings those projects together with interactive demos, research notes and a playable arcade mode.
 
-A dual-mode engineering, academic research, and interactive retro-arcade portfolio built with vanilla HTML5, CSS3, and ES6+ JavaScript:
+[Live portfolio](https://suryanshxharma.vercel.app/) · [Projects](https://suryanshxharma.vercel.app/projects) · [Research](https://suryanshxharma.vercel.app/research) · [Writing](https://suryanshxharma.vercel.app/blog) · [Résumé](https://suryanshxharma.vercel.app/Suryansh_Sharma_Resume.pdf) · [Contact](https://suryanshxharma.vercel.app/contact)
 
-- **Professional Engineering Mode (Default):** Clean obsidian/emerald/crimson UI featuring a live procedural 3D Glyph Rose (`setupGlyphRoseScene`), category-filtered projects, evidence-based skills, and opt-in generative Web Audio.
-- **Academic & Research Portfolio (`/research`):** Structured studies covering Hybrid ResNet-50 + ViT XAI, Potential-Based Reward Shaping (LunarLander-v3), and Engine-Telemetry Game QA.
-- **Engineering Case Studies (`/projects/:slug`):** Shareable architecture, implementation, evaluation, and reproducibility breakdowns for all 9 projects.
-- **Technical Writing (`/blog`):** Reusable engineering notes linked to repository codebases.
-- **GTA Interactive Experience (`/arcade`):** Preserved Vice City / San Andreas mode with loading slides, 6-star wanted meter, radio tuner, pause menu, cheat codes, terminal CLI, and printable police dossier.
+[![Professional homepage with a rose made of animated characters](docs/professional.jpg)](https://suryanshxharma.vercel.app/)
 
-## Project Structure
+## Explore the projects
 
-```text
-portfolio/
-├── index.html                    # Main document, 9 project cards/dialogs, GTA overlays, SEO JSON-LD
-├── style.css                     # Dual-mode design tokens, Pro/Arcade themes, A11y & reduced-motion
-├── script.js                     # Mode switching, terminal CLI, 9 demos, 3D Glyph Rose, Web Audio
-├── src/
-│   ├── data/portfolio-data.js    # Shared detail data
-│   └── core/router.js            # History API client-side router for clean URLs
-├── tests/
-│   └── portfolio-v2.test.mjs     # Automated Node.js verification suite
-├── vercel.json                   # Clean-URL rewrites & security/cache headers
-├── sitemap.xml / robots.txt      # SEO metadata
-├── Suryansh_Sharma_Resume.pdf    # Resume asset
-├── PORTFOLIO_AUDIT.md            # Phase 0 audit & feature inventory
-├── CONTENT_VERIFICATION.md       # Metric verification & owner checklist
-├── ARCHITECTURE.md               # System architecture & Mermaid diagram
-├── TEST_REPORT.md                # Automated test results & known limitations
-├── CHANGELOG.md                  # Preserved, added, and fixed items
-└── MAINTENANCE.md                # Content & deployment update guide
-```
+Each case study covers the problem, architecture, evaluation and limitations. Choose **Launch Interactive Demo** to try it. The demos run in the browser and use simulations or recorded results where a full model or game engine would otherwise be required.
 
-## Local Development & Testing
+| Case study | What to try |
+| --- | --- |
+| [Explainable Crop Disease Detection](https://suryanshxharma.vercel.app/projects/crop-disease-detection) | Reveal the Grad-CAM heatmap and vary the number of dropout passes. |
+| [Lunar Lander RL Studio](https://suryanshxharma.vercel.app/projects/lunar-lander-rl) | Compare a policy rewarded for hovering with one trained to land. |
+| [GameQA AI](https://suryanshxharma.vercel.app/projects/gameqa-ai) | Pick a testing persona and inspect a simulated game audit. |
+| [Gamepad AI](https://suryanshxharma.vercel.app/projects/gamepad-ai) | Toggle movement optimizations to see how they affect frame count and clear time. |
+| [Stock Price Prediction](https://suryanshxharma.vercel.app/projects/stock-price-prediction) | Compare GRU and LSTM price errors with directional accuracy. |
+| [Typewise AI Growth Agent](https://suryanshxharma.vercel.app/projects/typewise-growth-agent) | Follow a simulated lead from discovery to an outreach draft. |
+| [ExamBro AI Copilot](https://suryanshxharma.vercel.app/projects/exambro-copilot) | Answer a practice question and review the explanation. |
+| [BillFlow WA](https://suryanshxharma.vercel.app/projects/billflow-wa) | Enter an amount and generate a sample UPI receipt. |
+| [Zen Study Suite](https://suryanshxharma.vercel.app/projects/zen-study-suite) | Start a focus timer and try the ambient sound controls. |
 
-```bash
-# Serve locally
+## Try the two modes
+
+**Professional** opens by default for first-time visitors. Filter projects by category and technology, or select **Sound** and **Bloom** to hear the rose form. The rose uses a 3D projection rendered on a 2D canvas. Its soundscape is generated with the Web Audio API.
+
+**[Arcade](https://suryanshxharma.vercel.app/arcade)** turns the same projects into missions. Select **Enter GTA Experience** on the homepage for the eight-second intro with sound. Flash FM fades in beneath the opening sting and continues at a lower volume. The radio dial switches between four original instrumental tracks, from synthwave to hard rock and West Coast hip-hop. Closing the dial keeps the music playing. Returning to Professional stops it.
+
+[![Arcade homepage with palm trees, a six-star reputation meter and radio controls](docs/arcade.jpg)](https://suryanshxharma.vercel.app/arcade)
+
+| Control | Action |
+| --- | --- |
+| Shift + P | Switch modes without replaying the intro. |
+| Esc | Skip the intro, dismiss the active dialog or toggle the arcade pause menu. |
+| [Terminal](https://suryanshxharma.vercel.app/terminal) | Try `help`, `projects`, `open lunar-lander-rl`, `research` or `dossier`. |
+| ↑ / ↓ and Tab | Recall previous terminal commands and complete a partial command. |
+
+Both modes use a dark color scheme and respect reduced-motion preferences. Mode and accent preferences are stored locally when browser storage is available.
+
+## Run locally
+
+Use Node.js 22 or newer. The site uses plain HTML, CSS and JavaScript. No build step, API keys or runtime packages are required.
+
+```sh
+git clone https://github.com/suryanshxharma/Portfolio.git
+cd Portfolio
 node preview.mjs
-
-# Run automated tests
-node --test tests/portfolio-v2.test.mjs
 ```
 
-## Deployment
+Open [localhost](http://127.0.0.1:3000/). The preview server reads the path rewrites from `vercel.json` and supports byte-range requests for audio. Use the server so nested URLs and root-relative assets resolve correctly.
 
-Configured for zero-build static deployment on Vercel via `vercel.json`. Per project guidelines, do not deploy to production without explicit owner authorization.
+## Test and deploy
 
-Open http://127.0.0.1:3000 with Node 22+ running the preview. The server applies the same route patterns as Vercel. Direct file opening cannot resolve root-relative paths. There is no compile step or runtime dependency install. Run `node --test` before publishing. Optional browser smoke tests use Chrome and Playwright Core as described in TEST_REPORT.md.
+Run the source, route and asset checks from the repository root.
 
-Use MAINTENANCE.md to update content. Keep the source assets alongside their WebP copies. To publish after approval, run `vercel` for a preview in the linked project, check a nested URL and the PDF, then use `vercel --prod` for production. No environment variables or build command are required.
+```sh
+node --test
+```
+
+For the optional browser checks, keep the preview running on port 3000 and open a second terminal. The suite uses an installed copy of Google Chrome.
+
+```sh
+npm install --no-save --package-lock=false playwright-core
+node checks/browser.cjs
+```
+
+Vercel deploys the linked GitHub repository from `main`. The [routing configuration](vercel.json) serves `index.html` for portfolio routes. After a release, refresh a [nested case study](https://suryanshxharma.vercel.app/projects/lunar-lander-rl) directly and check audio playback in Arcade.
+
+## Maintain the portfolio
+
+| File | Responsibility |
+| --- | --- |
+| [index.html](index.html) | Homepage sections, project cards, demo dialogs and metadata |
+| [style.css](style.css) | Layout, responsive controls, animation and mode styling |
+| [script.js](script.js) | Terminal, demos, arcade state, radio and procedural rose |
+| [src/data/portfolio-data.js](src/data/portfolio-data.js) | Project details, research studies, engineering notes and skills |
+| [src/core/router.js](src/core/router.js) | History navigation and detail views |
+| [audio/](audio/) and [pics/](pics/) | Local music, sound effects, artwork and WebP derivatives |
+
+For content changes, update the shared data and the corresponding card, dialog and terminal copy. Add new routes to the [sitemap](sitemap.xml). The [maintenance guide](MAINTENANCE.md) covers new projects, notes and audio.
+
+[Architecture](ARCHITECTURE.md) · [Test report](TEST_REPORT.md) · [Content verification](CONTENT_VERIFICATION.md) · [Changelog](CHANGELOG.md)
+
+## Work with me
+
+For engineering roles, freelance projects or collaborations, [email me](mailto:suryanshxharma@gmail.com) or [connect on LinkedIn](https://linkedin.com/in/suryanshxharma).
