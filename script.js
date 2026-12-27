@@ -15,14 +15,13 @@ window.addEventListener('pageshow', (event) => {
 
 document.addEventListener('DOMContentLoaded', () => {
   window.scrollTo(0, 0);
-  initTheme();
   initMobileMenu();
   initTerminal();
   initProjectDialogs();
   initDemos();
-  initScrollFallback();
+
   initContactForm();
-  initGTALoadingScreen();
+
   initGTAWantedHUD();
   initGTARadioStation();
   initGTAScrollBackground();
@@ -38,43 +37,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initPro3DWebGL();
   initPro3DCardTilt();
   initRapSheetModal();
+  initV2Portfolio();
+  initScrollFallback();
+  if (window.PortfolioRouter) {
+    window.PortfolioRouter.init();
+  }
 });
-
-/* ==========================================================================
-   THEME MANAGER
-   ========================================================================== */
-function initTheme() {
-  const toggleBtn = document.getElementById('theme-toggle');
-  if (!toggleBtn) return;
-
-  const getTheme = () => {
-    return document.documentElement.dataset.theme || 'dark';
-  };
-
-  const setTheme = (theme) => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem('theme', theme);
-    
-    // Update color-scheme meta tag
-    const meta = document.querySelector('meta[name="color-scheme"]');
-    if (meta) {
-      meta.content = theme === 'dark' ? 'dark' : 'light';
-    }
-  };
-
-  // Click handler
-  toggleBtn.addEventListener('click', () => {
-    const nextTheme = getTheme() === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
-  });
-
-  // Listen for system theme changes
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (!localStorage.getItem('theme')) {
-      setTheme(e.matches ? 'dark' : 'light');
-    }
-  });
-}
 
 /* ==========================================================================
    MOBILE MENU
@@ -90,6 +58,13 @@ function initMobileMenu() {
     menu.classList.toggle('active');
   });
 
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('active')) {
+      e.stopImmediatePropagation();
+      toggle.click();
+      toggle.focus();
+    }
+  });
   // Close menu when clicking link
   menu.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
@@ -112,6 +87,8 @@ function initTerminal() {
   const commands = {
     help: () => `
       <p class="cmd-text">Available commands:</p>
+      <p>whoami · research · experience · achievements · resume · contact · github · linkedin · arcade · professional</p>
+      <p>Use ↑ and ↓ for history, Tab to complete, or open &lt;project-slug&gt; for a case study.</p>
       <p>  <span class="cmd-text">about</span>        - Personal summary and background</p>
       <p>  <span class="cmd-text">projects</span>     - Core project portfolio overview</p>
       <p>  <span class="cmd-text">skills</span>       - Technical capabilities checklist</p>
@@ -125,6 +102,7 @@ function initTerminal() {
       <p>  <span class="cmd-text">clear</span>        - Clear terminal console screen</p>
     `,
     'git log': () => `
+      <p>Simulated project history · illustrative commit IDs</p>
       <p style="color: #ffcc00;">commit a1b2c3d4 (HEAD -> main)</p>
       <p class="text-dim">Author: Suryansh Sharma &lt;suryanshxharma@gmail.com&gt;</p>
       <p class="text-dim">Date:   Class of 2026</p>
@@ -147,7 +125,7 @@ function initTerminal() {
       <p><strong>Certifications:</strong> AWS Certified Cloud Practitioner</p>
       <p><strong>Contact:</strong> suryanshxharma@gmail.com | <a href="https://linkedin.com/in/suryanshxharma" target="_blank" rel="noopener noreferrer" style="color: #00f0ff;">linkedin.com/in/suryanshxharma</a></p>
       <p class="text-dim">--------------------------------------------------</p>
-      <p>📥 Direct PDF Download: <a href="Suryansh_Sharma_Resume.pdf" download="Suryansh_Sharma_Resume.pdf" target="_blank" rel="noopener noreferrer" style="color: #ff007f; font-weight: 700; text-decoration: underline;">[Download Suryansh_Sharma_Resume.pdf]</a></p>
+      <p>📥 Direct PDF Download: <a href="/Suryansh_Sharma_Resume.pdf" download="Suryansh_Sharma_Resume.pdf" target="_blank" rel="noopener noreferrer" style="color: #ff007f; font-weight: 700; text-decoration: underline;">[Download Suryansh_Sharma_Resume.pdf]</a></p>
       <p>🚨 Police Rap Sheet: <button type="button" onclick="openRapSheetModal()" style="background: rgba(185,28,28,0.25); border: 1px solid #b91c1c; color: #ff4d4d; padding: 2px 8px; border-radius: 4px; cursor: pointer; font-family: monospace;">open rapsheet</button></p>
     `,
     dossier: () => {
@@ -279,9 +257,64 @@ function initTerminal() {
         <p>Current Wanted Level: <strong style="color: #ffcc00;">${currentWantedStars} / 6 STARS</strong></p>
         <p>Keep exploring projects, running demos, and submitting contact forms to reach MAX REPUTATION!</p>
       `;
+    },
+    whoami: () => `
+      <p class="output-success">Suryansh Sharma (@suryanshxharma)</p>
+      <p>AI/ML Engineer | Applied AI Researcher &bull; B.Tech CSE, JUIT Solan</p>
+    `,
+    research: () => `
+      <p class="output-success">🔬 Applied AI Research Studies:</p>
+      <p class="text-dim">--------------------------------------------------</p>
+      <p>1. Hybrid ResNet-50 + ViT with MC Dropout &amp; Grad-CAM (38 crop pathology classes)</p>
+      <p>2. Specification Gaming &amp; Potential-Based Reward Shaping (LunarLander-v3)</p>
+      <p>3. Engine-Level Telemetry Bridging for Autonomous Game QA (Godot 4.x)</p>
+      <p class="text-dim">Visit <span class="cmd-text">/research</span> for full methodology and citations.</p>
+    `,
+    experience: () => `
+      <p class="output-success">💼 Engineering &amp; Growth Experience:</p>
+      <p>1. Independent AI/ML &amp; Full-Stack Builder (2024–Present) &mdash; 9+ shipped systems</p>
+      <p>2. Creator &amp; Brand Growth Consulting (2023–Present) &mdash; 10+ accounts, 10k+ views</p>
+    `,
+    achievements: () => `
+      <p class="output-success">🏆 Leadership &amp; Certifications:</p>
+      <p>&bull; AWS Certified Cloud Practitioner (2026)</p>
+      <p>&bull; Sports Organizer, Parakram '25 (12+ universities, 500+ athletes)</p>
+      <p>&bull; Varsity Football Captain &amp; NCC "C" Certificate Candidate</p>
+      <p>&bull; Former Professional Esports Athlete</p>
+    `,
+    resume: () => `
+      <p class="output-success">📄 Resume PDF:</p>
+      <p>Download at <a href="/Suryansh_Sharma_Resume.pdf" target="_blank" rel="noopener noreferrer" class="cmd-text">/Suryansh_Sharma_Resume.pdf</a></p>
+    `,
+    contact: () => `
+      <p class="output-success">📬 Contact Channels:</p>
+      <p>Email: <span class="cmd-text">suryanshxharma@gmail.com</span></p>
+      <p>GitHub: <span class="cmd-text">github.com/suryanshxharma</span> | LinkedIn: <span class="cmd-text">linkedin.com/in/suryanshxharma</span></p>
+    `,
+    github: () => {
+      window.open('https://github.com/suryanshxharma', '_blank', 'noopener,noreferrer');
+      return `<p class="output-success">Opening GitHub: github.com/suryanshxharma</p>`;
+    },
+    linkedin: () => {
+      window.open('https://linkedin.com/in/suryanshxharma', '_blank', 'noopener,noreferrer');
+      return `<p class="output-success">Opening LinkedIn: linkedin.com/in/suryanshxharma</p>`;
+    },
+    arcade: () => {
+      setPortfolioMode('arcade');
+      return `<p class="output-success">Switched to GTA Arcade Experience.</p>`;
+    },
+    professional: () => {
+      setPortfolioMode('pro');
+      return `<p class="output-success">Switched to Professional Engineering Mode.</p>`;
     }
   };
 
+  for (const project of window.PORTFOLIO_DATA.projects) {
+    commands['open ' + project.slug] = () => {
+      window.PortfolioRouter.navigate('/projects/' + project.slug);
+      return '<p>Opened ' + project.slug + '</p>';
+    };
+  }
   const escapeHtml = (str) => {
     return String(str)
       .replace(/&/g, '&amp;')
@@ -303,7 +336,7 @@ function initTerminal() {
     if (cleanCmd === '') return;
 
     const responseDiv = document.createElement('div');
-    if (commands[cleanCmd]) {
+    if (Object.hasOwn(commands, cleanCmd)) {
       responseDiv.innerHTML = commands[cleanCmd]();
     } else {
       responseDiv.innerHTML = `<p class="output-error">Command not found: "${safeCmdText}". Type <span class="cmd-text">help</span> to list available commands.</p>`;
@@ -331,13 +364,13 @@ function initTerminal() {
       }
       input.value = '';
       handleCommand(val);
-    } else if (e.key === 'Tab') {
-      e.preventDefault();
+    } else if (e.key === 'Tab' && !e.shiftKey) {
       const currentVal = input.value.trim().toLowerCase();
       if (!currentVal) return;
       const allCmds = Object.keys(commands);
       const match = allCmds.find(c => c.startsWith(currentVal));
-      if (match) {
+      if (match && match !== currentVal) {
+        e.preventDefault();
         input.value = match;
         playGTAMenuClickSound();
       }
@@ -668,6 +701,7 @@ function initZenTimerDemo() {
 }
 
 function playAmbientTone(freq, volume) {
+  if (!(document.documentElement.dataset.mode === 'arcade' ? arcadeAudio : proAudioState.enabled)) return;
   try {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return;
@@ -966,6 +1000,7 @@ function initGamepadDemo() {
 
 // Cash register synthesizer via Web Audio API
 function playCashChime(volume) {
+  if (!(document.documentElement.dataset.mode === 'arcade' ? arcadeAudio : proAudioState.enabled)) return;
   try {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return;
@@ -1115,7 +1150,11 @@ function initContactForm() {
       if (!isFieldValid) isFormValid = false;
     });
 
-    if (!isFormValid) return;
+    if (form.elements.website_url.value) return;
+    if (!isFormValid) {
+      form.querySelector('[aria-invalid="true"]').focus();
+      return;
+    }
 
     // Simulate submission loading spinner
     const btn = form.querySelector('.btn-submit');
@@ -1139,8 +1178,7 @@ function initContactForm() {
       // Trigger user's mail client with prefilled data
       window.location.href = mailtoUrl;
       
-      // Reset form
-      form.reset();
+      document.getElementById('contact-status').textContent = 'Send from your email app. If it did not open, email suryanshxharma@gmail.com directly.';
       if (btn) {
         btn.classList.remove('loading');
         btn.disabled = false;
@@ -1154,12 +1192,11 @@ function initContactForm() {
    ========================================================================== */
 
 let currentWantedStars = 1;
-let currentStationIndex = 0;
 const radioStations = [
-  { name: 'FLASH FM', freq: 440 },
-  { name: 'WAVE 103', freq: 520 },
-  { name: 'V-ROCK', freq: 660 },
-  { name: 'LO-FI CHILL', freq: 330 }
+  { name: 'FLASH FM', title: 'Sunset Boulevard', file: 'flash' },
+  { name: 'WAVE 103', title: 'After Midnight', file: 'wave' },
+  { name: 'V-ROCK', title: 'Redline', file: 'rock' },
+  { name: 'RADIO LOS SANTOS', title: 'Palm Drive', file: 'coast' }
 ];
 
 function initGTALoadingScreen() {
@@ -1168,9 +1205,38 @@ function initGTALoadingScreen() {
   const pctText = document.getElementById('gta-loading-pct');
   const enterBtn = document.getElementById('gta-enter-btn');
   const slides = document.querySelectorAll('.gta-slide');
+  const audioBtn = document.getElementById('intro-audio');
 
   if (!loadingScreen || !fill || !pctText || !enterBtn) return;
 
+  const events = new AbortController();
+  document.dispatchEvent(new Event('arcade-stop-radio'));
+  const score = document.getElementById('arcade-intro');
+  score.volume = .76;
+  score.currentTime = 0;
+  const started = performance.now();
+  const duration = 8000;
+  function playIntro() {
+    if (!arcadeAudio || score.ended || !score.paused) return;
+    score.play().catch(err => {
+      if (err.name !== 'AbortError' && !events.signal.aborted) {
+        setArcadeAudio(false);
+        audioBtn.textContent = 'Retry sound';
+      }
+    });
+  }
+  audioBtn.addEventListener('click', () => {
+    if (arcadeAudio && score.paused && performance.now() - started < duration) {
+      score.currentTime = (performance.now() - started) / 1000;
+      playIntro();
+    }
+  }, {signal:events.signal});
+  playIntro();
+  slides.forEach((el,i) => el.classList.toggle('active', i === 0));
+  fill.style.width = '0%';
+  pctText.textContent = '0%';
+  enterBtn.textContent = 'Skip intro ▶';
+  enterBtn.focus();
   // Slide rotator
   let currentSlide = 0;
   const slideInterval = setInterval(() => {
@@ -1179,56 +1245,61 @@ function initGTALoadingScreen() {
     slides[currentSlide].classList.add('active');
   }, 2500);
 
-  // Loading bar simulation
+  // Let the same Flash FM playhead carry the intro into the portfolio.
+  let flashStarted = false;
+  function startFlash(skipped) {
+    if (flashStarted || !arcadeAudio || document.documentElement.dataset.mode !== 'arcade') return;
+    flashStarted = true;
+    document.dispatchEvent(new CustomEvent('arcade-start-flash', {detail: {skipped}}));
+  }
+
+  // Use a fixed timeline even on mute or when the audio cannot load.
   let pct = 0;
+  let settling = false;
   const loadInterval = setInterval(() => {
-    pct += Math.floor(Math.random() * 15) + 5;
-    if (pct >= 100) {
-      pct = 100;
-      clearInterval(loadInterval);
-      fill.style.width = '100%';
-      pctText.textContent = '100%';
-      pctText.style.color = '#ff007f';
-      enterBtn.style.display = 'inline-block';
-      playGTALoadedChime();
-    } else {
-      fill.style.width = `${pct}%`;
-      pctText.textContent = `${pct}%`;
+    pct = Math.min(100, Math.floor((performance.now() - started) * 100 / duration));
+    if (pct >= 25 && !flashStarted) startFlash(pct >= 70);
+    if (pct >= 70 && !settling && flashStarted) {
+      settling = true;
+      document.dispatchEvent(new Event('arcade-fade-radio'));
     }
-  }, 120);
+    fill.style.width = pct + '%';
+    pctText.textContent = pct + '%';
+    if (pct === 100) {
+      clearInterval(loadInterval);
+      enterBtn.textContent = 'Enter portfolio ▶';
+      score.pause();
+    }
+  }, 80);
 
   const dismissLoading = () => {
     clearInterval(slideInterval);
+    clearInterval(loadInterval);
+    events.abort();
+    score.pause();
+    if (!arcadeAudio) document.dispatchEvent(new Event('arcade-stop-radio'));
+    else if (pct < 100) {
+      if (flashStarted) document.dispatchEvent(new Event('arcade-settle-radio'));
+      else startFlash(true);
+    }
     loadingScreen.classList.add('hidden');
-
-    // Slide navbar into view smoothly
-    const mainHeader = document.getElementById('main-header');
-    if (mainHeader) {
-      mainHeader.classList.add('header-visible');
-    }
-
-    playGTASynthArp(440, 880);
-
-    const currentMode = document.documentElement.getAttribute('data-mode') || 'arcade';
-    if (currentMode === 'arcade' && typeof window.openSanAndreasPauseMenu === 'function') {
-      // In Arcade Mode: open the GTA San Andreas Pause / Options Menu right after loading
-      setTimeout(() => {
-        window.openSanAndreasPauseMenu('GAME MENU // SURYANSH SHARMA');
-      }, 350);
-    } else {
-      // Show mode explanation modal on first entry
-      setTimeout(() => {
-        checkShowWelcomeModal();
-      }, 600);
-    }
+    document.getElementById('mode-toggle-btn').focus({preventScroll:true});
+    if (pct === 100 && document.documentElement.dataset.mode === 'arcade') window.openSanAndreasPauseMenu();
   };
-
-  enterBtn.addEventListener('click', dismissLoading);
-  document.addEventListener('keydown', (e) => {
-    if (!loadingScreen.classList.contains('hidden') && pct >= 100) {
+  enterBtn.addEventListener('click', dismissLoading, {signal: events.signal});
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      (document.activeElement === enterBtn ? audioBtn : enterBtn).focus();
+      return;
+    }
+    if (e.target === audioBtn && e.key === 'Enter') return;
+    if (e.key === 'Escape' || (pct === 100 && e.key === 'Enter')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
       dismissLoading();
     }
-  });
+  }, {capture:true, signal: events.signal});
 }
 
 function initGTAWantedHUD() {
@@ -1257,23 +1328,29 @@ function updateWantedStarsUI() {
   });
 }
 
+let arcadeAudio = false;
+function setArcadeAudio(enabled) {
+  arcadeAudio = enabled;
+  document.getElementById('arcade-intro').muted = !enabled;
+  document.getElementById('radio-player').muted = !enabled;
+  const tuning = document.getElementById('radio-tuning');
+  tuning.muted = !enabled;
+  if (!enabled) tuning.pause();
+  const toggle = document.getElementById('arcade-audio');
+  toggle.setAttribute('aria-pressed', enabled);
+  toggle.textContent = enabled ? 'Arcade sound on' : 'Arcade sound off';
+  document.getElementById('intro-audio').textContent = enabled ? 'Mute sound' : 'Enable sound';
+  document.getElementById('radio-mute-btn').textContent = enabled ? 'Mute audio' : 'Enable audio';
+}
+
 function initGTARadioStation() {
-  const radioBtn = document.getElementById('gta-radio-toggle');
-  const stationName = document.getElementById('gta-station-name');
-
-  if (!radioBtn || !stationName) return;
-
-  radioBtn.addEventListener('click', () => {
-    currentStationIndex = (currentStationIndex + 1) % radioStations.length;
-    const st = radioStations[currentStationIndex];
-    stationName.textContent = st.name;
-    radioBtn.classList.add('playing');
-    playGTASynthArp(st.freq, st.freq * 1.5);
-
-    setTimeout(() => {
-      radioBtn.classList.remove('playing');
-    }, 1500);
-  });
+  const toggle = document.getElementById('arcade-audio');
+  toggle.onclick = () => {
+    setArcadeAudio(!arcadeAudio);
+    playGTAMenuClickSound();
+  };
+  document.getElementById('intro-audio').onclick = toggle.onclick;
+  setArcadeAudio(false);
 }
 
 function triggerGTAMissionPassed(title, reward) {
@@ -1293,6 +1370,7 @@ function triggerGTAMissionPassed(title, reward) {
 
 // Web Audio API Synthesizers for Vice City 80s Soundscapes
 function playGTALoadedChime() {
+  if (!arcadeAudio || document.documentElement.dataset.mode !== 'arcade') return;
   try {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return;
@@ -1318,6 +1396,7 @@ function playGTALoadedChime() {
 }
 
 function playGTASynthArp(startFreq, endFreq) {
+  if (!arcadeAudio || document.documentElement.dataset.mode !== 'arcade') return;
   try {
     const isPro = document.documentElement.getAttribute('data-mode') === 'pro';
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -1357,6 +1436,7 @@ function playGTASynthArp(startFreq, endFreq) {
 }
 
 function playGTAMissionPassedChime() {
+  if (!arcadeAudio || document.documentElement.dataset.mode !== 'arcade') return;
   try {
     const isPro = document.documentElement.getAttribute('data-mode') === 'pro';
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -1555,7 +1635,8 @@ function initGTACursor() {
     }
   });
 
-  document.body.addEventListener('mousedown', () => {
+  document.body.addEventListener('mousedown', event => {
+    if (event.target.closest('#gta-radio-wheel-modal, #gta-radio-toggle, #gta-loading-screen, #arcade-audio, #replay-intro')) return;
     // Only fire gun sound and reticle burst in Arcade Mode
     if (document.documentElement.getAttribute('data-mode') !== 'pro') {
       cursor.classList.add('clicking');
@@ -1574,6 +1655,7 @@ function initGTACursor() {
 
 /* Synthesizes GTA Arcade Pistol Gunshot Audio using Web Audio API */
 function playGTAGunfireSound() {
+  if (!arcadeAudio || document.documentElement.dataset.mode !== 'arcade') return;
   try {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return;
@@ -1631,6 +1713,7 @@ function playGTAGunfireSound() {
 }
 
 function playGTAMenuClickSound() {
+  if (!arcadeAudio || document.documentElement.dataset.mode !== 'arcade') return;
   try {
     const isPro = document.documentElement.getAttribute('data-mode') === 'pro';
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -1712,17 +1795,17 @@ function initSanAndreasPauseMenu() {
   if (!pauseModal) return;
 
   const photos = [
-    'pics/gta_slide_1.png',
-    'pics/gta_slide_8.png',
-    'pics/gta_slide_9.png',
-    'pics/gta_slide_10.png',
-    'pics/gta_slide_11.png',
-    'pics/gta_slide_12.png',
-    'pics/gta_slide_2.jpg',
-    'pics/gta_slide_3.jpg',
-    'pics/gta_slide_4.png',
-    'pics/gta_slide_5.png',
-    'pics/gta_slide_7.jpg'
+    '/pics/gta_slide_1.webp',
+    '/pics/gta_slide_8.webp',
+    '/pics/gta_slide_9.webp',
+    '/pics/gta_slide_10.webp',
+    '/pics/gta_slide_11.webp',
+    '/pics/gta_slide_12.webp',
+    '/pics/gta_slide_2.webp',
+    '/pics/gta_slide_3.webp',
+    '/pics/gta_slide_4.webp',
+    '/pics/gta_slide_5.webp',
+    '/pics/gta_slide_7.webp'
   ];
 
   let selectedIdx = 0;
@@ -1762,10 +1845,12 @@ function initSanAndreasPauseMenu() {
 
   // Keyboard navigation & ESC handler
   document.addEventListener('keydown', (e) => {
+    if (document.querySelector('dialog[open], .v2-view-open, #gta-rapsheet-modal[aria-hidden="false"]') ||
+        document.documentElement.dataset.mode !== 'arcade') return;
     if (e.key === 'Escape') {
       const radioModal = document.getElementById('gta-radio-wheel-modal');
       if (radioModal && radioModal.style.display !== 'none') {
-        radioModal.style.display = 'none';
+        document.getElementById('radio-close-btn').click();
         return;
       }
       if (isPaused) {
@@ -1831,7 +1916,7 @@ function initSanAndreasPauseMenu() {
     } else if (action === 'resume-pdf') {
       closePauseMenu();
       const a = document.createElement('a');
-      a.href = 'Suryansh_Sharma_Resume.pdf';
+      a.href = '/Suryansh_Sharma_Resume.pdf';
       a.download = 'Suryansh_Sharma_Resume.pdf';
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
@@ -1862,64 +1947,138 @@ function initSanAndreasPauseMenu() {
    TASK 3: RADIO STATION WHEEL DIAL POPUP
    ========================================================================== */
 function initRadioWheelModal() {
-  const radioBtn = document.getElementById('gta-radio-toggle');
-  const wheelModal = document.getElementById('gta-radio-wheel-modal');
-  const closeBtn = document.getElementById('radio-close-btn');
-  const muteBtn = document.getElementById('radio-mute-btn');
-  const stationCards = document.querySelectorAll('.station-card');
-  const stationNameEl = document.getElementById('gta-station-name');
-  if (!wheelModal) return;
+  const dial = document.getElementById('gta-radio-wheel-modal');
+  const open = document.getElementById('gta-radio-toggle');
+  const close = document.getElementById('radio-close-btn');
+  const cards = [...dial.querySelectorAll('.station-card')];
+  const status = document.getElementById('radio-status');
+  const transport = document.getElementById('radio-play');
+  const volume = document.getElementById('radio-volume');
+  const name = document.getElementById('gta-station-name');
+  const radio = document.getElementById('radio-player');
+  const tuning = document.getElementById('radio-tuning');
+  let fadeFrame;
+  const targetVolume = () => Number(volume.value) / 100;
 
-  if (radioBtn) {
-    radioBtn.addEventListener('click', (e) => {
-      // Toggle popup on click
-      wheelModal.style.display = 'flex';
-      wheelModal.setAttribute('aria-hidden', 'false');
-      playGTASynthArp(400, 700);
+  // One cancellable envelope so a quick retune or manual volume change wins.
+  function fadeTo(target, ms, delay = 0) {
+    cancelAnimationFrame(fadeFrame);
+    const from = radio.volume;
+    const start = performance.now() + delay;
+    function step(now) {
+      const t = Math.max(0, Math.min(1, (now - start) / ms));
+      radio.volume = t === 1 ? target : from + (target - from) * (.5 - .5 * Math.cos(Math.PI * t));
+      if (t < 1) fadeFrame = requestAnimationFrame(step);
+    }
+    fadeFrame = requestAnimationFrame(step);
+  }
+
+  let selected = -1;
+  let error = false;
+  let request = 0;
+
+  function update() {
+    const track = radioStations[selected];
+    const playing = !radio.paused;
+    name.textContent = track?.name || 'RADIO';
+    open.classList.toggle('playing', playing && !radio.muted && radio.volume > 0);
+    transport.textContent = playing ? 'Pause' : 'Play';
+    const label = error ? 'Playback failed · press Play to retry' :
+      !track ? 'Select a station' : !playing ? 'Paused' :
+      radio.muted || !radio.volume ? 'Muted' : radio.readyState < 2 ? 'Tuning' : 'On air';
+    status.textContent = track ? label + ' · ' + track.title : label;
+    cards.forEach((card, i) => {
+      card.classList.toggle('active', i === selected);
+      card.setAttribute('aria-pressed', String(i === selected));
     });
   }
 
-  if (closeBtn) {
-    closeBtn.addEventListener('click', () => {
-      wheelModal.style.display = 'none';
-      wheelModal.setAttribute('aria-hidden', 'true');
-      playGTAMenuClickSound();
+  function tune(i, transition = 'manual') {
+    const id = ++request;
+    const switching = transition === 'manual' && selected >= 0 && i !== selected;
+    const intro = transition === 'intro';
+    cancelAnimationFrame(fadeFrame);
+    tuning.pause();
+    if (transition !== 'manual' || switching) radio.volume = 0;
+    else radio.volume = targetVolume();
+    if (i !== selected || error) {
+      selected = i;
+      radio.src = '/audio/' + radioStations[i].file + '.mp3';
+    }
+    error = false;
+    setArcadeAudio(true);
+    if (switching && targetVolume() > 0) {
+      tuning.volume = targetVolume() * .75;
+      tuning.currentTime = 0;
+      tuning.play().catch(() => {}); // Keep the station usable if the effect cannot play.
+    }
+    if (transition !== 'manual') radio.currentTime = 0;
+    if (intro) {
+      fadeTo(targetVolume() * 2.6, 950);
+    } else if (switching || transition === 'skip') {
+      fadeTo(targetVolume(), 380, switching ? 155 : 0);
+    }
+    radio.play().catch(() => {
+      if (id === request) { error = true; update(); }
     });
+    update();
   }
 
-  const overlay = wheelModal.querySelector('.radio-wheel-overlay');
-  if (overlay) {
-    overlay.addEventListener('click', () => {
-      wheelModal.style.display = 'none';
-      wheelModal.setAttribute('aria-hidden', 'true');
-    });
+  function pause() {
+    request++;
+    cancelAnimationFrame(fadeFrame);
+    tuning.pause();
+    radio.pause();
+    update();
   }
 
-  stationCards.forEach(card => {
-    card.addEventListener('click', () => {
-      stationCards.forEach(c => c.classList.remove('active'));
-      card.classList.add('active');
-      const idx = parseInt(card.getAttribute('data-station'), 10) || 0;
-      currentStationIndex = idx;
-      const st = radioStations[idx] || radioStations[0];
-      if (stationNameEl) stationNameEl.textContent = st.name;
-      
-      playGTASynthArp(st.freq, st.freq * 1.5);
-      setTimeout(() => {
-        wheelModal.style.display = 'none';
-        wheelModal.setAttribute('aria-hidden', 'true');
-      }, 400);
-    });
+  function hide() {
+    dial.style.display = 'none';
+    dial.setAttribute('aria-hidden', 'true');
+    open.setAttribute('aria-expanded', 'false');
+    open.focus({preventScroll:true});
+  }
+
+  open.onclick = () => {
+    dial.style.display = 'flex';
+    dial.setAttribute('aria-hidden', 'false');
+    open.setAttribute('aria-expanded', 'true');
+    cards[Math.max(0, selected)].focus();
+  };
+  close.onclick = hide;
+  dial.querySelector('.radio-wheel-overlay').onclick = hide;
+  dial.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    if (event.shiftKey && event.target === cards[0]) { event.preventDefault(); close.focus(); }
+    if (!event.shiftKey && event.target === close) { event.preventDefault(); cards[0].focus(); }
   });
-
-  if (muteBtn) {
-    let isMuted = false;
-    muteBtn.addEventListener('click', () => {
-      isMuted = !isMuted;
-      muteBtn.textContent = isMuted ? 'Unmute Audio 🔊' : 'Mute Audio 🔇';
-      if (stationNameEl) stationNameEl.textContent = isMuted ? 'OFF AIR' : radioStations[currentStationIndex].name;
-    });
-  }
+  cards.forEach((card, i) => card.onclick = () => tune(i));
+  transport.onclick = () => radio.paused ? tune(Math.max(0, selected)) : pause();
+  volume.oninput = () => {
+    cancelAnimationFrame(fadeFrame);
+    radio.volume = targetVolume();
+    tuning.volume = targetVolume() * .75;
+    update();
+  };
+  volume.oninput();
+  document.getElementById('radio-mute-btn').onclick = () => setArcadeAudio(!arcadeAudio);
+  for (const event of ['playing', 'pause', 'waiting']) radio.addEventListener(event, update);
+  radio.addEventListener('volumechange', () => {
+    if (radio.muted || !radio.volume || !open.classList.contains('playing')) update();
+  });
+  document.addEventListener('arcade-start-flash', ({detail}) => {
+    volume.value = Math.min(Number(volume.value), 22);
+    tune(0, detail.skipped ? 'skip' : 'intro');
+  });
+  document.addEventListener('arcade-fade-radio', () => fadeTo(targetVolume(), 2100));
+  document.addEventListener('arcade-settle-radio', () => {
+    fadeTo(targetVolume(), 300);
+  });
+  document.addEventListener('arcade-stop-radio', () => {
+    pause();
+    if (dial.getAttribute('aria-hidden') === 'false') hide();
+  });
+  window.addEventListener('pagehide', pause);
 }
 
 /* ==========================================================================
@@ -1989,19 +2148,36 @@ function initHybridModeSwitch() {
   const modeIcon = document.getElementById('mode-icon');
   const modeLabel = document.getElementById('mode-label');
 
-  // Check saved mode in localStorage
-  const savedMode = localStorage.getItem('portfolio-mode') || 'arcade';
-  setPortfolioMode(savedMode);
+  // Check saved mode in localStorage (Portfolio V2 defaults to Professional mode)
+  const savedMode = document.documentElement.dataset.mode;
+  setPortfolioMode(savedMode, false);
+  const intro = document.getElementById('gta-loading-screen');
+  intro.classList.add('hidden');
+  const replay = () => {
+    setPortfolioMode('arcade', true, true);
+    intro.classList.remove('hidden');
+    initGTALoadingScreen();
+  };
+  document.getElementById('replay-intro').onclick = replay;
+  document.getElementById('choose-mode').onclick = checkShowWelcomeModal;
+  if (location.pathname === '/arcade' && !matchMedia('(prefers-reduced-motion: reduce)').matches) replay();
 
-  if (modeBtn) {
-    modeBtn.addEventListener('click', () => {
-      toggleHybridMode();
-    });
-  }
+  const launchArcade = () => {
+    setArcadeAudio(true);
+    replay();
+  };
+  modeBtn?.addEventListener('click', () => {
+    if (document.documentElement.dataset.mode === 'arcade') {
+      setPortfolioMode('pro');
+    } else {
+      launchArcade();
+    }
+  });
+  document.getElementById('btn-enter-gta')?.addEventListener('click', launchArcade);
 
   // Keyboard shortcut: Shift + P to toggle mode
   document.addEventListener('keydown', (e) => {
-    if (e.shiftKey && e.key.toLowerCase() === 'p') {
+    if (e.shiftKey && e.key.toLowerCase() === 'p' && !document.querySelector('dialog[open], .v2-view-open, #gta-loading-screen:not(.hidden)')) {
       if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
       toggleHybridMode();
     }
@@ -2014,38 +2190,47 @@ function toggleHybridMode() {
   setPortfolioMode(newMode);
 }
 
-function setPortfolioMode(mode) {
+function setPortfolioMode(mode, remember = true, cinematic = false) {
+  if (mode === 'arcade') {
+    document.querySelectorAll('[data-art]').forEach(el => el.style.backgroundImage = 'url(' + el.dataset.art + ')');
+    document.querySelectorAll('[data-src]').forEach(el => el.src = el.dataset.src);
+  } else {
+    document.dispatchEvent(new Event('arcade-stop-radio'));
+    document.getElementById('arcade-intro').pause();
+    window.closeSanAndreasPauseMenu?.();
+    if (location.pathname === '/arcade') history.replaceState(null, '', '/');
+  }
   const modeIcon = document.getElementById('mode-icon');
   const modeLabel = document.getElementById('mode-label');
   const mainHeader = document.getElementById('main-header');
 
   document.documentElement.setAttribute('data-mode', mode);
-  localStorage.setItem('portfolio-mode', mode);
+  if (remember) preferences.setItem('portfolio-mode', mode);
 
   if (mode === 'pro') {
     if (modeIcon) modeIcon.textContent = '💼';
-    if (modeLabel) modeLabel.textContent = 'PRO MODE';
+    if (modeLabel) modeLabel.textContent = 'Arcade';
     if (mainHeader) mainHeader.classList.add('header-visible');
     const accentPicker = document.getElementById('pro-accent-picker');
     if (accentPicker) accentPicker.style.display = 'inline-flex';
     triggerProFormationSequence();
   } else {
     if (modeIcon) modeIcon.textContent = '🎮';
-    if (modeLabel) modeLabel.textContent = 'ARCADE';
-    if (mainHeader) mainHeader.classList.remove('header-visible');
+    if (modeLabel) modeLabel.textContent = 'Professional';
+    if (mainHeader) mainHeader.classList.add('header-visible');
     const accentPicker = document.getElementById('pro-accent-picker');
     if (accentPicker) accentPicker.style.display = 'none';
     stopProSoundscape();
   }
   updatePro3DRunningState();
-  playGTAMenuClickSound();
+  if (!cinematic) playGTAMenuClickSound();
 }
 
 function initProAccentSwitcher() {
   const dots = document.querySelectorAll('.accent-dot');
   if (!dots.length) return;
 
-  const savedAccent = localStorage.getItem('pro-accent') || 'indigo';
+  const savedAccent = preferences.getItem('pro-accent') || 'indigo';
   document.documentElement.setAttribute('data-pro-accent', savedAccent);
 
   dots.forEach(dot => {
@@ -2058,7 +2243,7 @@ function initProAccentSwitcher() {
     dot.addEventListener('click', () => {
       const accent = dot.getAttribute('data-accent');
       document.documentElement.setAttribute('data-pro-accent', accent);
-      localStorage.setItem('pro-accent', accent);
+      preferences.setItem('pro-accent', accent);
 
       dots.forEach(d => d.classList.remove('active'));
       dot.classList.add('active');
@@ -2130,12 +2315,12 @@ function initProjectCardMiniDemos() {
     lstm: {
       pred: 'M 0 52 L 20 46 L 40 48 L 60 39 L 80 40 L 100 22 L 120 28 L 140 16 L 160 10',
       stroke: '#2ecc71',
-      label: 'MODEL: LSTM (98.2%)'
+      label: 'LSTM (1.12% MAPE)'
     },
     gru: {
       pred: 'M 0 52 L 20 45 L 40 49 L 60 41 L 80 43 L 100 25 L 120 29 L 140 19 L 160 13',
       stroke: '#00f0ff',
-      label: 'MODEL: GRU (97.8%)'
+      label: 'GRU (0.91% MAPE • 56.4% Dir)'
     },
     baseline: {
       pred: 'M 0 52 L 20 50 L 40 47 L 60 45 L 80 44 L 100 38 L 120 35 L 140 30 L 160 26',
@@ -2278,6 +2463,8 @@ function initPro3DWebGL() {
   const canvas = document.getElementById('pro-3d-canvas');
   if (!canvas) return;
   setupGlyphRoseScene(canvas);
+  new IntersectionObserver(updatePro3DRunningState).observe(document.getElementById('hero'));
+  document.addEventListener('visibilitychange', updatePro3DRunningState);
 }
 
 function triggerProFormationSequence() {
@@ -2298,111 +2485,101 @@ function triggerProFormationSequence() {
 /* ==========================================================================
    PRO MODE GENERATIVE WEB AUDIO SOUNDSCAPE
    ========================================================================== */
-const proAudioState = {
-  ctx: null,
-  masterGain: null,
-  droneOsc1: null,
-  droneOsc2: null,
-  enabled: true,
-  playing: false
-};
-
-function ensureProAudioCtx() {
-  if (!proAudioState.ctx) {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return null;
-    proAudioState.ctx = new AudioCtx();
-    proAudioState.masterGain = proAudioState.ctx.createGain();
-    proAudioState.masterGain.gain.value = 0.0;
-    proAudioState.masterGain.connect(proAudioState.ctx.destination);
-  }
-  if (proAudioState.ctx.state === 'suspended') {
-    proAudioState.ctx.resume().catch(() => {});
-  }
-  return proAudioState.ctx;
-}
+const proAudioState = { enabled: false, ctx: null, master: null, notes: null };
+const bloomNotes = [293.66, 440, 493.88, 369.99, 659.25, 587.33, 440, 293.66];
 
 function startProSoundscape() {
-  if (!proAudioState.enabled) return;
-  const ctx = ensureProAudioCtx();
-  if (!ctx || proAudioState.playing) return;
+  if (!proAudioState.enabled || document.documentElement.dataset.mode !== 'pro') return;
+  if (proAudioState.ctx) return;
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  const ctx = new Audio();
+  if (ctx.state === 'suspended') ctx.resume().catch(stopProSoundscape);
+  const master = ctx.createGain();
+  master.gain.value = 0.68;
+  master.connect(ctx.destination);
+  const notes = ctx.createGain();
+  notes.connect(master);
+  Object.assign(proAudioState, {ctx, master, notes});
 
-  try {
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = 420;
-    filter.connect(proAudioState.masterGain);
-
-    const osc1 = ctx.createOscillator();
-    osc1.type = 'sine';
-    osc1.frequency.value = 146.83; // D3
-
-    const osc2 = ctx.createOscillator();
-    osc2.type = 'triangle';
-    osc2.frequency.value = 220.0; // A3
-
-    const g1 = ctx.createGain();
-    g1.gain.value = 0.16;
-    const g2 = ctx.createGain();
-    g2.gain.value = 0.06;
-
-    osc1.connect(g1);
-    osc2.connect(g2);
-    g1.connect(filter);
-    g2.connect(filter);
-
-    osc1.start();
-    osc2.start();
-
-    proAudioState.droneOsc1 = osc1;
-    proAudioState.droneOsc2 = osc2;
-    proAudioState.playing = true;
-
-    proAudioState.masterGain.gain.cancelScheduledValues(ctx.currentTime);
-    proAudioState.masterGain.gain.setTargetAtTime(0.32, ctx.currentTime, 0.8);
-  } catch (e) {
-    // Ignore autoplay restrictions until user gesture
+  // A short diffuse stereo tail, generated once per session without an audio download.
+  const room = ctx.createConvolver();
+  const impulse = ctx.createBuffer(2, Math.floor(ctx.sampleRate * 2.8), ctx.sampleRate);
+  for (let channel = 0; channel < 2; channel++) {
+    const samples = impulse.getChannelData(channel);
+    for (let i = 0; i < samples.length; i++) {
+      const t = i / ctx.sampleRate;
+      samples[i] = (Math.random() * 2 - 1) * Math.min(1, t * 35) * Math.exp(-2.35 * t);
+    }
   }
+  room.buffer = impulse;
+  const warmth = ctx.createBiquadFilter();
+  warmth.frequency.value = 2400;
+  const wet = ctx.createGain();
+  wet.gain.value = 0.34;
+  notes.connect(room).connect(warmth).connect(wet).connect(master);
+
+  // Stagger the swells of the D major pentatonic voices to keep the harmony moving.
+  const bed = ctx.createGain();
+  bed.gain.setValueAtTime(0, ctx.currentTime);
+  bed.gain.linearRampToValueAtTime(1, ctx.currentTime + 2.4);
+  bed.connect(master);
+  const voices = [
+    // frequency, level, stereo position, swell period in seconds
+    [146.83, .038, -.12, 17], [220, .024, .28, 13],
+    [293.66, .016, -.42, 11], [369.99, .012, .48, 19],
+    [493.88, .008, -.32, 23], [329.63, .009, .22, 29]
+  ];
+  voices.forEach(([frequency, level, pan, period], index) => {
+    const tone = ctx.createOscillator();
+    tone.frequency.value = frequency;
+    const gain = ctx.createGain();
+    gain.gain.value = level;
+    const swell = ctx.createOscillator();
+    swell.frequency.value = 1 / period;
+    const depth = ctx.createGain();
+    depth.gain.value = level * (index % 2 ? -.82 : .65);
+    swell.connect(depth).connect(gain.gain);
+    const stereo = ctx.createStereoPanner();
+    stereo.pan.value = pan;
+    tone.connect(gain).connect(stereo).connect(bed);
+    swell.start();
+    tone.start();
+  });
+  // Give immediate feedback even when the rose has already finished blooming.
+  playProPluck(293.66, .09, -.22);
+  playProPluck(440, .065, .24, .25);
+  playProPluck(659.25, .038, .08, .68);
 }
 
 function stopProSoundscape() {
-  if (!proAudioState.ctx || !proAudioState.playing) return;
-  const ctx = proAudioState.ctx;
-  try {
-    proAudioState.masterGain.gain.cancelScheduledValues(ctx.currentTime);
-    proAudioState.masterGain.gain.setTargetAtTime(0.0, ctx.currentTime, 0.25);
-    const osc1 = proAudioState.droneOsc1;
-    const osc2 = proAudioState.droneOsc2;
-    setTimeout(() => {
-      try { if (osc1) osc1.stop(); } catch (_) {}
-      try { if (osc2) osc2.stop(); } catch (_) {}
-    }, 450);
-  } catch (_) {}
-  proAudioState.droneOsc1 = null;
-  proAudioState.droneOsc2 = null;
-  proAudioState.playing = false;
+  const {ctx, master} = proAudioState;
+  if (!ctx) return;
+  Object.assign(proAudioState, {ctx: null, notes: null, master: null});
+  master.gain.setTargetAtTime(0, ctx.currentTime, .018);
+  // Close only this session, even if the visitor has already turned sound back on.
+  setTimeout(() => ctx.close().catch(() => {}), 140);
 }
 
-function playProPluck(freq = 587.33, vol = 0.055) {
-  if (!proAudioState.enabled) return;
-  if (document.documentElement.getAttribute('data-mode') !== 'pro') return;
-  const ctx = ensureProAudioCtx();
-  if (!ctx || ctx.state !== 'running') return;
-
-  try {
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.48);
-  } catch (_) {}
+function playProPluck(freq, level, pan = 0, delay = 0) {
+  const {ctx, notes} = proAudioState;
+  if (!ctx || !proAudioState.enabled) return;
+  const start = ctx.currentTime + delay;
+  const stereo = ctx.createStereoPanner();
+  stereo.pan.value = pan;
+  stereo.connect(notes);
+  // A rounded attack and faster-decaying upper partials give each petal a soft strike.
+  for (const [ratio, weight, decay] of [[1, 1, 2.6], [2.002, .18, 1.25], [3.01, .055, .7]]) {
+    const tone = ctx.createOscillator();
+    const envelope = ctx.createGain();
+    tone.frequency.value = freq * ratio;
+    envelope.gain.setValueAtTime(0, start);
+    envelope.gain.linearRampToValueAtTime(level * weight, start + .038);
+    envelope.gain.exponentialRampToValueAtTime(.00001, start + decay);
+    tone.connect(envelope).connect(stereo);
+    tone.start(start);
+    tone.stop(start + decay + .02);
+  }
 }
 
 function setupGlyphRoseScene(canvas) {
@@ -2623,33 +2800,34 @@ function setupGlyphRoseScene(canvas) {
   if (replayBtn) {
     replayBtn.addEventListener('click', () => {
       triggerProFormationSequence();
-      playProPluck(587.33, 0.07);
+      playProPluck(220, .085);
     });
   }
 
   const soundBtn = document.getElementById('pro-glyph-sound');
   if (soundBtn) {
+    soundBtn.disabled = !(window.AudioContext || window.webkitAudioContext);
     soundBtn.addEventListener('click', () => {
       proAudioState.enabled = !proAudioState.enabled;
-      if (proAudioState.enabled) {
-        soundBtn.textContent = '🔊 Sound';
-        soundBtn.classList.remove('muted');
-        startProSoundscape();
-        playProPluck(659.25, 0.06);
-      } else {
-        soundBtn.textContent = '🔇 Muted';
-        soundBtn.classList.add('muted');
-        stopProSoundscape();
-      }
+      if (proAudioState.enabled) startProSoundscape();
+      else stopProSoundscape();
+      soundBtn.setAttribute('aria-pressed', String(proAudioState.enabled));
+      soundBtn.textContent = proAudioState.enabled ? '🔊 Sound' : '🔇 Sound';
+      soundBtn.classList.toggle('muted', !proAudioState.enabled);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopProSoundscape();
+      else startProSoundscape();
     });
   }
 
-  // Subtle hover micro-sound on Pro Mode cards
-  document.querySelectorAll('.project-card, .service-card').forEach((card) => {
+  let lastHover = -Infinity;
+  document.querySelectorAll('.project-card, .service-card').forEach((card, index) => {
     card.addEventListener('mouseenter', () => {
-      if (document.documentElement.getAttribute('data-mode') === 'pro') {
-        playProPluck(440 + Math.random() * 180, 0.025);
-      }
+      const now = performance.now();
+      if (now - lastHover < 350) return;
+      lastHover = now;
+      playProPluck(bloomNotes[index % bloomNotes.length], .024, index % 2 ? .2 : -.2);
     });
   });
 
@@ -2658,14 +2836,16 @@ function setupGlyphRoseScene(canvas) {
 
 function updatePro3DRunningState() {
   const currentMode = document.documentElement.getAttribute('data-mode') || 'arcade';
-  if (currentMode === 'pro' && !pro3DState.active) {
+  const running = currentMode === 'pro' && pro3DState.ctx && !document.hidden &&
+    !document.body.classList.contains('v2-view-open') && document.getElementById('hero').getBoundingClientRect().bottom > 0;
+  if (running && !pro3DState.active) {
     pro3DState.active = true;
     if (pro3DState.formation < 0.05) {
       pro3DState.startTime = performance.now();
       pro3DState.forming = true;
     }
     animatePro3D();
-  } else if (currentMode !== 'pro' && pro3DState.active) {
+  } else if (!running && pro3DState.active) {
     pro3DState.active = false;
     if (pro3DState.reqId) {
       cancelAnimationFrame(pro3DState.reqId);
@@ -2676,6 +2856,12 @@ function updatePro3DRunningState() {
 
 function animatePro3D() {
   if (!pro3DState.active || !pro3DState.ctx) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    pro3DState.forming = false;
+    pro3DState.formation = 1;
+  }
 
   const { ctx, canvas, points, driftParticles, mouse, dpr } = pro3DState;
   const w = canvas.width / dpr;
@@ -2689,8 +2875,7 @@ function animatePro3D() {
     const bucket = Math.floor(pro3DState.formation * 8);
     if (bucket !== pro3DState.lastPluckBucket && bucket > 0) {
       pro3DState.lastPluckBucket = bucket;
-      const scaleNotes = [293.66, 349.23, 440.0, 523.25, 587.33, 659.25, 783.99, 880.0];
-      playProPluck(scaleNotes[bucket % scaleNotes.length], 0.045);
+      playProPluck(bloomNotes[bucket - 1], .066, .36 * Math.sin(bucket * 2.4));
     }
     if (pro3DState.formation >= 1) {
       pro3DState.forming = false;
@@ -2735,7 +2920,6 @@ function animatePro3D() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
 
-  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
 
   // Position & scale react to viewport + scroll
   const isDesktop = w >= 960;
@@ -2759,10 +2943,10 @@ function animatePro3D() {
     : 0;
 
   // Global backdrop fade when scrolling over dense text sections
-  const baseOpacity = isLight ? 0.42 : (s < 0.12 ? 0.94 : Math.max(0.36, 0.88 - s * 0.46));
+  const baseOpacity = (s < 0.12 ? 0.94 : Math.max(0.36, 0.88 - s * 0.46));
 
   // Subtle background glyph columns
-  if (!isLight && pro3DState.bgColumns) {
+  if (pro3DState.bgColumns) {
     ctx.font = '500 10px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
     for (let i = 0; i < pro3DState.bgColumns.length; i++) {
@@ -2775,7 +2959,7 @@ function animatePro3D() {
   }
 
   // Luminous radial aura behind the rose
-  if (!isLight && f > 0.15) {
+  if (f > 0.15) {
     const aura = ctx.createRadialGradient(centerX, centerY - scale * 0.25, 10, centerX, centerY - scale * 0.25, scale * 1.15);
     aura.addColorStop(0, `rgba(244, 63, 94, ${(0.16 * baseOpacity * f).toFixed(3)})`);
     aura.addColorStop(0.55, `rgba(16, 185, 129, ${(0.07 * baseOpacity * f).toFixed(3)})`);
@@ -2865,13 +3049,16 @@ function animatePro3D() {
   }
 
   ctx.restore();
-  pro3DState.reqId = requestAnimationFrame(animatePro3D);
+  if (!prefersReduced) {
+    pro3DState.reqId = requestAnimationFrame(animatePro3D);
+  }
 }
 
 /* ==========================================================================
    TASK 2: 3D GYROSCOPIC CARD TILT & SPECULAR Z-AXIS GLARE
    ========================================================================== */
 function initPro3DCardTilt() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cards = document.querySelectorAll('.project-card, .stat-card, .highlight-card');
 
   cards.forEach(card => {
@@ -2921,18 +3108,39 @@ function checkShowWelcomeModal() {
   const enterBtn = document.getElementById('btn-dismiss-welcome');
   if (!modal) return;
 
-  const hasSeenModal = localStorage.getItem('portfolio-welcome-seen');
-  if (hasSeenModal) {
-    triggerGTAMissionPassed('WELCOME TO VICE CITY', 'WELCOME TO SURYANSH SHARMA PORTFOLIO');
-    return;
-  }
-
-  let selectedChoice = localStorage.getItem('portfolio-mode') || 'arcade';
   modal.style.display = 'flex';
   modal.setAttribute('aria-hidden', 'false');
+  if (modal.dataset.bound) {
+    modal.refresh();
+    return;
+  }
+  modal.dataset.bound = 'true';
+  modal.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { event.stopPropagation(); enterBtn.click(); }
+    if (event.key === 'Tab') {
+      if (event.shiftKey && event.target === arcadeCard) { event.preventDefault(); enterBtn.focus(); }
+      if (!event.shiftKey && event.target === enterBtn) { event.preventDefault(); arcadeCard.focus(); }
+    }
+  });
+  let selectedChoice;
+  modal.refresh = () => {
+    selectedChoice = document.documentElement.dataset.mode;
+    updateChoiceUI();
+    (selectedChoice === 'pro' ? proCard : arcadeCard).focus();
+  };
+  for (const card of [arcadeCard, proCard]) {
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.onkeydown = e => {
+      if (['Enter',' '].includes(e.key)) { e.preventDefault(); card.click(); }
+    };
+  }
+  modal.refresh();
 
   function updateChoiceUI() {
     if (arcadeCard && proCard) {
+      arcadeCard.setAttribute('aria-pressed', selectedChoice === 'arcade');
+      proCard.setAttribute('aria-pressed', selectedChoice === 'pro');
       if (selectedChoice === 'arcade') {
         arcadeCard.classList.add('active');
         proCard.classList.remove('active');
@@ -2964,7 +3172,7 @@ function checkShowWelcomeModal() {
     enterBtn.addEventListener('click', () => {
       modal.style.display = 'none';
       modal.setAttribute('aria-hidden', 'true');
-      localStorage.setItem('portfolio-welcome-seen', 'true');
+      document.getElementById('choose-mode').focus();
       playGTAMissionPassedChime();
       triggerGTAMissionPassed('INTERFACE READY', `MODE: ${selectedChoice.toUpperCase()}`);
     });
@@ -2975,6 +3183,8 @@ function checkShowWelcomeModal() {
    GTA RAP SHEET & POLICE DOSSIER MODAL SYSTEM
    ========================================================================== */
 function openRapSheetModal() {
+  const photo = document.querySelector('.mugshot-img');
+  photo.src = photo.dataset.src;
   const modal = document.getElementById('gta-rapsheet-modal');
   if (!modal) return;
   modal.style.display = 'flex';
@@ -3028,6 +3238,150 @@ function initRapSheetModal() {
       closeRapSheetModal();
     }
   });
+}
+
+/* ==========================================================================
+   PORTFOLIO V2 HYDRATION, CATEGORY FILTERING & ACCESSIBLE POLISH
+   ========================================================================== */
+function initV2Portfolio() {
+  const data = window.PORTFOLIO_DATA;
+  if (!data) return;
+
+  // 1. Hydrate Project Cards with Status Pill & Case Study Link (if not already present)
+  (data.projects || []).forEach((proj) => {
+    const card = document.getElementById(proj.cardId);
+    if (!card) return;
+    const info = card.querySelector('.project-info');
+    if (info && !info.querySelector('.v2-card-status-row')) {
+      const statusRow = document.createElement('div');
+      statusRow.className = 'v2-card-status-row';
+      statusRow.innerHTML = `<span class="v2-status-pill">${proj.status}</span>${proj.featured ? '<span class="v2-featured-pill">★ Featured</span>' : ''}`;
+      info.insertBefore(statusRow, info.firstChild);
+    }
+    const links = card.querySelector('.project-links');
+    if (links && !links.querySelector('[data-route]')) {
+      const csLink = document.createElement('a');
+      csLink.href = `/projects/${proj.slug}`;
+      csLink.className = 'btn btn-sm btn-secondary';
+      csLink.setAttribute('data-route', `/projects/${proj.slug}`);
+      csLink.textContent = 'Case Study';
+      links.appendChild(csLink);
+    }
+  });
+
+  const grid = document.querySelector('.projects-grid');
+  const tech = document.getElementById('tech-filter');
+  const filters = document.getElementById('project-filters');
+  for (const category of new Set(data.projects.flatMap(project => project.categories))) {
+    if ([...filters.querySelectorAll('button')].some(btn => btn.dataset.filter === category)) continue;
+    const button = document.createElement('button');
+    button.className = 'v2-filter-btn';
+    button.dataset.filter = button.textContent = category;
+    filters.append(button);
+  }
+  const buttons = [...document.querySelectorAll('#project-filters button')];
+  const count = document.getElementById('project-count');
+  const discovered = new Set();
+  const progress = document.getElementById('missions');
+  const updateProgress = () => progress.textContent = discovered.size + '/' + data.projects.length + ' missions explored';
+  updateProgress();
+  for (const project of data.projects) {
+    const card = document.getElementById(project.cardId);
+    grid.append(card);
+    const dialog = document.getElementById(project.dialogId);
+    const title = dialog.querySelector('h2');
+    dialog.setAttribute('aria-label', project.title);
+    const caption = document.createElement('p');
+    caption.textContent = project.executionType;
+    title?.after(caption);
+    const caseLink = document.createElement('a');
+    caseLink.textContent = 'Read case study →';
+    caseLink.href = caseLink.dataset.route = '/projects/' + project.slug;
+    caseLink.onclick = () => dialog.close();
+    caption.after(caseLink);
+    new MutationObserver(() => {
+      if (dialog.open) {
+        discovered.add(project.slug);
+        updateProgress();
+      }
+    }).observe(dialog,{attributes:true,attributeFilter:['open']});
+  }
+  for (const name of [...new Set(data.projects.flatMap(p => p.technologies))].sort()) tech.add(new Option(name,name));
+  function filterProjects(category) {
+    let total = 0;
+    buttons.forEach(btn => {
+      const active = btn.dataset.filter === category;
+      btn.classList.toggle('active',active);
+      btn.setAttribute('aria-pressed',active);
+    });
+    for (const project of data.projects) {
+      const visible = (category === 'all' || (category === 'featured' && project.featured) ||
+        project.categories.includes(category)) && (!tech.value || project.technologies.includes(tech.value));
+      document.getElementById(project.cardId).hidden = !visible;
+      if (visible) total++;
+    }
+    count.textContent = total ? total + ' of ' + data.projects.length + ' projects' : 'No matches. Try another technology or category.';
+  }
+  buttons.forEach(btn => btn.onclick = () => filterProjects(btn.dataset.filter));
+  tech.onchange = () => filterProjects(buttons.find(b => b.classList.contains('active')).dataset.filter);
+  filterProjects('all');
+
+  // 3. Hydrate Research Highlights Grid
+  const researchGrid = document.getElementById('homepage-research-grid');
+  if (researchGrid && data.research && data.research.studies) {
+    researchGrid.innerHTML = data.research.studies
+      .map(
+        (s) => `
+      <article class="v2-research-card scroll-reveal">
+        <span class="v2-status-pill">${s.status}</span>
+        <h3>${s.title}</h3>
+        <p>${s.abstract}</p>
+        <div class="v2-card-footer">
+          <a href="/research/${s.slug}" class="btn btn-sm btn-outline" data-route="/research/${s.slug}">Read Study</a>
+          <a href="/projects/${s.projectSlug}" class="btn btn-sm btn-secondary" data-route="/projects/${s.projectSlug}">Case Study</a>
+        </div>
+      </article>`
+      )
+      .join('');
+  }
+
+  // 4. Hydrate Technical Writing Grid
+  const writingGrid = document.getElementById('homepage-writing-grid');
+  if (writingGrid && data.articles) {
+    writingGrid.innerHTML = data.articles
+      .map(
+        (a) => `
+      <article class="v2-research-card scroll-reveal">
+        <span class="v2-status-pill">${a.category} &bull; ${a.readingTime}</span>
+        <h3>${a.title}</h3>
+        <p>${a.summary}</p>
+        <div class="v2-card-footer">
+          <a href="/blog/${a.slug}" class="btn btn-sm btn-outline" data-route="/blog/${a.slug}">Read Note</a>
+        </div>
+      </article>`
+      )
+      .join('');
+  }
+
+  // 5. Hydrate Evidence-Based Skills for Pro Mode
+  const skillsHost = document.getElementById('pro-evidence-skills');
+  if (skillsHost && data.skills) {
+    skillsHost.innerHTML = data.skills
+      .map(
+        (cat) => `
+      <div class="v2-skill-cat">
+        <h3>${cat.category}</h3>
+        <ul class="v2-skill-evidence-list">
+          ${cat.items
+            .map(
+              (item) => `<li><strong>${item.name}</strong><span>${item.evidence}</span></li>`
+            )
+            .join('')}
+        </ul>
+      </div>`
+      )
+      .join('');
+  }
 }
 
 

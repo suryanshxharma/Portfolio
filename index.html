@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Suryansh Sharma (suryanshxharma) | Machine Learning Engineer &amp; Growth Hacker</title>
+  <title>Suryansh Sharma (suryanshxharma) | AI/ML Engineer &amp; Applied AI Researcher</title>
   <meta name="description"
-    content="Official portfolio of Suryansh Sharma (@suryanshxharma). Machine Learning Engineer &amp; Technical Growth Hacker specializing in Explainable AI (XAI), Vision Transformers, sequential quant pipelines, and autonomous B2B SaaS growth.">
+    content="Portfolio of Suryansh Sharma (@suryanshxharma) — AI/ML Engineer &amp; Applied AI Researcher building explainable computer vision, reinforcement learning, autonomous agents, and full-stack AI systems.">
   <meta name="keywords" content="suryanshxharma, suryansh xharma, Suryansh Sharma, Suryansh Sharma JUIT, suryanshxharma portfolio, suryanshxharma github, suryanshxharma twitter, suryanshxharma linkedin, Machine Learning Engineer, Technical Growth Hacker, JUIT Solan">
   <meta name="author" content="Suryansh Sharma (suryanshxharma)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
 
   <!-- Favicons & Browser Icons -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
@@ -20,7 +20,7 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://suryanshxharma.vercel.app/">
-  <meta property="og:title" content="Suryansh Sharma (suryanshxharma) | ML Engineer &amp; Growth Hacker">
+  <meta property="og:title" content="Suryansh Sharma (suryanshxharma) | AI/ML Engineer &amp; Applied AI Researcher">
   <meta property="og:description" content="Official portfolio of Suryansh Sharma (@suryanshxharma). Deep Learning (ViT, ResNet-50, XAI), quant time-series forecasting, and high-retention creator growth.">
   <meta property="og:image" content="https://suryanshxharma.vercel.app/pics/gta_slide_1.png">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://suryanshxharma.vercel.app/">
-  <meta name="twitter:title" content="Suryansh Sharma (suryanshxharma) | ML Engineer &amp; Growth Hacker">
+  <meta name="twitter:title" content="Suryansh Sharma (suryanshxharma) | AI/ML Engineer &amp; Applied AI Researcher">
   <meta name="twitter:description" content="Official portfolio of Suryansh Sharma (@suryanshxharma). Machine Learning Engineer &amp; Technical Growth Builder.">
   <meta name="twitter:image" content="https://suryanshxharma.vercel.app/pics/gta_slide_1.png">
 
@@ -90,10 +90,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Permanent+Marker&family=Fira+Code:wght@400;500&family=UnifrakturMaguntia&family=Rajdhani:wght@500;600;700&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
-
-  <!-- Three.js CDN for Interactive 3D Graphics in Pro Mode -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <link rel="stylesheet" href="/style.css">
 
   <!-- Prevent FOUC & Force Scroll to Top on Reload -->
   <script>
@@ -103,29 +100,23 @@
       }
       window.scrollTo(0, 0);
 
-      const storedTheme = localStorage.getItem('theme');
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      const activeTheme = storedTheme || systemTheme;
-      document.documentElement.dataset.theme = activeTheme;
-
-      // Update HTML color-scheme meta
-      document.addEventListener('DOMContentLoaded', () => {
-        window.scrollTo(0, 0);
-        const meta = document.querySelector('meta[name="color-scheme"]');
-        if (meta) {
-          meta.content = activeTheme === 'dark' ? 'dark' : 'light';
-        }
-      });
+      window.preferences = {
+        getItem(key) { try { return localStorage.getItem(key); } catch { return null; } },
+        setItem(key, value) { try { localStorage.setItem(key, value); } catch {} }
+      };
+      document.documentElement.dataset.mode = location.pathname === '/arcade' ||
+        (location.pathname === '/' && preferences.getItem('portfolio-mode') === 'arcade') ? 'arcade' : 'pro';
     })();
   </script>
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <!-- GTA Custom Reticle Cursor Follower -->
   <div id="gta-custom-cursor" class="gta-custom-cursor" aria-hidden="true"></div>
 
   <!-- GTA Vice City Loading Screen Overlay -->
-  <div id="gta-loading-screen" class="gta-loading-screen">
+  <div id="gta-loading-screen" role="dialog" aria-label="Arcade intro" class="gta-loading-screen">
     <div class="gta-palm-silhouettes" aria-hidden="true"></div>
     <div class="gta-loading-bg-slides">
       <div class="gta-slide slide-1 active">
@@ -151,7 +142,7 @@
               <div class="gta-logo-pink-line"></div>
             </div>
           </div>
-          <span class="gta-city-tag">ASSET #01 • GRAD-CAM HEATMAPS • 97.9% ACCURACY</span>
+          <span class="gta-city-tag">ASSET #01 • GRAD-CAM HEATMAPS • 97.9% REPORTED VALIDATION ACCURACY</span>
         </div>
       </div>
 
@@ -281,8 +272,9 @@
         <span class="gta-loading-tip" id="gta-loading-tip">Tip: Click project cards or launch terminal commands to earn 6-Star Reputation!</span>
         <span class="gta-loading-pct" id="gta-loading-pct">0%</span>
       </div>
-      <button id="gta-enter-btn" class="gta-enter-btn" style="display: none;">
-        <span>ENTER PORTFOLIO ▶</span>
+      <button type="button" id="intro-audio" class="intro-audio">Enable sound</button>
+      <button id="gta-enter-btn" class="gta-enter-btn">
+        <span>Skip intro ▶</span>
       </button>
     </div>
   </div>
@@ -300,7 +292,7 @@
   </div>
 
   <!-- Welcome Mode Guide Modal ("Choose Your Experience") -->
-  <div id="mode-welcome-modal" class="mode-welcome-overlay" aria-hidden="true" style="display: none;">
+  <div id="mode-welcome-modal" role="dialog" aria-label="Choose an interface" class="mode-welcome-overlay" aria-hidden="true" style="display: none;">
     <div class="mode-welcome-card">
       <div class="welcome-header">
         <span class="welcome-badge">SELECT INTERFACE</span>
@@ -355,7 +347,7 @@
       <!-- Suspect Identification & Mugshot Row -->
       <div class="rapsheet-profile-row">
         <div class="rapsheet-mugshot-frame">
-          <img src="pics/gta_slide_1.png" alt="Mugshot: Suryansh Sharma" class="mugshot-img">
+          <img data-src="/pics/gta_slide_1.webp" alt="Mugshot: Suryansh Sharma" class="mugshot-img">
           <div class="mugshot-height-lines">
             <span>6'0"</span>
             <span>5'9"</span>
@@ -382,7 +374,7 @@
           </div>
           <div class="bio-row">
             <span class="bio-k">PRIMARY CHARGES:</span>
-            <span class="bio-v text-red">Possession of 97.91% Model Accuracy with intent to eliminate black-box opacity. Severe disruption of commercial SaaS using 100% free UPI redirection webhooks.</span>
+            <span class="bio-v text-red">Possession of 97.91% reported validation accuracy with intent to eliminate black-box opacity. Severe disruption of commercial SaaS using 100% free UPI redirection webhooks.</span>
           </div>
           <div class="bio-row">
             <span class="bio-k">BOUNTY RESPECT:</span>
@@ -410,13 +402,13 @@
             <td class="code-font">MIS-001</td>
             <td><strong>Crop Disease XAI Detection</strong></td>
             <td>PyTorch, ViT, ResNet-50, Grad-CAM, LIME</td>
-            <td>Achieved 97.91% validation accuracy, 0.99 ROC-AUC across 38 crop pathologies; calibrated via MC-Dropout.</td>
+            <td>Reported 97.91% validation accuracy, 0.99 ROC-AUC across 38 crop pathologies; calibrated via MC-Dropout.</td>
           </tr>
           <tr>
             <td class="code-font">MIS-002</td>
             <td><strong>Sequential Stock Prediction</strong></td>
             <td>TensorFlow, GRU, LSTM, scikit-learn</td>
-            <td>Engineered 21 financial signals (RSI/MACD/Bollinger); zero forward temporal leakage; 89.4% directional accuracy.</td>
+            <td>Engineered 21 financial signals (RSI/MACD/Bollinger); chronological split, reported GRU directional accuracy of 56.4%.</td>
           </tr>
           <tr>
             <td class="code-font">MIS-003</td>
@@ -428,7 +420,7 @@
             <td class="code-font">MIS-004</td>
             <td><strong>BillFlow WA: WhatsApp Billing SaaS</strong></td>
             <td>WhatsApp API, UPI Redirection, Web Audio</td>
-            <td>Slashed 100% of third-party API invoice expenses for SMBs using zero-cost payment redirect hooks.</td>
+            <td>Used WhatsApp links to avoid per-message template fees.</td>
           </tr>
           <tr>
             <td class="code-font">MIS-005</td>
@@ -491,7 +483,7 @@
           <button type="button" class="btn-rapsheet-action btn-print-rapsheet" id="btn-print-rapsheet">
             <span>🖨️ PRINT OFFICIAL RAP SHEET</span>
           </button>
-          <a href="Suryansh_Sharma_Resume.pdf" download="Suryansh_Sharma_Resume.pdf" class="btn-rapsheet-action btn-pdf-rapsheet" target="_blank" rel="noopener noreferrer">
+          <a href="/Suryansh_Sharma_Resume.pdf" download="Suryansh_Sharma_Resume.pdf" class="btn-rapsheet-action btn-pdf-rapsheet" target="_blank" rel="noopener noreferrer">
             <span>📥 DOWNLOAD STANDARD RESUME (PDF)</span>
           </a>
         </div>
@@ -503,7 +495,7 @@
   <div id="sa-pause-menu" class="sa-pause-stage" aria-hidden="true" style="display: none;">
     <div class="sa-pause-backdrop"></div>
     <div class="sa-pause-corner-photo" id="sa-pause-photo">
-      <img src="pics/gta_slide_1.png" alt="San Andreas Art" id="sa-pause-photo-img">
+      <img data-src="/pics/gta_slide_1.webp" alt="San Andreas Art" id="sa-pause-photo-img">
     </div>
     <div class="sa-pause-header" id="sa-pause-header">PAUSE // SURYANSH SHARMA</div>
     
@@ -527,13 +519,16 @@
     </div>
   </div>
 
+  <audio id="arcade-intro" preload="none" src="/audio/intro.mp3"></audio>
+  <audio id="radio-tuning" preload="none" src="/audio/tuner.mp3"></audio>
+  <audio id="radio-player" preload="none" loop></audio>
   <!-- GTA Radio Station Dial Wheel Popup -->
-  <div id="gta-radio-wheel-modal" class="gta-radio-wheel-modal" aria-hidden="true" style="display: none;">
+  <div id="gta-radio-wheel-modal" role="dialog" aria-label="Vice City audio dial" aria-modal="true" class="gta-radio-wheel-modal" aria-hidden="true" style="display: none;">
     <div class="radio-wheel-overlay"></div>
     <div class="radio-wheel-container">
       <div class="radio-wheel-title">VICE CITY AUDIO DIAL</div>
       <div class="radio-station-cards">
-        <button class="station-card active" data-station="0">
+        <button class="station-card" data-station="0">
           <span class="st-icon">📻</span>
           <span class="st-name">FLASH FM</span>
           <span class="st-genre">Pop / Synthwave 80s</span>
@@ -554,7 +549,10 @@
           <span class="st-genre">West Coast Hip Hop / Lo-Fi</span>
         </button>
       </div>
+      <p id="radio-status" role="status">Select a station</p>
+      <label class="radio-level">Volume <input type="range" id="radio-volume" min="0" max="100" value="55"></label>
       <div class="radio-wheel-controls">
+        <button id="radio-play" class="radio-sub-btn">Play</button>
         <button id="radio-mute-btn" class="radio-sub-btn">Mute Audio 🔇</button>
         <button id="radio-close-btn" class="radio-sub-btn">Close Dial ✕</button>
       </div>
@@ -577,15 +575,15 @@
 
   <!-- GTA Scroll Background Artwork Cross-Fader -->
   <div id="gta-scroll-bg" class="gta-scroll-bg-container" aria-hidden="true">
-    <div class="gta-scroll-slide slide-hero active" style="background-image: url('pics/gta_slide_1.png');" data-bg-section="hero"></div>
-    <div class="gta-scroll-slide slide-about" style="background-image: url('pics/gta_slide_8.png');" data-bg-section="about"></div>
-    <div class="gta-scroll-slide slide-experience" style="background-image: url('pics/gta_slide_9.png');" data-bg-section="experience"></div>
-    <div class="gta-scroll-slide slide-terminal" style="background-image: url('pics/gta_slide_4.png');" data-bg-section="terminal"></div>
-    <div class="gta-scroll-slide slide-projects" style="background-image: url('pics/gta_slide_10.png');" data-bg-section="projects"></div>
-    <div class="gta-scroll-slide slide-services" style="background-image: url('pics/gta_slide_11.png');" data-bg-section="services"></div>
-    <div class="gta-scroll-slide slide-skills" style="background-image: url('pics/gta_slide_12.png');" data-bg-section="skills"></div>
-    <div class="gta-scroll-slide slide-leadership" style="background-image: url('pics/gta_slide_2.jpg');" data-bg-section="leadership"></div>
-    <div class="gta-scroll-slide slide-contact" style="background-image: url('pics/gta_slide_7.jpg');" data-bg-section="contact"></div>
+    <div class="gta-scroll-slide slide-hero active" data-art="/pics/gta_slide_1.webp" data-bg-section="hero"></div>
+    <div class="gta-scroll-slide slide-about" data-art="/pics/gta_slide_8.webp" data-bg-section="about"></div>
+    <div class="gta-scroll-slide slide-experience" data-art="/pics/gta_slide_9.webp" data-bg-section="experience"></div>
+    <div class="gta-scroll-slide slide-terminal" data-art="/pics/gta_slide_4.webp" data-bg-section="terminal"></div>
+    <div class="gta-scroll-slide slide-projects" data-art="/pics/gta_slide_10.webp" data-bg-section="projects"></div>
+    <div class="gta-scroll-slide slide-services" data-art="/pics/gta_slide_11.webp" data-bg-section="services"></div>
+    <div class="gta-scroll-slide slide-skills" data-art="/pics/gta_slide_12.webp" data-bg-section="skills"></div>
+    <div class="gta-scroll-slide slide-leadership" data-art="/pics/gta_slide_2.webp" data-bg-section="leadership"></div>
+    <div class="gta-scroll-slide slide-contact" data-art="/pics/gta_slide_7.webp" data-bg-section="contact"></div>
     <div class="gta-scroll-overlay"></div>
   </div>
 
@@ -598,13 +596,15 @@
 
       <nav class="nav-links" id="nav-menu" aria-label="Main Navigation">
         <a href="#about" class="nav-link" data-section="about"><span class="nav-link-badge">01</span> About</a>
-        <a href="#experience" class="nav-link" data-section="experience"><span class="nav-link-badge">02</span> Experience</a>
-        <a href="#terminal" class="nav-link" data-section="terminal"><span class="nav-link-badge">03</span> Terminal</a>
-        <a href="#projects" class="nav-link" data-section="projects"><span class="nav-link-badge">04</span> Projects</a>
-        <a href="#services" class="nav-link" data-section="services"><span class="nav-link-badge">05</span> Services</a>
-        <a href="#skills" class="nav-link" data-section="skills"><span class="nav-link-badge">06</span> Skills</a>
-        <a href="#leadership" class="nav-link" data-section="leadership"><span class="nav-link-badge">07</span> Leadership</a>
+        <a href="#projects" class="nav-link" data-section="projects"><span class="nav-link-badge">02</span> Projects</a>
+        <a href="#research" class="nav-link" data-section="research"><span class="nav-link-badge">03</span> Research</a>
+        <a href="#experience" class="nav-link" data-section="experience"><span class="nav-link-badge">04</span> Experience</a>
+        <a href="#skills" class="nav-link" data-section="skills"><span class="nav-link-badge">05</span> Skills</a>
+        <a href="#writing" class="nav-link" data-section="writing"><span class="nav-link-badge">06</span> Writing</a>
+        <a href="#terminal" class="nav-link" data-section="terminal"><span class="nav-link-badge">07</span> Terminal</a>
         <a href="#contact" class="nav-link btn-contact-nav" data-section="contact"><span class="nav-link-badge">08</span> Contact</a>
+        <a href="#leadership" class="nav-link">Achievements</a>
+        <a href="/Suryansh_Sharma_Resume.pdf" download class="nav-link">Resume ↓</a>
       </nav>
 
       <div class="nav-controls">
@@ -633,9 +633,9 @@
 
         <!-- GTA Vice City Radio Station Tuner -->
         <div class="gta-radio-widget">
-          <button id="gta-radio-toggle" class="gta-radio-btn" title="Click to tune Vice City Radio">
+          <button id="gta-radio-toggle" aria-expanded="false" aria-controls="gta-radio-wheel-modal" aria-label="Open radio dial" class="gta-radio-btn" title="Click to tune Vice City Radio">
             <span class="radio-icon">📻</span>
-            <span class="radio-station-name" id="gta-station-name">FLASH FM</span>
+            <span class="radio-station-name" id="gta-station-name">RADIO</span>
             <span class="radio-equalizer" id="radio-eq">
               <span></span><span></span><span></span>
             </span>
@@ -662,22 +662,6 @@
           <button type="button" class="accent-dot" data-accent="amber" style="--accent-c: #f59e0b;" title="Venture Amber"></button>
         </div>
 
-        <button id="theme-toggle" class="theme-btn" aria-label="Toggle light and dark theme">
-          <!-- Light Icon -->
-          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path
-              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
-            </path>
-          </svg>
-          <!-- Dark Icon -->
-          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-        </button>
-
         <button id="mobile-menu-toggle" class="mobile-toggle" aria-expanded="false" aria-controls="nav-menu"
           aria-label="Open main menu">
           <span></span>
@@ -688,58 +672,52 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero Section -->
     <section class="hero-section" id="hero">
       <div class="hero-content">
         <div class="badge-container scroll-fade">
           <span class="pulse-dot"></span>
-          <span class="hero-badge">Available for building something that has a impact</span>
+          <span class="hero-badge">Open to engineering roles &amp; freelance projects</span>
         </div>
         <h1 class="hero-title scroll-fade">
-          Hi, I'm <span class="gradient-text">Suryansh Sharma</span> <span class="hero-handle">(@suryanshxharma)</span>, <br>
-          Machine Learning Developer &amp; Growth Hacker
+          <span class="gradient-text">Suryansh Sharma</span> <span class="hero-role">AI/ML Engineer &amp; Technical Growth Builder</span>
         </h1>
         <p class="hero-subtitle scroll-fade">
-          Bridging the gap between complex AI engineering and real-world business growth.
+          I build AI systems and automate workflows for engineering teams and founders. I also help creators grow their audiences through video editing, storytelling and distribution.
         </p>
 
-        <div class="hero-actions scroll-fade">
+        <div class="hero-actions">
           <a href="#projects" class="btn btn-primary">
-            <span>Explore My Work</span>
+            <span>Explore Projects</span>
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </a>
-          <a href="Suryansh_Sharma_Resume.pdf" download="Suryansh_Sharma_Resume.pdf" class="btn btn-primary btn-hero-resume" id="btn-download-resume" target="_blank" rel="noopener noreferrer">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Resume (PDF)</span>
+          <a href="/research" class="btn btn-secondary" data-route="/research">
+            <span>View Research</span>
           </a>
-          <a href="#terminal" class="btn btn-secondary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="4 17 10 11 4 5"></polyline>
-              <line x1="12" y1="19" x2="20" y2="19"></line>
-            </svg>
-            <span>Launch Terminal</span>
+          <a href="/Suryansh_Sharma_Resume.pdf" download="Suryansh_Sharma_Resume.pdf" class="btn btn-secondary btn-hero-resume" id="btn-download-resume" target="_blank" rel="noopener noreferrer">
+            <span>Download Resume</span>
           </a>
+          <a href="https://github.com/suryanshxharma" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+          <a href="https://linkedin.com/in/suryanshxharma" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
+          <button type="button" class="btn btn-outline btn-enter-gta" id="btn-enter-gta" title="Play the arcade intro with sound">
+            <span>Enter GTA Experience</span>
+          </button>
         </div>
       </div>
 
+      <div class="mode-tools"><button id="choose-mode">Choose interface</button> <button id="replay-intro">Play arcade intro</button> <button id="arcade-audio" aria-pressed="false">Arcade sound off</button><span id="missions" role="status"></span></div>
       <!-- Pro Mode Live Generative Telemetry HUD (Hidden in GTA Mode) -->
-      <div class="pro-glyph-hud" id="pro-glyph-hud" aria-live="polite">
+      <div class="pro-glyph-hud" id="pro-glyph-hud">
         <span class="pro-glyph-dot"></span>
         <span class="pro-glyph-fn" id="pro-glyph-fn">episodes/rose.py &gt; grow_stem()</span>
         <span class="pro-glyph-stage" id="pro-glyph-stage">growing stem</span>
         <span class="pro-glyph-counter" id="pro-glyph-counter">0 / 456</span>
-        <button type="button" class="pro-glyph-sound" id="pro-glyph-sound" title="Toggle Generative Soundscape">🔊 Sound</button>
+        <button type="button" class="pro-glyph-sound muted" id="pro-glyph-sound" aria-label="Rose soundscape" aria-pressed="false" title="Toggle rose soundscape">🔇 Sound</button>
         <button type="button" class="pro-glyph-replay" id="pro-glyph-replay" title="Replay Rose Formation">↻ Bloom</button>
       </div>
 
@@ -753,165 +731,30 @@
     </section>
 
     <!-- About Section -->
-    <section class="about-section" id="about">
-      <div class="section-container">
-        <div class="gta-section-header scroll-reveal">
-          <span class="gta-section-badge">// TAB 01 • STATS & DOSSIER</span>
-          <h2 class="section-title">About Me</h2>
-        </div>
-        <div class="about-grid">
-          <div class="about-text scroll-reveal">
-            <p>
-              I am a Computer Science engineer and technical growth builder who bridges high-rigor AI engineering with real-world digital distribution. Whether architecting deep learning pipelines with post-hoc interpretability or scaling creator audiences through high-retention video storytelling and multi-agent automations, my work is driven by one core philosophy: <strong>engineering precision paired with measurable impact.</strong>
-            </p>
-            <p>
-              As a former professional esports athlete, I bring high-intensity competitive focus, split-second analytical reflexes, and viewer psychology to everything I build—from algorithmic pacing in short-form content to leakage-free sequential neural networks. I operate as both a technical deep-diver for engineering teams and an end-to-end growth catalyst for founders and creators.
-            </p>
-            <div class="quick-stats">
-              <div class="stat-card">
-                <span class="stat-number">97.9%</span>
-                <span class="stat-label">Model Accuracy (XAI)</span>
-              </div>
-              <div class="stat-card">
-                <span class="stat-number">10+</span>
-                <span class="stat-label">Accounts Scaled</span>
-              </div>
-              <div class="stat-card">
-                <span class="stat-number">Multi-Agent</span>
-                <span class="stat-label">AI Growth Engines</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="about-cards scroll-reveal">
-            <div class="highlight-card">
-              <div class="card-icon" aria-hidden="true">🧠</div>
-              <h3>Deep Learning & Computer Vision</h3>
-              <p>Developing advanced networks using hybrid architectures (ResNet + Vision Transformers) with post-hoc Explainability built-in (LIME, Grad-CAM).</p>
-            </div>
-            <div class="highlight-card">
-              <div class="card-icon" aria-hidden="true">📈</div>
-              <h3>Sequential Forecasting & Quant</h3>
-              <p>Designing time-series prediction systems utilizing zero-leakage chronology validation to prevent data contamination in LSTM/GRU comparisons.</p>
-            </div>
-            <div class="highlight-card">
-              <div class="card-icon" aria-hidden="true">🤖</div>
-              <h3>Agentic Automations & MVPs</h3>
-              <p>Orchestrating autonomous multi-agent pipelines for internet scraping, intent extraction, customized copy writing, and lead scoring.</p>
-            </div>
-            <div class="highlight-card">
-              <div class="card-icon" aria-hidden="true">🎬</div>
-              <h3>High-Retention Video & Growth</h3>
-              <p>Former pro esports athlete translating high-intensity pacing, sound design, and audience psychology into viral, retention-first video content.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section class="experience-section" id="experience">
-      <div class="section-container">
-        <div class="gta-section-header scroll-reveal">
-          <span class="gta-section-badge">// TAB 02 • BRIEFING & TIMELINE</span>
-          <h2 class="section-title">Work Experience</h2>
-          <p class="section-subtitle">A timeline of my professional roles delivering production-grade
-            software and automation pipelines.</p>
-        </div>
-
-        <div class="experience-timeline-container">
-          <!-- Experience Item 1 -->
-          <div class="experience-card-item scroll-reveal">
-            <div class="exp-card-header">
-              <div class="exp-role-info">
-                <h3>Full-Stack AI & Automation Developer</h3>
-                <span class="exp-company">Self-Employed (Part-Time)</span>
-              </div>
-              <div class="exp-meta-info text-right">
-                <span class="exp-date">2022 - 2026</span>
-                <span class="exp-location">Remote</span>
-              </div>
-            </div>
-            <ul class="exp-bullets">
-              <li>Architected and deployed 5+ full-stack web applications for small- to medium-sized enterprises,
-                integrating OpenAI and NLP-based conversational agents (via Dialogflow) to automate user intent
-                recognition and streamline transactional booking workflows.</li>
-              <li>Engineered programmatic generative AI pipelines using Large Language Model (LLM) APIs to automate
-                high-volume SEO optimisation workflows, directly accelerating client conversion rates and boosting
-                inbound lead generation by 25%.</li>
-              <li>Designed automated API scheduling infrastructure and data-driven delivery workflows, reducing system
-                response times by 40% and optimising user touchpoints to drive a measurable 40% increase in engagement
-                metrics.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Terminal Section -->
-    <section class="terminal-section" id="terminal">
-      <div class="section-container">
-        <div class="gta-section-header scroll-reveal">
-          <span class="gta-section-badge">// TAB 03 • MAINFRAME & CLI</span>
-          <h2 class="section-title">Interactive Terminal CLI</h2>
-          <p class="section-subtitle">Query my experience directly via standard shell commands or
-            select a quick shortcut.</p>
-        </div>
-
-        <div class="terminal-container scroll-reveal">
-          <div class="terminal-bar">
-            <div class="terminal-dots">
-              <span class="dot close"></span>
-              <span class="dot minimize"></span>
-              <span class="dot expand"></span>
-            </div>
-            <div class="terminal-title">suryansh@developer-node:~</div>
-            <div class="terminal-status">Online</div>
-          </div>
-
-          <div class="terminal-window" id="terminal-body">
-            <div class="terminal-output">
-              <p class="text-dim">Suryansh Sharma Developer Node OS v1.0.0 (x86_64-apple-darwin)</p>
-              <p class="text-dim">Type <span class="cmd-text">help</span> to view all available commands or choose
-                a query below.</p>
-              <p>&nbsp;</p>
-              <div id="terminal-history"></div>
-            </div>
-            <div class="terminal-prompt-line">
-              <span class="prompt-symbol">suryansh@juit:~$</span>
-              <input type="text" id="terminal-input" autocomplete="off" spellcheck="false"
-                aria-label="Terminal input line" placeholder="...">
-            </div>
-          </div>
-
-          <div class="terminal-shortcuts">
-            <button class="terminal-btn-cmd" data-cmd="about">about</button>
-            <button class="terminal-btn-cmd" data-cmd="projects">projects</button>
-            <button class="terminal-btn-cmd" data-cmd="skills">skills</button>
-            <button class="terminal-btn-cmd" data-cmd="esports">esports 🎮</button>
-            <button class="terminal-btn-cmd" data-cmd="git log">git log</button>
-            <button class="terminal-btn-cmd" data-cmd="cat resume">cat resume</button>
-            <button class="terminal-btn-cmd" data-cmd="dossier">dossier 📋</button>
-            <button class="terminal-btn-cmd" data-cmd="sudo hire">sudo hire ⚡</button>
-            <button class="terminal-btn-cmd" data-cmd="clear">clear</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Grid Section -->
     <section class="projects-section" id="projects">
       <div class="section-container">
         <div class="gta-section-header scroll-reveal">
-          <span class="gta-section-badge">// TAB 04 • MISSIONS & PORTFOLIO</span>
-          <h2 class="section-title">Core Project Portfolios</h2>
-          <p class="section-subtitle">Explore a curated selection of systems spanning computer vision,
-            quantitative modeling, autonomous agents, and SaaS utility dashboards.</p>
+          <span class="gta-section-badge">// TAB 04 • MISSIONS &amp; PORTFOLIO</span>
+          <h2 class="section-title">Engineering &amp; Research Projects</h2>
+          <p class="section-subtitle">Featured AI/ML research, reinforcement learning, autonomous agents, and full-stack engineering systems.</p>
         </div>
 
-              <div class="projects-grid">
-                <!-- Project 1: Crop Disease -->
-                <article class="project-card scroll-reveal" id="proj-card-crop">
+        <!-- V2 Project Category Filter Bar -->
+        <div class="v2-filter-bar" id="project-filters" role="group" aria-label="Filter projects by category">
+          <select id="tech-filter" aria-label="Filter by technology"><option value="">All technologies</option></select>
+          <button type="button" class="v2-filter-btn active" data-filter="all">All (9)</button>
+          <button type="button" class="v2-filter-btn" data-filter="featured">Featured (3)</button>
+          <button type="button" class="v2-filter-btn" data-filter="Computer Vision">Computer Vision</button>
+          <button type="button" class="v2-filter-btn" data-filter="Reinforcement Learning">Reinforcement Learning</button>
+          <button type="button" class="v2-filter-btn" data-filter="Agentic AI">Agentic AI</button>
+          <button type="button" class="v2-filter-btn" data-filter="Research">Research</button>
+          <button type="button" class="v2-filter-btn" data-filter="Full-Stack Engineering">Full-Stack</button>
+          <button type="button" class="v2-filter-btn" data-filter="Financial Machine Learning">Financial ML</button>
+        </div>
+
+              <p id="project-count" role="status"></p><div class="projects-grid">
+                <!-- Project 1: Crop Disease (Featured) -->
+                <article class="project-card scroll-reveal is-featured" id="proj-card-crop" data-featured="true" data-categories="Computer Vision,Deep Learning,Research">
                   <div class="mission-dossier-header">
                     <span class="dossier-badge">MISSION #01</span>
                     <span class="dossier-status">CONFIDENTIAL // VERIFIED</span>
@@ -944,11 +787,12 @@
                       Uncertainty Tier.
                     </p>
                     <div class="project-stats-row">
-                      <div class="p-stat"><strong>97.91%</strong> Validation Accuracy</div>
+                      <div class="p-stat"><strong>97.91%</strong> Reported validation accuracy</div>
                       <div class="p-stat"><strong>0.99</strong> ROC-AUC Score</div>
                     </div>
                     <div class="project-links">
-                      <button class="btn btn-sm btn-outline btn-dialog-trigger" data-dialog="dialog-crop">Deep Dive & Demo</button>
+                      <button class="btn btn-sm btn-outline btn-dialog-trigger" data-dialog="dialog-crop">Deep Dive &amp; Demo</button>
+                      <a href="/projects/crop-disease-detection" class="btn btn-sm btn-secondary" data-route="/projects/crop-disease-detection">Case Study</a>
                       <a href="https://github.com/suryanshxharma/crop-disease-detection" target="_blank" rel="noopener noreferrer"
                         class="github-icon-link" aria-label="View source code on GitHub">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
@@ -964,7 +808,7 @@
                 </article>
 
                 <!-- Project 2: Stock Forecasting -->
-                <article class="project-card scroll-reveal" id="proj-card-stock">
+                <article class="project-card scroll-reveal" id="proj-card-stock" data-featured="false" data-categories="Financial Machine Learning,Deep Learning">
                   <div class="mission-dossier-header">
                     <span class="dossier-badge">MISSION #02</span>
                     <span class="dossier-status">CONFIDENTIAL // VERIFIED</span>
@@ -984,8 +828,8 @@
                         <circle id="stock-hover-dot" cx="100" cy="24" r="4" fill="#00f0ff" stroke="#fff" stroke-width="1.5"></circle>
                       </svg>
                       <div class="stock-timeframe-selector">
-                        <button class="timeframe-btn active" data-model="lstm">LSTM (98.2%)</button>
-                        <button class="timeframe-btn" data-model="gru">GRU (97.8%)</button>
+                        <button class="timeframe-btn active" data-model="lstm">LSTM (1.12% MAPE)</button>
+                        <button class="timeframe-btn" data-model="gru">GRU (0.91% MAPE)</button>
                         <button class="timeframe-btn" data-model="baseline">ARIMA</button>
                       </div>
                     </div>
@@ -1022,7 +866,7 @@
                 </article>
 
                 <!-- Project 3: Typewise AI Growth Agent -->
-                <article class="project-card scroll-reveal" id="proj-card-agent">
+                <article class="project-card scroll-reveal" id="proj-card-agent" data-featured="false" data-categories="Agentic AI,Automation">
                   <div class="mission-dossier-header">
                     <span class="dossier-badge">MISSION #03</span>
                     <span class="dossier-status">CONFIDENTIAL // VERIFIED</span>
@@ -1068,7 +912,7 @@
                 </article>
 
                 <!-- Project 4: BillFlow WA -->
-                <article class="project-card scroll-reveal" id="proj-card-billflow">
+                <article class="project-card scroll-reveal" id="proj-card-billflow" data-featured="false" data-categories="Full-Stack Engineering,Automation">
                   <div class="mission-dossier-header">
                     <span class="dossier-badge">MISSION #04</span>
                     <span class="dossier-status">CONFIDENTIAL // VERIFIED</span>
@@ -1093,7 +937,7 @@
                     <h3 class="project-name">BillFlow WA: WhatsApp Billing SaaS</h3>
                     <p class="project-description">
                       A receipt billing dashboard for SMBs sending dynamic receipts and UPI pay gates through redirection
-                      hooks, saving 100% API expenses.
+                      hooks, avoiding WhatsApp template fees.
                     </p>
                     <div class="project-stats-row">
                       <div class="p-stat"><strong>₹0.00</strong> API Billing Costs</div>
@@ -1116,7 +960,7 @@
                 </article>
 
                 <!-- Project 5: Zen Study Timer -->
-                <article class="project-card scroll-reveal" id="proj-card-zen">
+                <article class="project-card scroll-reveal" id="proj-card-zen" data-featured="false" data-categories="Full-Stack Engineering">
                   <div class="mission-dossier-header">
                     <span class="dossier-badge">MISSION #05</span>
                     <span class="dossier-status">CONFIDENTIAL // VERIFIED</span>
@@ -1162,7 +1006,7 @@
                 </article>
 
                 <!-- Project 6: ExamBro -->
-                <article class="project-card scroll-reveal" id="proj-card-exambro">
+                <article class="project-card scroll-reveal" id="proj-card-exambro" data-featured="false" data-categories="Agentic AI,Full-Stack Engineering">
                   <div class="mission-dossier-header">
                     <span class="dossier-badge">MISSION #06</span>
                     <span class="dossier-status">CONFIDENTIAL // VERIFIED</span>
@@ -1194,8 +1038,8 @@
                   </div>
                 </article>
 
-                <!-- Project 7: Lunar Lander RL -->
-                <article class="project-card scroll-reveal" id="proj-card-lunar">
+                <!-- Project 7: Lunar Lander RL (Featured) -->
+                <article class="project-card scroll-reveal is-featured" id="proj-card-lunar" data-featured="true" data-categories="Reinforcement Learning,Research,Full-Stack Engineering">
                   <div class="mission-dossier-header">
                     <span class="dossier-badge">MISSION #07</span>
                     <span class="dossier-status">CONFIDENTIAL // VERIFIED</span>
@@ -1240,6 +1084,7 @@
                     </div>
                     <div class="project-links">
                       <button class="btn btn-sm btn-outline btn-dialog-trigger" data-dialog="dialog-lunar">Launch Sim &amp; Demo</button>
+                      <a href="/projects/lunar-lander-rl" class="btn btn-sm btn-secondary" data-route="/projects/lunar-lander-rl">Case Study</a>
                       <a href="https://github.com/suryanshxharma/lunar-lander" target="_blank" rel="noopener noreferrer"
                         class="github-icon-link" aria-label="View Lunar Lander RL source code on GitHub">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
@@ -1254,8 +1099,8 @@
                   </div>
                 </article>
 
-                <!-- Project 8: GameQA AI -->
-                <article class="project-card scroll-reveal" id="proj-card-gameqa">
+                <!-- Project 8: GameQA AI (Featured) -->
+                <article class="project-card scroll-reveal is-featured" id="proj-card-gameqa" data-featured="true" data-categories="Agentic AI,Automation,Full-Stack Engineering">
                   <div class="mission-dossier-header">
                     <span class="dossier-badge">MISSION #08</span>
                     <span class="dossier-status">CONFIDENTIAL // VERIFIED</span>
@@ -1293,6 +1138,7 @@
                     </div>
                     <div class="project-links">
                       <button class="btn btn-sm btn-outline btn-dialog-trigger" data-dialog="dialog-gameqa">Run QA Audit &amp; Demo</button>
+                      <a href="/projects/gameqa-ai" class="btn btn-sm btn-secondary" data-route="/projects/gameqa-ai">Case Study</a>
                       <a href="https://github.com/suryanshxharma/gameqa-ai" target="_blank" rel="noopener noreferrer"
                         class="github-icon-link" aria-label="View GameQA AI source code on GitHub">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
@@ -1308,7 +1154,7 @@
                 </article>
 
                 <!-- Project 9: Gamepad AI -->
-                <article class="project-card scroll-reveal" id="proj-card-gamepad">
+                <article class="project-card scroll-reveal" id="proj-card-gamepad" data-featured="false" data-categories="Reinforcement Learning,Agentic AI,Experimental Systems">
                   <div class="mission-dossier-header">
                     <span class="dossier-badge">MISSION #09</span>
                     <span class="dossier-status">CONFIDENTIAL // VERIFIED</span>
@@ -1325,7 +1171,7 @@
                       <div class="stock-timeframe-selector">
                         <button class="gamepad-stage-btn" data-stage="human">Human</button>
                         <button class="gamepad-stage-btn" data-stage="pruned">Pruned</button>
-                        <button class="gamepad-stage-btn active" data-stage="record">18.93s WR</button>
+                        <button class="gamepad-stage-btn active" data-stage="record">18.93s (1,136f)</button>
                       </div>
                     </div>
                   </div>
@@ -1363,162 +1209,34 @@
             </div>
           </section>
 
-    <!-- Services & Capabilities Section (Freelance & Client Solutions) -->
-    <section class="services-section" id="services">
+    <!-- Research & Academic Portfolio Section (Experience B) -->
+    <section class="research-section" id="research">
       <div class="section-container">
         <div class="gta-section-header scroll-reveal">
-          <span class="gta-section-badge">// TAB 05 • CONTRACT SERVICES & SOLUTIONS</span>
-          <h2 class="section-title">Services & Capabilities</h2>
-          <p class="section-subtitle">Bridging cutting-edge artificial intelligence with tangible business metrics, revenue engines, and full-stack web applications.</p>
+          <span class="gta-section-badge">// RESEARCH &amp; ACADEMIC PORTFOLIO</span>
+          <h2 class="section-title">Research Highlights &amp; Studies</h2>
+          <p class="section-subtitle">Investigating explainable computer vision, uncertainty calibration, reward-shaping alignment, and autonomous engine-telemetry testing.</p>
         </div>
-
-        <div class="services-grid">
-          <!-- Service 1: Custom AI & Computer Vision -->
-          <article class="service-card scroll-reveal">
-            <div class="service-icon-wrap">
-              <span class="service-icon">👁️</span>
-              <span class="service-tag">VISION & ML</span>
-            </div>
-            <h3 class="service-title">Computer Vision & Explainable AI (XAI)</h3>
-            <p class="service-desc">
-              Custom deep learning model architecture and training (Vision Transformers, ResNet, CNNs). Specializing in interpretable AI pipelines with Grad-CAM and LIME saliency maps, eliminating black-box opacity for medical, agricultural, and enterprise inspection datasets.
-            </p>
-            <ul class="service-features">
-              <li>✦ ViT & ResNet-50 transfer learning architectures</li>
-              <li>✦ Post-hoc explainability (Grad-CAM, LIME saliency maps)</li>
-              <li>✦ Model calibration & Bayesian uncertainty bounds</li>
-              <li>✦ High-accuracy classification benchmarks (&gt;97% accuracy)</li>
-            </ul>
-            <div class="service-footer">
-              <span class="service-metric">Typical Turnaround: 2–4 Weeks</span>
-              <a href="#contact" class="btn btn-sm btn-outline">Request Solution</a>
-            </div>
-          </article>
-
-          <!-- Service 2: Multi-Agent LLMs & Growth Automations -->
-          <article class="service-card scroll-reveal">
-            <div class="service-icon-wrap">
-              <span class="service-icon">🤖</span>
-              <span class="service-tag">AGENTIC LLMs</span>
-            </div>
-            <h3 class="service-title">Autonomous Agents & Growth Automation</h3>
-            <p class="service-desc">
-              Autonomous multi-agent orchestration pipelines that automate high-friction workflows: crawling niche communities (Reddit, LinkedIn, Twitter), qualifying buyer intent, generating contextual outbound outreach, and synchronizing leads directly into your CRM.
-            </p>
-            <ul class="service-features">
-              <li>✦ Social platform crawling & intent extraction engines</li>
-              <li>✦ LLM qualification & quantitative scoring filters</li>
-              <li>✦ Programmatic SEO & high-converting content pipelines</li>
-              <li>✦ +25% measured boost in inbound lead velocity</li>
-            </ul>
-            <div class="service-footer">
-              <span class="service-metric">ROI: 3–5x Pipeline Acceleration</span>
-              <a href="#contact" class="btn btn-sm btn-outline">Request Solution</a>
-            </div>
-          </article>
-
-          <!-- Service 3: Full-Stack Web Apps & SaaS MVPs -->
-          <article class="service-card scroll-reveal">
-            <div class="service-icon-wrap">
-              <span class="service-icon">⚡</span>
-              <span class="service-tag">FULL-STACK MVPs</span>
-            </div>
-            <h3 class="service-title">Rapid Full-Stack MVP Web Applications</h3>
-            <p class="service-desc">
-              Production-ready web applications built with modern engineering stacks (React 19, Vite, Supabase, Python FastAPI). Fast turnaround from design blueprint to deployment with authentication, cloud databases, and payments (Razorpay/Stripe).
-            </p>
-            <ul class="service-features">
-              <li>✦ React 19 + Supabase real-time cloud data layer</li>
-              <li>✦ Payment gateway integrations (Razorpay, Stripe, UPI hooks)</li>
-              <li>✦ Dialogflow & OpenAI conversational intent assistants</li>
-              <li>✦ 40% reduction in response latency with automated APIs</li>
-            </ul>
-            <div class="service-footer">
-              <span class="service-metric">MVP Delivery: 10–14 Days</span>
-              <a href="#contact" class="btn btn-sm btn-outline">Request Solution</a>
-            </div>
-          </article>
-
-          <!-- Service 4: Quant & Predictive Analytics -->
-          <article class="service-card scroll-reveal">
-            <div class="service-icon-wrap">
-              <span class="service-icon">📈</span>
-              <span class="service-tag">TIME-SERIES</span>
-            </div>
-            <h3 class="service-title">Sequential Forecasting & Quant Pipelines</h3>
-            <p class="service-desc">
-              Leakage-free sequential models for time-series market forecasting, demand planning, and operational forecasting using LSTM, GRU, and gradient-boosted architectures. Strict chronological feature engineering across momentum, trend, and volume indicators.
-            </p>
-            <ul class="service-features">
-              <li>✦ Zero forward lookahead data hygiene verification</li>
-              <li>✦ 20+ custom domain indicators (RSI, MACD, Bollinger)</li>
-              <li>✦ Backtested model trade-off benchmarks (MAE, RMSE, MAPE)</li>
-              <li>✦ Automated reporting dashboards & API deployment</li>
-            </ul>
-            <div class="service-footer">
-              <span class="service-metric">Validation: Strict Temporal Splits</span>
-              <a href="#contact" class="btn btn-sm btn-outline">Request Solution</a>
-            </div>
-          </article>
-
-          <!-- Service 5: High-Retention Video Editing & Content Growth -->
-          <article class="service-card service-card-featured scroll-reveal">
-            <div class="service-icon-wrap">
-              <span class="service-icon">🎬</span>
-              <span class="service-tag">CREATIVE & GROWTH</span>
-            </div>
-            <h3 class="service-title">High-Retention Video Editing & Creator Growth</h3>
-            <p class="service-desc">
-              Former pro esports athlete turned video editor and algorithmic growth strategist. Bringing high-intensity competitive pacing, sound design, and psychological retention hooks to YouTube, Reels, Shorts, and brand storytelling. Managed 10+ accounts driving 10,000+ organic views.
-            </p>
-            <ul class="service-features">
-              <li>✦ Dynamic short-form & long-form video editing (Shorts, Reels, YouTube)</li>
-              <li>✦ Pacing, custom sound design & high-retention hook structuring</li>
-              <li>✦ End-to-end content management & 10+ creator accounts scaled</li>
-              <li>✦ Algorithmic SEO, keyword optimization & high-CTR thumbnail direction</li>
-            </ul>
-            <div class="service-footer">
-              <span class="service-metric">Track Record: 10+ Accounts • 10K+ Views</span>
-              <a href="#contact" class="btn btn-sm btn-outline">Book Creative Sprint</a>
-            </div>
-          </article>
+        <div class="v2-research-grid" id="homepage-research-grid">
+          <!-- Hydrated dynamically from PORTFOLIO_DATA.research -->
         </div>
-
-        <!-- How We Work Engagement Roadmap -->
-        <div class="engagement-process-container scroll-reveal">
-          <div class="process-header">
-            <h3>✦ HOW WE WORK // CLIENT ENGAGEMENT ROADMAP</h3>
-            <p>From initial architecture to production handover in 3 clear milestones.</p>
-          </div>
-          <div class="process-steps">
-            <div class="process-step">
-              <div class="step-num">01</div>
-              <h4>Discovery & Architecture</h4>
-              <p>We review your business bottleneck, define measurable KPIs, and architect the optimal model or stack.</p>
-            </div>
-            <div class="process-step">
-              <div class="step-num">02</div>
-              <h4>Rapid Build & Testing</h4>
-              <p>Iterative bi-weekly sprints with private staging links, zero-leakage validation, and client walkthroughs.</p>
-            </div>
-            <div class="process-step">
-              <div class="step-num">03</div>
-              <h4>Deploy & Scale</h4>
-              <p>Seamless production launch on cloud infrastructure (AWS/Vercel) with clean documentation and handover.</p>
-            </div>
-          </div>
+        <div class="v2-section-cta">
+          <a href="/research" class="btn btn-outline" data-route="/research">Explore Full Research Portfolio &rarr;</a>
         </div>
       </div>
     </section>
 
-    <!-- Skills Section -->
+    <!-- Services & Capabilities Section (Freelance & Client Solutions) -->
     <section class="skills-section" id="skills">
       <div class="section-container">
         <div class="gta-section-header scroll-reveal">
           <span class="gta-section-badge">// TAB 06 • ARMORY & SKILLS</span>
           <h2 class="section-title">Technical Capabilities</h2>
-          <p class="section-subtitle">A comprehensive mapping of my tools, languages, and technical frameworks.</p>
+          <p class="section-subtitle">Evidence-backed engineering stack mapped directly to implemented systems and research.</p>
         </div>
+
+        <!-- Pro Mode Evidence-Based Skills Grid (Hydrated from PORTFOLIO_DATA.skills) -->
+        <div class="pro-evidence-skills" id="pro-evidence-skills"></div>
 
         <div class="skills-grid">
                 <!-- Category 1 -->
@@ -1654,6 +1372,299 @@
           </section>
 
     <!-- Leadership Section -->
+    <section class="about-section" id="about">
+      <div class="section-container">
+        <div class="gta-section-header scroll-reveal">
+          <span class="gta-section-badge">// TAB 01 • STATS & DOSSIER</span>
+          <h2 class="section-title">About Me</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text scroll-reveal">
+            <p>
+              I’m a computer science engineer and technical growth builder working across AI engineering and digital distribution. I build deep learning pipelines that help teams understand model predictions, automate repetitive work with AI agents, and help creators reach wider audiences through video storytelling. Across these projects, I pair <strong>engineering precision with measurable impact.</strong>
+            </p>
+            <p>As a former professional esports athlete, I learned to spot patterns quickly and make decisions under pressure. I bring that focus to everything from the pacing of a short-form video to testing a forecasting model for data leakage. I work with engineering teams on the technical details and with founders and creators on content strategy, production and growth.</p>
+            <a class="btn btn-outline" href="/Suryansh_Sharma_Resume.pdf" download>Download resume</a><div class="quick-stats">
+              <div class="stat-card">
+                <span class="stat-number">97.9%</span>
+                <span class="stat-label">Reported crop validation accuracy</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number">10+</span>
+                <span class="stat-label">Accounts Scaled</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number">Multi-Agent</span>
+                <span class="stat-label">AI Growth Engines</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-cards scroll-reveal">
+            <div class="highlight-card">
+              <div class="card-icon" aria-hidden="true">🧠</div>
+              <h3>Deep Learning & Computer Vision</h3>
+              <p>Developing advanced networks using hybrid architectures (ResNet + Vision Transformers) with post-hoc Explainability built-in (LIME, Grad-CAM).</p>
+            </div>
+            <div class="highlight-card">
+              <div class="card-icon" aria-hidden="true">📈</div>
+              <h3>Sequential Forecasting & Quant</h3>
+              <p>Designing time-series prediction systems utilizing zero-leakage chronology validation to prevent data contamination in LSTM/GRU comparisons.</p>
+            </div>
+            <div class="highlight-card">
+              <div class="card-icon" aria-hidden="true">🤖</div>
+              <h3>Agentic Automations & MVPs</h3>
+              <p>Orchestrating autonomous multi-agent pipelines for internet scraping, intent extraction, customized copy writing, and lead scoring.</p>
+            </div>
+            <div class="highlight-card">
+              <div class="card-icon" aria-hidden="true">🎬</div>
+              <h3>High-Retention Video & Growth</h3>
+              <p>Former pro esports athlete translating high-intensity pacing, sound design, and audience psychology into viral, retention-first video content.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience-section" id="experience">
+      <div class="section-container">
+        <div class="gta-section-header scroll-reveal">
+          <span class="gta-section-badge">// TAB 02 • BRIEFING & TIMELINE</span>
+          <h2 class="section-title">Work Experience</h2>
+          <p class="section-subtitle">A timeline of my professional roles delivering production-grade
+            software and automation pipelines.</p>
+        </div>
+
+        <div class="experience-timeline-container">
+          <!-- Experience Item 1 -->
+          <div class="experience-card-item scroll-reveal">
+            <div class="exp-card-header">
+              <div class="exp-role-info">
+                <h3>Full-Stack AI & Automation Developer</h3>
+                <span class="exp-company">Self-Employed (Part-Time)</span>
+              </div>
+              <div class="exp-meta-info text-right">
+                <span class="exp-date">2022 - 2026</span>
+                <span class="exp-location">Remote</span>
+              </div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Architected and deployed 5+ full-stack web applications for small- to medium-sized enterprises,
+                integrating OpenAI and NLP-based conversational agents (via Dialogflow) to automate user intent
+                recognition and streamline transactional booking workflows.</li>
+              <li>Engineered programmatic generative AI pipelines using Large Language Model (LLM) APIs to automate
+                high-volume SEO optimisation workflows, directly accelerating client conversion rates and boosting
+                inbound lead generation by 25%.</li>
+              <li>Designed automated API scheduling infrastructure and data-driven delivery workflows, reducing system
+                response times by 40% and optimising user touchpoints to drive a measurable 40% increase in engagement
+                metrics.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terminal Section -->
+    <section class="terminal-section" id="terminal">
+      <div class="section-container">
+        <div class="gta-section-header scroll-reveal">
+          <span class="gta-section-badge">// TAB 03 • MAINFRAME & CLI</span>
+          <h2 class="section-title">Interactive Terminal CLI</h2>
+          <p class="section-subtitle">Query my experience directly via standard shell commands or
+            select a quick shortcut.</p>
+        </div>
+
+        <div class="terminal-container scroll-reveal">
+          <div class="terminal-bar">
+            <div class="terminal-dots">
+              <span class="dot close"></span>
+              <span class="dot minimize"></span>
+              <span class="dot expand"></span>
+            </div>
+            <div class="terminal-title">suryansh@developer-node:~</div>
+            <div class="terminal-status">Online</div>
+          </div>
+
+          <div class="terminal-window" id="terminal-body">
+            <div class="terminal-output">
+              <p class="text-dim">Suryansh Sharma Developer Node OS v1.0.0 (x86_64-apple-darwin)</p>
+              <p class="text-dim">Type <span class="cmd-text">help</span> to view all available commands or choose
+                a query below.</p>
+              <p>&nbsp;</p>
+              <div id="terminal-history" role="log" aria-label="Command history"></div>
+            </div>
+            <div class="terminal-prompt-line">
+              <span class="prompt-symbol">suryansh@juit:~$</span>
+              <input type="text" id="terminal-input" autocomplete="off" spellcheck="false"
+                aria-label="Terminal input line" placeholder="...">
+            </div>
+          </div>
+
+          <div class="terminal-shortcuts">
+            <button class="terminal-btn-cmd" data-cmd="about">about</button>
+            <button class="terminal-btn-cmd" data-cmd="projects">projects</button>
+            <button class="terminal-btn-cmd" data-cmd="skills">skills</button>
+            <button class="terminal-btn-cmd" data-cmd="esports">esports 🎮</button>
+            <button class="terminal-btn-cmd" data-cmd="git log">git log</button>
+            <button class="terminal-btn-cmd" data-cmd="cat resume">cat resume</button>
+            <button class="terminal-btn-cmd" data-cmd="dossier">dossier 📋</button>
+            <button class="terminal-btn-cmd" data-cmd="sudo hire">sudo hire ⚡</button>
+            <button class="terminal-btn-cmd" data-cmd="clear">clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Grid Section -->
+    <section class="services-section" id="services">
+      <div class="section-container">
+        <div class="gta-section-header scroll-reveal">
+          <span class="gta-section-badge">// TAB 05 • CONTRACT SERVICES & SOLUTIONS</span>
+          <h2 class="section-title">Services & Capabilities</h2>
+          <p class="section-subtitle">Bridging cutting-edge artificial intelligence with tangible business metrics, revenue engines, and full-stack web applications.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1: Custom AI & Computer Vision -->
+          <article class="service-card scroll-reveal">
+            <div class="service-icon-wrap">
+              <span class="service-icon">👁️</span>
+              <span class="service-tag">VISION & ML</span>
+            </div>
+            <h3 class="service-title">Computer Vision & Explainable AI (XAI)</h3>
+            <p class="service-desc">
+              Custom deep learning model architecture and training (Vision Transformers, ResNet, CNNs). Specializing in interpretable AI pipelines with Grad-CAM and LIME saliency maps, eliminating black-box opacity for medical, agricultural, and enterprise inspection datasets.
+            </p>
+            <ul class="service-features">
+              <li>✦ ViT & ResNet-50 transfer learning architectures</li>
+              <li>✦ Post-hoc explainability (Grad-CAM, LIME saliency maps)</li>
+              <li>✦ Model calibration & Bayesian uncertainty bounds</li>
+              <li>✦ Classification benchmarks and error analysis</li>
+            </ul>
+            <div class="service-footer">
+              <span class="service-metric">Typical Turnaround: 2–4 Weeks</span>
+              <a href="#contact" class="btn btn-sm btn-outline">Request Solution</a>
+            </div>
+          </article>
+
+          <!-- Service 2: Multi-Agent LLMs & Growth Automations -->
+          <article class="service-card scroll-reveal">
+            <div class="service-icon-wrap">
+              <span class="service-icon">🤖</span>
+              <span class="service-tag">AGENTIC LLMs</span>
+            </div>
+            <h3 class="service-title">Autonomous Agents & Growth Automation</h3>
+            <p class="service-desc">
+              Autonomous multi-agent orchestration pipelines that automate high-friction workflows: crawling niche communities (Reddit, LinkedIn, Twitter), qualifying buyer intent, generating contextual outbound outreach, and synchronizing leads directly into your CRM.
+            </p>
+            <ul class="service-features">
+              <li>✦ Social platform crawling & intent extraction engines</li>
+              <li>✦ LLM qualification & quantitative scoring filters</li>
+              <li>✦ Programmatic SEO & high-converting content pipelines</li>
+              <li>✦ +25% measured boost in inbound lead velocity</li>
+            </ul>
+            <div class="service-footer">
+              <span class="service-metric">Data ingestion and model inference</span>
+              <a href="#contact" class="btn btn-sm btn-outline">Request Solution</a>
+            </div>
+          </article>
+
+          <!-- Service 3: Full-Stack Web Apps & SaaS MVPs -->
+          <article class="service-card scroll-reveal">
+            <div class="service-icon-wrap">
+              <span class="service-icon">⚡</span>
+              <span class="service-tag">FULL-STACK MVPs</span>
+            </div>
+            <h3 class="service-title">Rapid Full-Stack MVP Web Applications</h3>
+            <p class="service-desc">
+              Production-ready web applications built with modern engineering stacks (React 19, Vite, Supabase, Python FastAPI). Fast turnaround from design blueprint to deployment with authentication, cloud databases, and payments (Razorpay/Stripe).
+            </p>
+            <ul class="service-features">
+              <li>✦ React 19 + Supabase real-time cloud data layer</li>
+              <li>✦ Payment gateway integrations (Razorpay, Stripe, UPI hooks)</li>
+              <li>✦ Dialogflow & OpenAI conversational intent assistants</li>
+              <li>✦ 40% reduction in response latency with automated APIs</li>
+            </ul>
+            <div class="service-footer">
+              <span class="service-metric">MVP Delivery: 10–14 Days</span>
+              <a href="#contact" class="btn btn-sm btn-outline">Request Solution</a>
+            </div>
+          </article>
+
+          <!-- Service 4: Quant & Predictive Analytics -->
+          <article class="service-card scroll-reveal">
+            <div class="service-icon-wrap">
+              <span class="service-icon">📈</span>
+              <span class="service-tag">TIME-SERIES</span>
+            </div>
+            <h3 class="service-title">Sequential Forecasting & Quant Pipelines</h3>
+            <p class="service-desc">
+              Leakage-free sequential models for time-series market forecasting, demand planning, and operational forecasting using LSTM, GRU, and gradient-boosted architectures. Strict chronological feature engineering across momentum, trend, and volume indicators.
+            </p>
+            <ul class="service-features">
+              <li>✦ Zero forward lookahead data hygiene verification</li>
+              <li>✦ 20+ custom domain indicators (RSI, MACD, Bollinger)</li>
+              <li>✦ Backtested model trade-off benchmarks (MAE, RMSE, MAPE)</li>
+              <li>✦ Automated reporting dashboards & API deployment</li>
+            </ul>
+            <div class="service-footer">
+              <span class="service-metric">Validation: Strict Temporal Splits</span>
+              <a href="#contact" class="btn btn-sm btn-outline">Request Solution</a>
+            </div>
+          </article>
+
+          <!-- Service 5: High-Retention Video Editing & Content Growth -->
+          <article class="service-card service-card-featured scroll-reveal">
+            <div class="service-icon-wrap">
+              <span class="service-icon">🎬</span>
+              <span class="service-tag">CREATIVE & GROWTH</span>
+            </div>
+            <h3 class="service-title">High-Retention Video Editing & Creator Growth</h3>
+            <p class="service-desc">
+              Former pro esports athlete turned video editor and algorithmic growth strategist. Bringing high-intensity competitive pacing, sound design, and psychological retention hooks to YouTube, Reels, Shorts, and brand storytelling. Managed 10+ accounts driving 10,000+ organic views.
+            </p>
+            <ul class="service-features">
+              <li>✦ Dynamic short-form & long-form video editing (Shorts, Reels, YouTube)</li>
+              <li>✦ Pacing, custom sound design & high-retention hook structuring</li>
+              <li>✦ End-to-end content management & 10+ creator accounts scaled</li>
+              <li>✦ Algorithmic SEO, keyword optimization & high-CTR thumbnail direction</li>
+            </ul>
+            <div class="service-footer">
+              <span class="service-metric">Track Record: 10+ Accounts • 10K+ Views</span>
+              <a href="#contact" class="btn btn-sm btn-outline">Book Creative Sprint</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- How We Work Engagement Roadmap -->
+        <div class="engagement-process-container scroll-reveal">
+          <div class="process-header">
+            <h3>✦ HOW WE WORK // CLIENT ENGAGEMENT ROADMAP</h3>
+            <p>From initial architecture to production handover in 3 clear milestones.</p>
+          </div>
+          <div class="process-steps">
+            <div class="process-step">
+              <div class="step-num">01</div>
+              <h4>Discovery & Architecture</h4>
+              <p>We review your business bottleneck, define measurable KPIs, and architect the optimal model or stack.</p>
+            </div>
+            <div class="process-step">
+              <div class="step-num">02</div>
+              <h4>Rapid Build & Testing</h4>
+              <p>Iterative bi-weekly sprints with private staging links, zero-leakage validation, and client walkthroughs.</p>
+            </div>
+            <div class="process-step">
+              <div class="step-num">03</div>
+              <h4>Deploy & Scale</h4>
+              <p>Seamless production launch on cloud infrastructure (AWS/Vercel) with clean documentation and handover.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
     <section class="leadership-section" id="leadership">
       <div class="section-container">
         <div class="gta-section-header scroll-reveal">
@@ -1773,6 +1784,23 @@
             </div>
           </section>
 
+    <!-- Technical Writing Section -->
+    <section class="writing-section" id="writing">
+      <div class="section-container">
+        <div class="gta-section-header scroll-reveal">
+          <span class="gta-section-badge">// TECHNICAL WRITING &amp; ENGINEERING NOTES</span>
+          <h2 class="section-title">Engineering Notes &amp; Deep Dives</h2>
+          <p class="section-subtitle">Short notes on model evaluation, reward design and testing game agents.</p>
+        </div>
+        <div class="v2-research-grid" id="homepage-writing-grid">
+          <!-- Hydrated dynamically from PORTFOLIO_DATA.articles -->
+        </div>
+        <div class="v2-section-cta">
+          <a href="/blog" class="btn btn-outline" data-route="/blog">Browse All Engineering Notes &rarr;</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact Section -->
     <section class="contact-section" id="contact">
       <div class="section-container">
@@ -1841,33 +1869,35 @@
                           d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
                         </path>
                       </svg>
-                      <span>DD colony Maranda H.P.</span>
+                      <span>Solan, Himachal Pradesh, India</span>
                     </li>
                   </ul>
                 </div>
 
                 <form class="contact-form scroll-reveal" id="portfolio-contact-form" novalidate>
+                  <!-- Honeypot spam guard -->
+                  <input type="text" name="website_url" id="contact-honeypot" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
                   <div class="form-group">
-                    <input type="text" id="contact-name" name="name" required placeholder=" ">
+                    <input type="text" id="contact-name" aria-describedby="error-name" name="name" required placeholder=" ">
                     <label for="contact-name">Your Name</label>
                     <span class="field-error-message" id="error-name">Please enter your name.</span>
                   </div>
 
                   <div class="form-group">
-                    <input type="email" id="contact-email" name="email" required placeholder=" ">
+                    <input type="email" id="contact-email" aria-describedby="error-email" name="email" required placeholder=" ">
                     <label for="contact-email">Email Address</label>
                     <span class="field-error-message" id="error-email">Please enter a valid email.</span>
                   </div>
 
                   <div class="form-group">
-                    <textarea id="contact-message" name="message" required placeholder=" " rows="5"></textarea>
+                    <textarea id="contact-message" aria-describedby="error-message" name="message" required placeholder=" " rows="5"></textarea>
                     <label for="contact-message">Your Message</label>
                     <span class="field-error-message" id="error-message">Message cannot be empty.</span>
                   </div>
 
-                  <div class="contact-actions-row">
+                  <p id="contact-status" role="status">Review and send in your email app.</p><a href="/Suryansh_Sharma_Resume.pdf" download>Download resume (PDF)</a><div class="contact-actions-row">
                     <button type="submit" class="btn btn-primary btn-submit">
-                      <span class="btn-text">Send Message</span>
+                      <span class="btn-text">Open email draft</span>
                       <span class="btn-spinner" aria-hidden="true"></span>
                     </button>
                     <a href="mailto:suryanshxharma@gmail.com?subject=Opportunity%20Discussion%20with%20Suryansh&body=Hi%20Suryansh%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20was%20impressed%20by%20your%20work%20in%20Machine%20Learning%20and%20full-stack%20systems.%20I'd%20love%20to%20connect%20regarding%20an%20opportunity.%0A%0ABest%20regards%2C" class="btn btn-secondary btn-direct-mail" id="btn-quick-mailto" title="Open in your default email client with a preloaded message">
@@ -1879,6 +1909,9 @@
             </div>
           </section>
   </main>
+
+  <!-- Dedicated V2 Shareable Route View (Case Studies / Research / Blog) -->
+  <div id="v2-page-view" class="v2-page-view" hidden role="region" aria-label="Detailed Case Study or Research View"></div>
 
   <footer class="footer">
     <div class="footer-container">
@@ -1914,14 +1947,9 @@
 
           <h3>Key Benchmarks & Pipeline</h3>
           <ul>
-            <li><strong>State-of-the-Art Diagnostic Benchmarks</strong>: Reached a top-tier 97.91% validation accuracy
-              and a 0.99 micro-average ROC-AUC score across 38 diverse pathological crop classes on the PlantVillage and
-              PlantDoc datasets, outperforming established baseline models and edge architectures such as EdgePlantNet.
-            </li>
-            <li><strong>Responsible AI Pipeline</strong>: Integrated post-hoc explainability modules (Grad-CAM and LIME)
-              alongside a Bayesian Uncertainty Tier (Monte Carlo Dropout) to eliminate "black-box" limitations, align
-              model confidence via Expected Calibration Error (ECE), and ensure less than a 12% accuracy drop under
-              severe input noise.</li>
+            <li><strong>Validation results</strong> reported 97.91% validation accuracy
+              and 0.99 ROC-AUC across 38 classes. The dataset split and independent field performance remain unverified.</li>
+            <li><strong>Interpreting uncertainty</strong> Grad-CAM and LIME highlight influential regions. Variation across repeated dropout passes can flag predictions for review. Calibration needs separate evaluation.</li>
           </ul>
 
           <div class="architecture-diagram-container">
@@ -1981,7 +2009,7 @@
           <div class="demo-widget-box crop-widget">
             <div class="control-row">
               <label for="mc-dropout-slider">MC Dropout Passes: <span id="mc-val">10</span></label>
-              <input type="range" id="mc-dropout-slider" min="1" max="50" value="10">
+              <input type="range" aria-label="Dropout passes" id="mc-dropout-slider" min="1" max="50" value="10">
             </div>
 
             <div class="metrics-grid">
@@ -1997,7 +2025,7 @@
 
             <div class="visual-interactive-leaf">
               <div class="leaf-image-container">
-                <img src="https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&q=80&w=400"
+                <img loading="lazy" src="https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&q=80&w=400"
                   alt="Plant leaf example" class="leaf-base">
                 <div class="gradcam-overlay" id="gradcam-heatmap"></div>
               </div>
@@ -2038,8 +2066,7 @@
             <li><strong>Eliminated Temporal Data Leakage</strong>: Enforced strict chronological splits, isolated
               preprocessing, and leakage-safe sliding-window generation for valid out-of-sample testing.</li>
             <li><strong>Quantified Model Trade-offs</strong>: Compared performance across MAE, RMSE, MAPE, and
-              Directional Accuracy, proving GRUs delivered faster training with fewer parameters without sacrificing
-              accuracy.</li>
+              directional accuracy. The reported GRU price error was lower, while the LSTM predicted direction more often.</li>
           </ul>
 
           <div class="architecture-diagram-container">
@@ -2078,7 +2105,7 @@
 
                 <rect x="540" y="48" width="125" height="74" rx="8" fill="rgba(15,23,42,0.85)" stroke="url(#sg-eval)" stroke-width="2"/>
                 <text x="602" y="75" fill="#34d399" font-size="11" font-family="'Rajdhani', sans-serif" font-weight="700" text-anchor="middle">BACKTEST & METRICS</text>
-                <text x="602" y="92" fill="#f8fafc" font-size="9.5" text-anchor="middle">Directional Acc: 89.4%</text>
+                <text x="602" y="92" fill="#f8fafc" font-size="9.5" text-anchor="middle">GRU direction: 56.4%</text>
                 <text x="602" y="106" fill="#94a3b8" font-size="8.5" text-anchor="middle">MAE: 1.42 • RMSE: 2.18</text>
               </svg>
             </div>
@@ -2093,7 +2120,7 @@
           <div class="demo-widget-box stock-widget">
             <div class="control-row">
               <label for="model-selector">Compare Model:</label>
-              <select id="model-selector">
+              <p>Reported backtest results. Ticker and dates remain unverified. Experimental only, no investment advice.</p><select id="model-selector">
                 <option value="gru">Gated Recurrent Unit (GRU)</option>
                 <option value="lstm">Long Short-Term Memory (LSTM)</option>
                 <option value="both">Compare Both Overlay</option>
@@ -2571,7 +2598,9 @@
     </div>
   </dialog>
 
-  <script src="script.js"></script>
+  <script src="/src/data/portfolio-data.js"></script>
+  <script src="/src/core/router.js"></script>
+  <script src="/script.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,5 @@
+*.md
+checks/
+tests/
+preview.mjs
+.github/
