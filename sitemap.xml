@@ -1,20 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://suryanshxharma.vercel.app/</loc></url>
-  <url><loc>https://suryanshxharma.vercel.app/projects</loc></url>
-  <url><loc>https://suryanshxharma.vercel.app/experience</loc></url>
   <url><loc>https://suryanshxharma.vercel.app/about</loc></url>
-  <url><loc>https://suryanshxharma.vercel.app/contact</loc></url>
+  <url><loc>https://suryanshxharma.vercel.app/experience</loc></url>
+  <url><loc>https://suryanshxharma.vercel.app/projects</loc></url>
   <url><loc>https://suryanshxharma.vercel.app/research</loc></url>
-  <url><loc>https://suryanshxharma.vercel.app/blog</loc></url>
-  <url><loc>https://suryanshxharma.vercel.app/arcade</loc></url>
   <url><loc>https://suryanshxharma.vercel.app/skills</loc></url>
   <url><loc>https://suryanshxharma.vercel.app/achievements</loc></url>
+  <url><loc>https://suryanshxharma.vercel.app/blog</loc></url>
+  <url><loc>https://suryanshxharma.vercel.app/contact</loc></url>
   <url><loc>https://suryanshxharma.vercel.app/terminal</loc></url>
-  <url><loc>https://suryanshxharma.vercel.app/Suryansh_Sharma_Resume.pdf</loc></url>
-  <url><loc>https://suryanshxharma.vercel.app/projects/crop-disease-detection</loc></url>
+  <url><loc>https://suryanshxharma.vercel.app/arcade</loc></url>
   <url><loc>https://suryanshxharma.vercel.app/projects/lunar-lander-rl</loc></url>
   <url><loc>https://suryanshxharma.vercel.app/projects/gameqa-ai</loc></url>
+  <url><loc>https://suryanshxharma.vercel.app/projects/crop-disease-detection</loc></url>
   <url><loc>https://suryanshxharma.vercel.app/projects/gamepad-ai</loc></url>
   <url><loc>https://suryanshxharma.vercel.app/projects/stock-price-prediction</loc></url>
   <url><loc>https://suryanshxharma.vercel.app/projects/typewise-growth-agent</loc></url>
@@ -28,4 +27,5 @@
   <url><loc>https://suryanshxharma.vercel.app/blog/grad-cam-and-mc-dropout-in-hybrid-vit</loc></url>
   <url><loc>https://suryanshxharma.vercel.app/blog/preventing-data-leakage-in-time-series</loc></url>
   <url><loc>https://suryanshxharma.vercel.app/blog/building-autonomous-game-testing-agents</loc></url>
+  <url><loc>https://suryanshxharma.vercel.app/Suryansh_Sharma_Resume.pdf</loc></url>
 </urlset>

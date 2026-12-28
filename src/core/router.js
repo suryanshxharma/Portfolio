@@ -20,7 +20,7 @@
   function navigateTo(path, push = true) {
     if (!path) return;
     const normalized = path.startsWith('/') ? path : `/${path}`;
-    if (push && global.location.pathname !== normalized && global.location.protocol !== 'file:') {
+    if (push && (global.location.pathname !== normalized || global.location.hash) && global.location.protocol !== 'file:') {
       try {
         global.history.pushState({ path: normalized }, '', normalized);
       } catch (_) {}
@@ -28,17 +28,22 @@
     handleRoute(normalized);
   }
 
-  const homeTitle = document.title;
-  const description = document.querySelector('meta[name="description"]');
-  const homeDescription = description.content;
-  function metadata(title, summary) {
-    document.title = title;
-    description.content = summary;
-    const canonical = document.querySelector('link[rel="canonical"]');
-    canonical.href = new URL(location.pathname, canonical.href).href;
-    for (const [key, value] of Object.entries({ title, description: summary, url: canonical.href })) {
+  function metadata() {
+    const page = global.PORTFOLIO_PAGES[location.pathname];
+    const url = new URL(location.pathname, 'https://suryanshxharma.vercel.app').href;
+    const image = 'https://suryanshxharma.vercel.app/media/' + (page?.image || 'professional') + '.jpg';
+    document.title = page?.title || 'Page unavailable | Suryansh Sharma';
+    const description = page?.description || 'Return to the portfolio.';
+    document.querySelector('meta[name="description"]').content = description;
+    document.querySelector('link[rel="canonical"]').href = url;
+    document.querySelector('meta[property="og:type"]').content = page?.type === 'TechArticle' ? 'article' : 'website';
+    for (const [key, value] of Object.entries({ title:document.title, description, url, image })) {
       document.querySelectorAll('meta[property="og:' + key + '"],meta[name="twitter:' + key + '"]').forEach(el => el.content = value);
     }
+    const schema = document.getElementById('page-schema');
+    if (schema) schema.textContent = JSON.stringify({'@context':'https://schema.org','@type':page?.type || 'WebPage',
+      url, headline:document.title, description, image, author:{'@id':'https://suryanshxharma.vercel.app/#person'},
+      about:page?.repo ? {'@type':'SoftwareSourceCode',codeRepository:page.repo} : undefined});
   }
 
   function isolateView(open) {
@@ -47,7 +52,7 @@
   }
 
   function closePageView() {
-    metadata(homeTitle, homeDescription);
+    metadata();
     const view = document.getElementById('v2-page-view');
     if (view) {
       view.hidden = true;
@@ -64,9 +69,12 @@
     view.hidden = false;
     document.body.classList.add('v2-view-open');
     isolateView(true);
-    metadata((view.querySelector('h1')?.textContent || title) + ' | Suryansh Sharma',
-      view.querySelector('.v2-cs-lead, p')?.textContent.trim() || homeDescription);
+    metadata();
     view.scrollTop = 0;
+    const weather = view.querySelector('#weather');
+    if (weather) weather.onchange = () => {
+      view.querySelector('.benchmark').innerHTML = renderLander(weather.value);
+    };
     const heading = view.querySelector('h1, h2');
     if (heading) {
       heading.setAttribute('tabindex', '-1');
@@ -83,7 +91,42 @@
     });
   }
 
+  function renderLander(condition = 'calm') {
+    const rows = global.PORTFOLIO_EVIDENCE.lander.map(row => {
+      const [mean, deviation, landings] = row[condition];
+      const file = condition === 'calm' ? 'eval_off' : 'eval_wind';
+      return `<tr><th scope="row"><a href="https://github.com/suryanshxharma/lunar-lander/blob/main/models/${row.id}/${file}.json">${row.label}</a></th>
+        <td>${mean.toFixed(2)} ± ${deviation.toFixed(2)}</td>
+        <td><meter min="0" max="50" value="${landings}" aria-label="Successful landings"></meter> ${landings}/50</td></tr>`;
+    }).join('');
+    return `<table><caption>${condition === 'calm' ? 'Calm' : 'Wind'} · 50 held-out episodes per policy, reward wrapper disabled</caption>
+      <thead><tr><th scope="col">Policy</th><th scope="col">Return ± SD</th><th scope="col">Landed</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+      <p>${condition === 'calm' ? 'Baseline and potential-based PPO both landed every time. The higher return reflects differences beyond simply landing.' : 'With wind, the shaped policy landed twice more than baseline PPO. Both had wide score variation. The two additional landings alone do not establish a reliable advantage.'}</p>`;
+  }
+
+  function evidenceFor(slug) {
+    const item = global.PORTFOLIO_EVIDENCE.projects[slug];
+    if (!item) return '';
+    return `<section class="v2-cs-block evidence">
+      <h2>Evidence and reproduction</h2>
+      ${item.evidence ? `<p>${escapeHtml(item.evidence)}</p>` : ''}
+      ${slug === 'lunar-lander-rl' ? `
+        <label>Test condition <select id="weather"><option value="calm">Calm</option><option value="wind">Wind</option></select></label>
+        <div class="benchmark" aria-live="polite">${renderLander()}</div>
+        <h3>Recorded evaluation episodes</h3>
+        <div class="runs">${[['reward_hack','Hover bonus','The lander hovers instead of completing the task.'],['fixed_shaping','Potential shaping','The lander descends to the pad.']].map(([file,title,summary]) => `
+        <figure><video controls playsinline muted preload="none" poster="/media/${file}.jpg" aria-label="${title} evaluation recording" src="/media/${file}.mp4"></video>
+        <figcaption><strong>${title}</strong> · ${summary}</figcaption></figure>`).join('')}</div>` : ''}
+      <h3>Reproduce the example</h3>
+      <p>${escapeHtml(item.reproduce)}</p>
+      ${item.commands ? codeBlock(item.commands) : ''}
+      ${item.source ? `<a class="evidence-link" href="${escapeHtml(item.source)}">${escapeHtml(item.label)} ↗</a>` : ''}
+    </section>`;
+  }
+
   function renderCaseStudy(project) {
+    const details = global.PORTFOLIO_EVIDENCE.projects[project.slug];
     const cs = project.caseStudy;
     const metricsHtml = (cs.evaluation.metrics || [])
       .map((m) => `<div class="v2-metric-card"><span class="v2-metric-label">${escapeHtml(m.label)}</span><strong class="v2-metric-val">${escapeHtml(m.value)}</strong></div>`)
@@ -115,10 +158,10 @@
           <header class="v2-cs-header">
             <div class="v2-cs-meta">
               <span class="v2-status-pill">${escapeHtml(project.status)}</span>
-              <span class="v2-exec-badge">Execution: ${escapeHtml(project.executionType)}</span>
+              <span class="v2-exec-badge">${escapeHtml(project.executionType)}</span>
             </div>
             <h1>${escapeHtml(project.title)}</h1>
-            <p class="v2-cs-lead">${escapeHtml(project.problemStatement)}</p>
+            <p class="v2-cs-lead"><strong>Problem</strong> · ${escapeHtml(project.problemStatement)}</p>
             <div class="project-tags">${tagsHtml}</div>
           </header>
 
@@ -134,7 +177,8 @@
           <section class="v2-cs-block">
             <h2>2. Engineering &amp; Architecture</h2>
             <p>${escapeHtml(cs.architecture.summary)}</p>
-            <pre class="v2-arch-code"><code>${escapeHtml(cs.architecture.diagram)}</code></pre>
+            <ol class="flow">${cs.architecture.diagram.split(/ -> | → /).map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
+            ${details?.tradeoff ? `<h3>Technology choices and trade-offs</h3><p>${escapeHtml(details.tradeoff)}</p>` : ''}
             <ul>${componentsHtml}</ul>
           </section>
 
@@ -151,10 +195,10 @@
           </section>
 
           <section class="v2-cs-block">
-            <h2>5. Limitations &amp; Reproducibility</h2>
+            <h2>5. Limitations</h2>
             <ul>${limitationsHtml}</ul>
-            <p class="v2-repro-note"><strong>Reproducibility:</strong> ${escapeHtml(cs.reproducibility)}</p>
           </section>
+          ${details ? evidenceFor(project.slug) : '<p>' + escapeHtml(cs.reproducibility) + '</p>'}
         </article>
       </div>
     `;
@@ -166,6 +210,7 @@
     if (slug) {
       const study = studies.find((s) => s.slug === slug);
       if (study) {
+        const details = global.PORTFOLIO_EVIDENCE.projects[study.projectSlug];
         return `
           <div class="v2-view-shell">
             <div class="v2-view-topbar">
@@ -178,11 +223,14 @@
                 <h1>${escapeHtml(study.title)}</h1>
                 <p class="v2-cs-lead"><strong>Author:</strong> ${escapeHtml(study.authors)}</p>
               </header>
+              ${details?.question ? `<section class="v2-cs-block"><h2>Research question</h2><p>${escapeHtml(details.question)}</p>
+                <h3>Working hypothesis</h3><p>${escapeHtml(details.hypothesis)}</p></section>` : ''}
               <section class="v2-cs-block"><h2>Abstract</h2><p>${escapeHtml(study.abstract)}</p></section>
               <section class="v2-cs-block"><h2>Methodology</h2><p>${escapeHtml(study.methodology)}</p></section>
               <section class="v2-cs-block"><h2>Observed Outcomes</h2><p>${escapeHtml(study.outcomes)}</p></section>
               <section class="v2-cs-block"><h2>Limitations &amp; Future Directions</h2><p>${escapeHtml(study.limitations)}</p><p>${escapeHtml(study.futureDirections)}</p></section>
-              <section class="v2-cs-block"><h2>Citation &amp; Code</h2><pre class="v2-arch-code"><code>${escapeHtml(study.citation)}</code></pre>${study.codeUrl ? `<a href="${escapeHtml(study.codeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">Source Code &nearr;</a>` : ''}</section>
+              ${evidenceFor(study.projectSlug)}
+              <section class="v2-cs-block"><h2>Project reference</h2><p>${escapeHtml(study.citation)}</p>${study.codeUrl ? `<a href="${escapeHtml(study.codeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">Source Code &nearr;</a>` : ''}</section>
             </article>
           </div>
         `;
@@ -343,7 +391,7 @@
       '/about': 'about',
       '/projects': 'projects',
       '/experience': 'experience',
-      '/skills': 'skills', '/achievements':'leadership', '/terminal':'terminal', '/contact': 'contact'
+      '/skills': 'skills', '/achievements':'contributions', '/terminal':'terminal', '/contact': 'contact'
     };
     const targetId = location.hash.slice(1) || sectionMap[path];
     if (targetId) {
@@ -357,6 +405,7 @@
   }
 
   function initRouter() {
+    metadata();
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && document.body.classList.contains('v2-view-open') && !document.querySelector('dialog[open]')) {
         navigateTo(location.pathname.startsWith('/projects/') ? '/projects' : '/');
@@ -384,7 +433,7 @@
     });
 
     // Handle initial URL on load (only if non-root path)
-    if (global.location.pathname && global.location.pathname !== '/') {
+    if (global.location.hash || global.location.pathname !== '/') {
       handleRoute(global.location.pathname);
     }
   }

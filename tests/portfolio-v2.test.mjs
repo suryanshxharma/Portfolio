@@ -7,7 +7,7 @@ import vm from 'node:vm';
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 test('1. All JS files parse without syntax errors', () => {
-  for (const rel of ['src/data/portfolio-data.js', 'src/core/router.js', 'script.js']) {
+  for (const rel of ['src/data/portfolio-data.js', 'src/core/router.js', 'src/data/evidence.js', 'src/data/pages.js', 'script.js']) {
     const code = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     assert.doesNotThrow(() => new vm.Script(code, { filename: rel }));
   }
@@ -26,7 +26,7 @@ test('2. PORTFOLIO_DATA contains all 9 projects, 3 featured, and complete case s
   assert.equal(featured.length, 3, 'Expected 3 featured projects');
   assert.deepEqual(
     Array.from(featured.map((p) => p.slug)),
-    ['crop-disease-detection', 'lunar-lander-rl', 'gameqa-ai']
+    ['lunar-lander-rl', 'gameqa-ai', 'crop-disease-detection']
   );
 
   for (const proj of data.projects) {
@@ -81,7 +81,7 @@ test('Every detail page is listed, routable and connected to the right project',
   const html = fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
   const routes = JSON.parse(fs.readFileSync(path.join(ROOT,'vercel.json'))).rewrites;
   for (const [group,entries] of Object.entries({projects,research:research.studies,blog:articles})) {
-    assert.ok(routes.some(r => r.source === '/' + group + '/:slug' && r.destination === '/index.html'));
+    assert.ok(routes.some(r => r.source === '/' + group + '/:slug' && r.destination === '/pages/'+group+'/:slug.html'));
     assert.equal(new Set(entries.map(e=>e.slug)).size,entries.length);
     for (const entry of entries) {
       assert.ok(sitemap.includes('/'+group+'/'+entry.slug+'</loc>'));

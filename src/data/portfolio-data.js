@@ -1,14 +1,10 @@
-/**
- * Centralized Portfolio V2 Data Store (Single Source of Truth)
- * Shared across Professional Mode, Research View, Case Studies, Terminal, and Arcade Mode.
- * Every metric and architectural detail is grounded in repository code and documentation.
- */
+// Portfolio content. See evidence.js for sources and measurement limits.
 (function (global) {
   const PORTFOLIO_DATA = {
     owner: {
       name: 'Suryansh Sharma',
       handle: 'suryanshxharma',
-      role: 'AI/ML Engineer | Applied AI Researcher',
+      role: 'AI/ML Engineer | Applied AI Research & Autonomous Systems',
       tagline:
         'I build intelligent systems across computer vision, reinforcement learning, autonomous agents and full-stack AI applications, with an emphasis on explainability, rigorous evaluation and real-world impact.',
       email: 'suryanshxharma@gmail.com',
@@ -17,71 +13,12 @@
       resumeUrl: '/Suryansh_Sharma_Resume.pdf',
       socials: {
         github: 'https://github.com/suryanshxharma',
-        linkedin: 'https://linkedin.com/in/suryanshxharma',
+        linkedin: 'https://www.linkedin.com/in/suryanshxharma/',
         twitter: 'https://twitter.com/suryanshxharma'
       }
     },
 
     projects: [
-      {
-        slug: 'crop-disease-detection',
-        missionId: 'MISSION #01',
-        dossierId: 'MIS-001',
-        cardId: 'proj-card-crop',
-        dialogId: 'dialog-crop',
-        title: 'Explainable Crop Disease Detection System',
-        shortTitle: 'Explainable Crop Disease Detection',
-        featured: true,
-        status: 'Research Project',
-        categories: ['Computer Vision', 'Deep Learning', 'Research'],
-        technologies: ['PyTorch', 'ResNet-50', 'Vision Transformer', 'Grad-CAM', 'LIME', 'MC Dropout'],
-        problemStatement:
-          'Deep CNNs achieve high accuracy on leaf pathology datasets but act as opaque black boxes and fail silently on out-of-distribution field images.',
-        outcome: '97.91% reported validation accuracy, 0.99 ROC-AUC across 38 classes with Grad-CAM/LIME & MC Dropout.',
-        executionType: 'Client-side interactive simulation (UI demonstrates Grad-CAM reveal & MC Dropout calibration)',
-        githubUrl: 'https://github.com/suryanshxharma/crop-disease-detection',
-        caseStudy: {
-          overview: {
-            motivation:
-              'Agricultural diagnostics require both local lesion sensitivity and global leaf-context reasoning, alongside calibrated uncertainty so farmers and agronomists know when to distrust a prediction.',
-            targetUsers: 'Agronomy researchers, agricultural extension services, and edge diagnostic applications.',
-            objectives: [
-              'Fuse convolutional local texture extraction with Transformer global self-attention.',
-              'Provide post-hoc spatial explanations via Grad-CAM and LIME.',
-              'Quantify predictive uncertainty using Monte Carlo Dropout.'
-            ],
-            contribution: 'Designed and implemented the hybrid ResNetViTHybrid architecture in PyTorch, uncertainty tier, and XAI evaluation pipeline.'
-          },
-          architecture: {
-            summary:
-              'ResNet-50 truncated at layer3 outputs [B, 1024, 14, 14] feature maps, projected via 1x1 Conv2d to 196 spatial tokens of dim 256, fused with learnable positional embeddings, processed by a 2-layer 8-head TransformerEncoder, and classified through an MCDropout(p=0.3) head.',
-            components: [
-              'Backbone: Pretrained ResNet-50 (conv1 through layer3, 14x14 spatial grid)',
-              'Projection & Tokens: 1x1 Conv2d (1024 -> 256) + 196 learnable positional embeddings',
-              'Global Context: 2-layer TransformerEncoder (d_model=256, nhead=8, GELU, dim_feedforward=1024)',
-              'Uncertainty Head: Custom MCDropout(p=0.3, force_eval_active=True) + Linear(256 -> 38)'
-            ],
-            diagram: 'Input [3x224x224] -> ResNet-50 (layer3) [1024x14x14] -> Conv1x1 [196x256] + PosEmb -> 2x TransformerEncoder (8 heads) -> MeanPool -> MCDropout (T passes) -> 38-Class Logits + Variance'
-          },
-          implementation: {
-            approach: 'Implemented in PyTorch (model.py) using torchvision ResNet-50 weights and batch-first nn.TransformerEncoderLayer.',
-            challenges: 'Standard nn.Dropout disables during model.eval(). Solved via custom MCDropout subclass that preserves stochastic sampling during inference passes.'
-          },
-          evaluation: {
-            methodology: '38-class leaf classification benchmark with multi-pass Monte Carlo Dropout calibration.',
-            metrics: [
-              { label: 'Reported Validation Accuracy', value: '97.91% (self-reported validation split; independent field test pending)' },
-              { label: 'ROC-AUC', value: '0.99 (multi-class)' },
-              { label: 'Classes', value: '38 crop pathology classes' }
-            ]
-          },
-          limitations: [
-            'Training/validation accuracy on curated leaf datasets does not automatically generalize to unconstrained field lighting without domain-shift testing.',
-            'Independent external test-set confusion matrices and per-class F1 tables are pending archival.'
-          ],
-          reproducibility: 'Source code available at github.com/suryanshxharma/crop-disease-detection (model.py).'
-        }
-      },
       {
         slug: 'lunar-lander-rl',
         missionId: 'MISSION #07',
@@ -124,7 +61,7 @@
           },
           implementation: {
             approach: 'PPO MlpPolicy (64x64) with GAE (lambda=0.98, gamma=0.999, ent_coef=0.01) vs DQN (256x256, 50k replay buffer).',
-            challenges: 'Hover reward hacking achieved +791.48 shaped return with 50/50 timeouts (-122.79 true score). Fixed via potential function Phi(s) telescoping to ~0 over loops.'
+            challenges: 'Hover reward hacking achieved +791.48 shaped return with 50/50 timeouts (-122.79 true score). Fixed by rewarding a change in potential and charging a small time cost.'
           },
           evaluation: {
             methodology: '50 held-out episodes per condition with reward wrappers disabled (LunarLander-v3 Solved threshold >= 200).',
@@ -153,16 +90,16 @@
         featured: true,
         status: 'Open Source',
         categories: ['Agentic AI', 'Automation', 'Full-Stack Engineering'],
-        technologies: ['Python', 'Godot TCP Bridge', 'GDScript', 'CI/CD', 'Spatial Clustering'],
+        technologies: ['Python', 'Godot TCP Bridge', 'GDScript', 'CLI', 'Spatial Clustering'],
         problemStatement:
           'Manual game QA is slow and misses edge-case geometry softlocks, negative-space out-of-bounds bugs, and frame-pacing stutters in CI pipelines.',
-        outcome: '4 autonomous QA personas over TCP bridge, spatial bug clustering, 5s MP4 repro export, and CI/CD exit code 1 gate.',
+        outcome: '4 autonomous QA personas over TCP bridge, spatial bug clustering, 5s MP4 repro export, and exit code 1 on blockers.',
         executionType: 'Simulated telemetry replay (CLI & Godot bridge execute locally in Python)',
         githubUrl: 'https://github.com/suryanshxharma/gameqa-ai',
         caseStudy: {
           overview: {
             motivation:
-              'Give game studios an automated, engine-level playtesting harness that integrates directly into GitHub Actions / GitLab CI to block broken builds before release.',
+              'Give game studios an automated, engine-level playtesting harness that integrates directly into a build script through the CLI exit status.',
             targetUsers: 'Indie and studio game developers using Godot 4.x, Unity, or custom 2D/3D engines.',
             objectives: [
               'Stream exact engine state over TCP without screen-scraping lag.',
@@ -190,8 +127,8 @@
             methodology: 'Validated against benchmark 2D engine test world (test_project/) with seeded geometry softlocks and OOB voids, plus unit/integration tests.',
             metrics: [
               { label: 'Bot Personas', value: '4 specialized exploration/fuzzing modes' },
-              { label: 'CI/CD Gate', value: 'Deterministic exit code 1 on critical blockers' },
-              { label: 'Repro Artifacts', value: '5s MP4 clip + screenshot + Jira/GitHub ticket + HTML report' }
+              { label: 'CLI exit code', value: 'Deterministic exit code 1 on critical blockers' },
+              { label: 'Repro Artifacts', value: 'MP4 clip, screenshot, Markdown ticket and HTML report' }
             ]
           },
           limitations: [
@@ -199,6 +136,65 @@
             'Portfolio modal demonstrates a simulated telemetry log rather than live Godot execution.'
           ],
           reproducibility: 'Install via `pip install -e .` and run `gameqa test --engine godot --steps 300` from github.com/suryanshxharma/gameqa-ai.'
+        }
+      },
+      {
+        slug: 'crop-disease-detection',
+        missionId: 'MISSION #01',
+        dossierId: 'MIS-001',
+        cardId: 'proj-card-crop',
+        dialogId: 'dialog-crop',
+        title: 'Explainable Crop Disease Detection System',
+        shortTitle: 'Explainable Crop Disease Detection',
+        featured: true,
+        status: 'Research Project',
+        categories: ['Computer Vision', 'Deep Learning', 'Research'],
+        technologies: ['PyTorch', 'ResNet-50', 'Vision Transformer', 'Grad-CAM', 'LIME', 'MC Dropout'],
+        problemStatement:
+          'Deep CNNs achieve high accuracy on leaf pathology datasets but act as opaque black boxes and fail silently on out-of-distribution field images.',
+        outcome: '97.91% reported validation accuracy, 0.99 ROC-AUC across 38 classes with Grad-CAM/LIME & MC Dropout.',
+        executionType: 'Client-side interactive simulation (UI demonstrates Grad-CAM reveal & MC Dropout sampling)',
+        githubUrl: null,
+        caseStudy: {
+          overview: {
+            motivation:
+              'Agricultural diagnostics require both local lesion sensitivity and global leaf-context reasoning, alongside calibrated uncertainty so farmers and agronomists know when to distrust a prediction.',
+            targetUsers: 'Agronomy researchers, agricultural extension services, and edge diagnostic applications.',
+            objectives: [
+              'Fuse convolutional local texture extraction with Transformer global self-attention.',
+              'Provide post-hoc spatial explanations via Grad-CAM and LIME.',
+              'Quantify predictive uncertainty using Monte Carlo Dropout.'
+            ],
+            contribution: 'Designed and implemented the hybrid ResNetViTHybrid architecture in PyTorch, uncertainty tier, and XAI evaluation pipeline.'
+          },
+          architecture: {
+            summary:
+              'ResNet-50 truncated at layer3 outputs [B, 1024, 14, 14] feature maps, projected via 1x1 Conv2d to 196 spatial tokens of dim 256, fused with learnable positional embeddings, processed by a 2-layer 8-head TransformerEncoder, and classified through an MCDropout(p=0.3) head.',
+            components: [
+              'Backbone: Pretrained ResNet-50 (conv1 through layer3, 14x14 spatial grid)',
+              'Projection & Tokens: 1x1 Conv2d (1024 -> 256) + 196 learnable positional embeddings',
+              'Global Context: 2-layer TransformerEncoder (d_model=256, nhead=8, GELU, dim_feedforward=1024)',
+              'Uncertainty Head: Custom MCDropout(p=0.3, force_eval_active=True) + Linear(256 -> 38)'
+            ],
+            diagram: 'Input [3x224x224] -> ResNet-50 (layer3) [1024x14x14] -> Conv1x1 [196x256] + PosEmb -> 2x TransformerEncoder (8 heads) -> MeanPool -> MCDropout (T passes) -> 38-Class Logits + Variance'
+          },
+          implementation: {
+            approach: 'Implemented in PyTorch (model.py) using torchvision ResNet-50 weights and batch-first nn.TransformerEncoderLayer.',
+            challenges: 'Standard nn.Dropout disables during model.eval(). Solved via custom MCDropout subclass that preserves stochastic sampling during inference passes.'
+          },
+          evaluation: {
+            methodology: '38-class leaf classification benchmark with multi-pass Monte Carlo Dropout sampling.',
+            metrics: [
+              { label: 'Reported Validation Accuracy', value: '97.91% (self-reported validation split; independent field test pending)' },
+              { label: 'ROC-AUC', value: '0.99 (multi-class)' },
+              { label: 'Classes', value: '38 crop pathology classes' }
+            ]
+          },
+          limitations: [
+            'Training/validation accuracy on curated leaf datasets does not automatically generalize to unconstrained field lighting without domain-shift testing.',
+            'Independent external test-set confusion matrices and per-class F1 tables are pending archival.'
+          ],
+          reproducibility: 'The local model definition is separate from the public app. The training split and checkpoint are unavailable.'
         }
       },
       {
@@ -361,14 +357,14 @@
             challenges: 'Separating genuine buying intent from casual discussion using weighted community + semantic signals.'
           },
           evaluation: {
-            methodology: 'Validated end-to-end on sample SaaS subreddit queues in Demo and Live modes.',
+            methodology: 'The repository separates demo and live modes. The public example uses a scripted queue.',
             metrics: [
               { label: 'Pipeline Stages', value: '4 coordinated agent roles' },
               { label: 'Storage', value: 'SQLite local persistence' }
             ]
           },
           limitations: [
-            'Reported inbound pipeline velocity (+25%) is an owner-reported operational estimate rather than a controlled A/B trial.',
+            'No campaign conversion study is available for this project.',
             'Portfolio modal runs a scripted simulation without live Reddit/LLM API calls.'
           ],
           reproducibility: 'Source code at github.com/suryanshxharma/AI-Growth-Agent-for-B2B-SaaS.'
@@ -416,7 +412,7 @@
             challenges: 'Ensuring generated distractors test conceptual understanding rather than trivial keyword matching.'
           },
           evaluation: {
-            methodology: 'Tested across undergraduate CS & ML syllabus topics.',
+            methodology: 'The public example checks one multiple-choice response. No learning-outcome study is available.',
             metrics: [
               { label: 'Repository Status', value: 'Private / local workspace prototype (no public GitHub link)' }
             ]
@@ -439,7 +435,7 @@
         featured: false,
         status: 'Completed',
         categories: ['Full-Stack Engineering', 'Automation'],
-        technologies: ['JavaScript', 'WhatsApp Redirect', 'UPI QR', 'Web Audio API'],
+        technologies: ['FastAPI', 'SQLAlchemy', 'SQLite', 'JavaScript', 'WhatsApp Redirect', 'UPI QR', 'Web Audio API'],
         problemStatement:
           'Small businesses face per-message WhatsApp Business API template fees and clunky desktop billing workflows.',
         outcome: 'Generates itemized digital e-bills with UPI deep-links and dispatches via zero-fee wa.me redirect hooks.',
@@ -457,7 +453,7 @@
             contribution: 'Built the web billing interface, inventory/offer workflow, UPI link generator, and Web Audio chime synthesizer.'
           },
           architecture: {
-            summary: 'Browser-based billing UI constructs formatted invoice payloads and UPI QR/links, opening pre-filled WhatsApp chats via wa.me.',
+            summary: 'FastAPI and SQLAlchemy persist billing records in SQLite. The browser constructs formatted invoice payloads and UPI QR/links, opening pre-filled WhatsApp chats via wa.me.',
             components: [
               'Invoice & Inventory Manager',
               'UPI Deep-Link Generator',
@@ -471,7 +467,7 @@
             challenges: 'Eliminating paid WhatsApp Business API onboarding friction for micro-merchants.'
           },
           evaluation: {
-            methodology: 'Verified end-to-end receipt formatting and Web Audio synthesis in browser.',
+            methodology: 'A browser check exercises receipt formatting. This demo does not settle payments.',
             metrics: [
               { label: 'Template API Fee', value: 'Eliminates per-message WhatsApp Business API fees via wa.me redirects' }
             ]
@@ -498,7 +494,7 @@
           'Distracted study sessions lack integrated ambient soundscapes, cloud-synced Pomodoro state, and lightweight SaaS monetization.',
         outcome: 'Full-stack React 19 + Vite workspace with Web Audio soundscapes, Supabase cloud sync, and Razorpay Pro integration.',
         executionType: 'Client-side Pomodoro & Web Audio synth demo',
-        githubUrl: 'https://github.com/suryanshxharma/zen-study-timer',
+        githubUrl: null,
         caseStudy: {
           overview: {
             motivation: 'Combine minimal distraction-free focus timers with customizable ambient audio and persistent user preferences.',
@@ -525,7 +521,7 @@
             challenges: 'Keeping timer accuracy stable across background browser tabs.'
           },
           evaluation: {
-            methodology: 'Verified build and local workspace execution.',
+            methodology: 'The portfolio demonstrates timer state and audio controls. Payment processing is outside the demo.',
             metrics: [
               { label: 'Frontend Stack', value: 'React 19 + Vite' },
               { label: 'Backend & Payments', value: 'Supabase + Razorpay' }
@@ -534,7 +530,7 @@
           limitations: [
             'Portfolio modal demonstrates a standalone Web Audio tone + countdown preview.'
           ],
-          reproducibility: 'Source code at github.com/suryanshxharma/zen-study-timer.'
+          reproducibility: 'The full repository is private. Use the browser timer for a limited reproduction.'
         }
       }
     ],
@@ -561,26 +557,26 @@
       studies: [
         {
           slug: 'hybrid-vit-xai-crop-pathology',
-          title: 'Uncertainty-Calibrated Hybrid ResNet-50 + Vision Transformer for Explainable Crop Pathology',
+          title: 'Interpreting uncertainty in a hybrid crop disease classifier',
           authors: 'Suryansh Sharma',
-          status: 'Independent project study · Unpublished',
+          status: 'Independent study · Unpublished',
           date: '2026',
           abstract:
             'Investigates fusing local convolutional feature maps (ResNet-50 layer3, 14x14 tokens) with multi-head Transformer self-attention and Monte Carlo Dropout (p=0.3) across 38 crop disease classes, paired with Grad-CAM and LIME spatial attribution to surface low-confidence predictions.',
           methodology:
             '196 spatial tokens projected from 1024 to 256 channels, processed by 2 TransformerEncoder layers (8 heads), with test-time stochastic MC Dropout passes for predictive variance.',
-          outcomes: '97.91% reported validation accuracy and 0.99 ROC-AUC on 38-class leaf dataset; independent field-test evaluation ongoing.',
+          outcomes: '97.91% reported validation accuracy and 0.99 ROC-AUC on 38-class leaf dataset; no independent field evaluation available.',
           limitations: 'Requires independent out-of-distribution field validation and per-class F1 breakdown before peer-reviewed submission.',
           futureDirections: 'Evaluate temperature scaling vs MC Dropout under mobile camera domain shift and publish full reproducibility logs.',
           projectSlug: 'crop-disease-detection',
-          codeUrl: 'https://github.com/suryanshxharma/crop-disease-detection',
-          citation: 'Sharma, S. (2026). Uncertainty-Calibrated Hybrid ResNet-50 + Vision Transformer for Explainable Crop Pathology [Unpublished research codebase].'
+          codeUrl: null,
+          citation: 'Sharma, S. (2026). Interpreting uncertainty in a hybrid crop disease classifier [Unpublished research codebase].'
         },
         {
           slug: 'reward-shaping-specification-gaming',
           title: 'Empirical Analysis of Specification Gaming and Potential-Based Reward Shaping in Continuous Control',
           authors: 'Suryansh Sharma',
-          status: 'Open Source Implementation & Technical Study',
+          status: 'Independent study · Unpublished',
           date: '2026',
           abstract:
             'Evaluates how naive dense hover bonuses in LunarLander-v3 induce specification gaming (+791.48 shaped return vs -122.79 true return, 0/50 landings) and demonstrates how Ng et al. (1999) potential-based reward shaping restores policy alignment (264.93 ± 19.22 calm return, 50/50 landings) across multi-seed PPO and DQN benchmarks.',
@@ -597,13 +593,13 @@
           slug: 'autonomous-engine-telemetry-qa',
           title: 'Engine-Level Telemetry Bridging for Autonomous Softlock and Boundary Defect Detection',
           authors: 'Suryansh Sharma',
-          status: 'Open Source Implementation',
+          status: 'Independent study · Unpublished',
           date: '2026',
           abstract:
-            'Explores replacing brittle pixel-scraping test bots with a direct TCP telemetry bridge (gameqa_bridge.gd) and multi-persona exploratory agents with spatial proximity clustering to detect geometry softlocks and negative-space OOB fallthroughs in CI/CD.',
+            'Explores replacing brittle pixel-scraping test bots with a direct TCP telemetry bridge (gameqa_bridge.gd) and multi-persona exploratory agents with spatial proximity clustering to detect geometry softlocks and negative-space OOB fallthroughs on critical blockers.',
           methodology:
             '4 autonomous personas (Progressive Exploration, Collision Boundary Probing, Chaos Fuzzing, Recovery Vault) streaming 60 Hz state vectors and exporting 5-second MP4 repro evidence.',
-          outcomes: 'Automated CI/CD quality gate returning exit code 1 on critical blockers with auto-generated HTML dashboards and Jira/GitHub tickets.',
+          outcomes: 'The CLI returns exit code 1 for critical findings. The reporter generates HTML and Markdown tickets for manual review.',
           limitations: 'Currently implemented for Godot 4.x and 2D platformer test worlds; 3D navmesh probing is future work.',
           futureDirections: 'Add Unity C# bridge adapter and vision-language defect summarization.',
           projectSlug: 'gameqa-ai',
@@ -628,7 +624,7 @@
         items: [
           { name: 'PyTorch & torchvision', evidence: 'ResNetViTHybrid (ResNet-50 + TransformerEncoder + MCDropout)' },
           { name: 'TensorFlow & Scikit-Learn', evidence: 'Sequential GRU/LSTM Stock Forecasting & 21-Signal Pipeline' },
-          { name: 'Explainable AI (Grad-CAM, LIME)', evidence: 'Post-hoc spatial attribution & Bayesian uncertainty calibration' },
+          { name: 'Explainable AI (Grad-CAM, LIME)', evidence: 'Post-hoc spatial attribution & uncertainty estimation' },
           { name: 'OpenCV / NumPy', evidence: 'Image preprocessing, frame stacking, trajectory geometry' }
         ]
       },
@@ -644,7 +640,7 @@
         category: 'Agentic AI & Automation',
         items: [
           { name: 'Multi-Agent Workflows & LLMs', evidence: 'Typewise B2B SaaS Growth Agent (Crawler, Extractor, Scorer, Copywriter)' },
-          { name: 'Autonomous QA Bots', evidence: 'GameQA AI 4-persona exploration, spatial clustering & CI/CD gating' },
+          { name: 'Autonomous QA Bots', evidence: 'GameQA AI 4-persona exploration, spatial clustering & CLI exit codes' },
           { name: 'Prompt & Retrieval Pipelines', evidence: 'ExamBro adaptive quiz & weakness analytics workflows' }
         ]
       },
@@ -653,7 +649,7 @@
         items: [
           { name: 'FastAPI, Streamlit & React 19', evidence: 'Lunar Lander Mission Control, Stock Dashboard, Zen Study Suite' },
           { name: 'Supabase, SQLite & Razorpay', evidence: 'Cloud user sync, local agent persistence & SaaS billing' },
-          { name: 'AWS, Git, CI/CD & Vercel', evidence: 'AWS Certified Cloud Practitioner, GitHub Actions quality gates, Vercel static/SPA deployment' }
+          { name: 'Git, CLI automation & Vercel', evidence: 'GameQA exit codes for build scripts and static Vercel deployment' }
         ]
       },
       {
@@ -669,8 +665,8 @@
     experience: [
       {
         organization: 'Independent AI/ML & Full-Stack Builder (Freelance)',
-        role: 'ML Engineer & Full-Stack AI Developer',
-        duration: '2024 – Present',
+        role: 'Full-Stack AI & Automation Developer',
+        duration: '2022 – 2026',
         responsibilities: [
           'Architecting end-to-end ML, RL, and autonomous agent systems from research prototype to interactive web studio.',
           'Building full-stack SaaS utilities and automation pipelines for SMBs and creator workflows.'
@@ -697,12 +693,6 @@
     ],
 
     achievements: [
-      {
-        year: '2026',
-        title: 'AWS Certified Cloud Practitioner',
-        category: 'Cloud Certification',
-        detail: 'Verified foundational cloud architecture, security, and deployment proficiency on AWS.'
-      },
       {
         year: '2025',
         title: 'Sports Organizer — Parakram \'25 (JUIT)',
@@ -737,7 +727,7 @@
           {
             heading: '1. The Specification Gaming Trap',
             body: 'In LunarLander-v3, episodes terminate upon landing or crashing, or truncate at 1,000 frames. Adding +1.0 per frame for hovering upright teaches PPO to avoid landing altogether: +791.48 shaped return, 50/50 timeouts, and -122.79 true score.',
-            code: 'class RewardHackingWrapper(gym.Wrapper):\n    # Grants +1.0/frame while upright and slow in mid-air\n    # Result: agent hovers indefinitely -> 0/50 landings'
+            code: 'graded_return = 791.48  # includes the hover bonus\nbase_return = -122.79  # evaluated without that bonus'
           },
           {
             heading: '2. Potential-Based Reward Shaping (Ng et al., 1999)',
@@ -792,7 +782,7 @@
         readingTime: '1 min read',
         relatedProject: 'gameqa-ai',
         summary:
-          'How GameQA AI replaces brittle pixel-scraping bots with a lightweight Godot 4.x TCP bridge, multi-persona fuzzers, spatial bug clustering, and CI/CD exit-code gates.',
+          'How GameQA AI replaces brittle pixel-scraping bots with a lightweight Godot 4.x TCP bridge, multi-persona fuzzers, spatial bug clustering, and CLI exit codes.',
         sections: [
           {
             heading: '1. Zero-Lag Engine Telemetry',

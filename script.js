@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initProAccentSwitcher();
   initCopyEmailButton();
   initProjectCardMiniDemos();
-  initPro3DWebGL();
+  requestAnimationFrame(() => initPro3DWebGL());
   initPro3DCardTilt();
   initRapSheetModal();
   initV2Portfolio();
@@ -106,7 +106,7 @@ function initTerminal() {
       <p style="color: #ffcc00;">commit a1b2c3d4 (HEAD -> main)</p>
       <p class="text-dim">Author: Suryansh Sharma &lt;suryanshxharma@gmail.com&gt;</p>
       <p class="text-dim">Date:   Class of 2026</p>
-      <p>&nbsp;&nbsp;feat(ai): Vision Transformer & ResNet-50 97.91% crop disease XAI</p>
+      <p>&nbsp;&nbsp;feat(ai): Vision Transformer & ResNet-50 reported 97.91% crop disease XAI</p>
       <p>&nbsp;</p>
       <p style="color: #ffcc00;">commit e5f6a7b8</p>
       <p class="text-dim">Author: Suryansh Sharma &lt;suryanshxharma@gmail.com&gt;</p>
@@ -122,8 +122,8 @@ function initTerminal() {
       <p><strong>Education:</strong> B.Tech in CSE @ Jaypee University of Information Technology (2022 - 2026)</p>
       <p><strong>Location:</strong> Himachal Pradesh / Delhi NCR, India (Open to Remote / Relocation)</p>
       <p><strong>Role:</strong> Machine Learning Engineer & Technical Growth Hacker</p>
-      <p><strong>Certifications:</strong> AWS Certified Cloud Practitioner</p>
-      <p><strong>Contact:</strong> suryanshxharma@gmail.com | <a href="https://linkedin.com/in/suryanshxharma" target="_blank" rel="noopener noreferrer" style="color: #00f0ff;">linkedin.com/in/suryanshxharma</a></p>
+      <p><strong>Certifications:</strong> Infosys · Machine Learning Foundation</p>
+      <p><strong>Contact:</strong> suryanshxharma@gmail.com | <a href="https://www.linkedin.com/in/suryanshxharma/" target="_blank" rel="noopener noreferrer" style="color: #00f0ff;">linkedin.com/in/suryanshxharma</a></p>
       <p class="text-dim">--------------------------------------------------</p>
       <p>📥 Direct PDF Download: <a href="/Suryansh_Sharma_Resume.pdf" download="Suryansh_Sharma_Resume.pdf" target="_blank" rel="noopener noreferrer" style="color: #ff007f; font-weight: 700; text-decoration: underline;">[Download Suryansh_Sharma_Resume.pdf]</a></p>
       <p>🚨 Police Rap Sheet: <button type="button" onclick="openRapSheetModal()" style="background: rgba(185,28,28,0.25); border: 1px solid #b91c1c; color: #ff4d4d; padding: 2px 8px; border-radius: 4px; cursor: pointer; font-family: monospace;">open rapsheet</button></p>
@@ -155,25 +155,25 @@ function initTerminal() {
       `;
     },
     about: () => `
-      <p class="output-success">🙋‍♂️ Suryansh Sharma - Machine Learning Developer & Technical Growth Hacker</p>
+      <p class="output-success">🙋‍♂️ Suryansh Sharma - AI/ML Engineer | Applied AI Research & Autonomous Systems</p>
       <p class="text-dim">--------------------------------------------------</p>
-      <p>B.Tech CSE student at JUIT Class of 2026, combining engineering rigor with digital distribution and audience growth.</p>
+      <p>I build learning systems and automation tools for engineering teams, founders and creators.</p>
       <p>Focusing on: Deep Learning, Explainable AI (XAI), Chronological financial forecasting, and Multi-Agent lead engines.</p>
       <p>Creative & Operations: Former pro esports athlete, high-retention video editor, and content growth strategist scaling 10+ accounts.</p>
-      <p>Freelance & Industry: Self-employed Full-Stack AI & Automation developer delivering 5+ production enterprise web apps.</p>
+      <p>Freelance & Industry: Self-employed Full-Stack AI & Automation developer delivering 5+ web applications.</p>
     `,
     projects: () => `
       <p class="output-success">📂 Core Project Portfolios:</p>
       <p class="text-dim">--------------------------------------------------</p>
-      <p>1. <span class="cmd-text">crop-disease</span>   - ResNet-50 + ViT diagnostic system with Grad-CAM & LIME (97.91% validation accuracy).</p>
-      <p>2. <span class="cmd-text">stock-forecast</span>  - Chronological sequential LSTM/GRU compare pipelines with zero leakage.</p>
+      <p>1. <span class="cmd-text">crop-disease</span>   - ResNet-50 + ViT diagnostic system with Grad-CAM & LIME (97.91% reported validation accuracy).</p>
+      <p>2. <span class="cmd-text">stock-forecast</span>  - Chronological sequential LSTM/GRU compare pipelines with chronological splits.</p>
       <p>3. <span class="cmd-text">growth-agent</span>    - Social platform crawling multi-agent LLM scoring lead queue.</p>
       <p>4. <span class="cmd-text">billflow-wa</span>     - Free Digital receipts UPI invoice redirect tool with background cash chimes.</p>
       <p>5. <span class="cmd-text">zen-study-timer</span> - Ambient study timer with React 19, Supabase sync & Razorpay Pro SaaS.</p>
       <p>6. <span class="cmd-text">exambro</span>         - AI exam prep copilot with adaptive quiz generation & weakness analytics.</p>
       <p>7. <span class="cmd-text">lunar-lander</span>    - PPO/DQN Rocket RL studio solving specification gaming (264.93 calm score).</p>
-      <p>8. <span class="cmd-text">gameqa-ai</span>       - Autonomous Godot/Unity playtesting bots, softlock detection & CI/CD gate.</p>
-      <p>9. <span class="cmd-text">gamepad-ai</span>      - Self-improving NES speedrun & PPO agent (18.93s / 1,136f SMB 1-1 record).</p>
+      <p>8. <span class="cmd-text">gameqa-ai</span>       - Autonomous Godot playtesting bots, softlock detection & CLI exit codes.</p>
+      <p>9. <span class="cmd-text">gamepad-ai</span>      - Self-improving NES speedrun & PPO agent (18.93s / 1,136f SMB 1-1 personal run).</p>
       <p class="text-dim">Type any project name (e.g. <span class="cmd-text">lunar-lander</span>) to drill down directly.</p>
     `,
     skills: () => `
@@ -181,7 +181,7 @@ function initTerminal() {
       <p class="text-dim">--------------------------------------------------</p>
       <p><strong class="cmd-text">Languages:</strong> Python, C++, JAVA, MATLAB, HTML, CSS, JavaScript, React 19</p>
       <p><strong class="cmd-text">Libraries & ML:</strong> PyTorch, TensorFlow, Scikit-Learn, OpenCV, Hugging Face, Streamlit</p>
-      <p><strong class="cmd-text">Cloud & Tools:</strong> AWS Certified Cloud Practitioner, Supabase, Razorpay API, Git, Vercel</p>
+      <p><strong class="cmd-text">Cloud & Tools:</strong> AWS, Supabase, Razorpay API, Git, Vercel</p>
     `,
     football: () => `
       <p class="output-success">⚽ Varsity Football Captaincy & Leadership:</p>
@@ -207,11 +207,11 @@ function initTerminal() {
       <p class="output-success">🌱 Crop Disease Detection System:</p>
       <p>Hybrid ResNet-50 & Vision Transformer (ViT) architecture.</p>
       <p>Post-hoc explainable frameworks using Grad-CAM & LIME.</p>
-      <p>Validation Accuracy: 97.91% | ROC-AUC: 0.99</p>
+      <p>Reported validation accuracy: 97.91% | ROC-AUC: 0.99</p>
     `,
     'stock-forecast': () => `
       <p>📈 Stock Price Prediction Pipeline:</p>
-      <p>Sequential forecasting comparison comparing GRU vs LSTM models in TensorFlow.</p>
+      <p>Sequential forecasting comparison of GRU vs LSTM models in TensorFlow.</p>
       <p>Engineered 21 technical metrics (EMA, RSI, MACD, OBV) with strict train-validation chronological splitting.</p>
     `,
     'growth-agent': () => `
@@ -242,12 +242,12 @@ function initTerminal() {
     'gameqa-ai': () => `
       <p class="output-success">🛡️ GameQA AI — Autonomous Playtesting Platform:</p>
       <p>Direct Godot TCP bridge + 4 autonomous QA personas probing seams, softlocks, and OOB voids.</p>
-      <p>Exports 5s MP4 repro clips, Jira tickets, HTML dashboards, and exits with code 1 in CI/CD.</p>
+      <p>Exports 5s MP4 repro clips, Jira tickets, HTML dashboards, and exits with code 1 on critical blockers.</p>
     `,
     'gamepad-ai': () => `
       <p class="output-success">🎮 Gamepad AI — Self-Improving Speedrunner & RL Agent:</p>
       <p>Episodic mistake-learning + warm-started PPO + 4 autonomous speed optimization operators.</p>
-      <p>Smashed SMB 1-1 clear time down to 18.93s (1,136 frames) with live 60 FPS telemetry HUD.</p>
+      <p>Personal SMB 1-1 run in 18.93s (1,136 frames) with live 60 FPS telemetry HUD.</p>
     `,
     'wanted': () => {
       addReputationStar();
@@ -272,12 +272,12 @@ function initTerminal() {
     `,
     experience: () => `
       <p class="output-success">💼 Engineering &amp; Growth Experience:</p>
-      <p>1. Independent AI/ML &amp; Full-Stack Builder (2024–Present) &mdash; 9+ shipped systems</p>
-      <p>2. Creator &amp; Brand Growth Consulting (2023–Present) &mdash; 10+ accounts, 10k+ views</p>
+      <p>1. Freelance full-stack AI and automation (2022–2026) &mdash; 5+ web applications</p>
+      <p>2. Creator consulting &mdash; video editing, retention analysis and distribution</p>
     `,
     achievements: () => `
       <p class="output-success">🏆 Leadership &amp; Certifications:</p>
-      <p>&bull; AWS Certified Cloud Practitioner (2026)</p>
+      <p>&bull; Infosys · Machine Learning Foundation and Advanced Python Programming</p>
       <p>&bull; Sports Organizer, Parakram '25 (12+ universities, 500+ athletes)</p>
       <p>&bull; Varsity Football Captain &amp; NCC "C" Certificate Candidate</p>
       <p>&bull; Former Professional Esports Athlete</p>
@@ -296,7 +296,7 @@ function initTerminal() {
       return `<p class="output-success">Opening GitHub: github.com/suryanshxharma</p>`;
     },
     linkedin: () => {
-      window.open('https://linkedin.com/in/suryanshxharma', '_blank', 'noopener,noreferrer');
+      window.open('https://www.linkedin.com/in/suryanshxharma/', '_blank', 'noopener,noreferrer');
       return `<p class="output-success">Opening LinkedIn: linkedin.com/in/suryanshxharma</p>`;
     },
     arcade: () => {
@@ -327,7 +327,7 @@ function initTerminal() {
   const handleCommand = (cmdText) => {
     const cleanCmd = cmdText.trim().toLowerCase();
     const safeCmdText = escapeHtml(cmdText);
-    
+
     // Add command input row to history
     const commandRow = document.createElement('p');
     commandRow.innerHTML = `<span class="prompt-symbol">suryansh@juit:~$</span> <span class="cmd-text">${safeCmdText}</span>`;
@@ -342,7 +342,7 @@ function initTerminal() {
       responseDiv.innerHTML = `<p class="output-error">Command not found: "${safeCmdText}". Type <span class="cmd-text">help</span> to list available commands.</p>`;
     }
     history.appendChild(responseDiv);
-    
+
     // Scroll terminal to bottom
     const windowEl = document.getElementById('terminal-body');
     if (windowEl) {
@@ -411,7 +411,7 @@ function initTerminal() {
    ========================================================================== */
 function initProjectDialogs() {
   const triggers = document.querySelectorAll('.btn-dialog-trigger');
-  
+
   triggers.forEach(btn => {
     btn.addEventListener('click', () => {
       const dialogId = btn.getAttribute('data-dialog');
@@ -458,19 +458,19 @@ function initDemos() {
   const mcVal = document.getElementById('mc-val');
   const metricEce = document.getElementById('metric-ece');
   const metricConf = document.getElementById('metric-confidence');
-  
+
   if (mcSlider) {
     mcSlider.addEventListener('input', (e) => {
       const val = parseInt(e.target.value);
       if (mcVal) mcVal.textContent = val;
-      
+
       // Simulate calibration metrics changing based on MC passes
       // ECE drops as passes increase, confidence stabilizes
       const baseEce = 0.15;
       const calcEce = Math.max(0.015, baseEce - (val * 0.006)).toFixed(3);
-      
+
       const calcConf = Math.min(96.8, 75.0 + (val * 1.1)).toFixed(1);
-      
+
       if (metricEce) metricEce.textContent = calcEce;
       if (metricConf) metricConf.textContent = `${calcConf}%`;
     });
@@ -482,11 +482,11 @@ function initDemos() {
   const pathLstm = document.getElementById('path-lstm');
   const legGru = document.getElementById('leg-gru');
   const legLstm = document.getElementById('leg-lstm');
-  
+
   if (modelSelector) {
     modelSelector.addEventListener('change', (e) => {
       const val = e.target.value;
-      
+
       // Toggle table highlights
       const maeCells = document.querySelectorAll('#row-mae td');
       const rmseCells = document.querySelectorAll('#row-rmse td');
@@ -496,7 +496,7 @@ function initDemos() {
       const resetHighlights = () => {
         document.querySelectorAll('.custom-metrics-table td').forEach(c => c.classList.remove('highlight-val'));
       };
-      
+
       resetHighlights();
 
       if (val === 'gru') {
@@ -504,7 +504,7 @@ function initDemos() {
         if (pathLstm) { pathLstm.style.opacity = '0.15'; pathLstm.style.strokeWidth = '1'; }
         if (legGru) legGru.style.opacity = '1';
         if (legLstm) legLstm.style.opacity = '0.3';
-        
+
         // GRU is highlight
         if (maeCells[1]) maeCells[1].classList.add('highlight-val');
         if (rmseCells[1]) rmseCells[1].classList.add('highlight-val');
@@ -515,7 +515,7 @@ function initDemos() {
         if (pathLstm) { pathLstm.style.opacity = '1'; pathLstm.style.strokeWidth = '2'; }
         if (legGru) legGru.style.opacity = '0.3';
         if (legLstm) legLstm.style.opacity = '1';
-        
+
         // LSTM is highlight
         if (maeCells[2]) maeCells[2].classList.add('highlight-val');
         if (rmseCells[2]) rmseCells[2].classList.add('highlight-val');
@@ -527,7 +527,7 @@ function initDemos() {
         if (pathLstm) { pathLstm.style.opacity = '1'; pathLstm.style.strokeWidth = '1.5'; }
         if (legGru) legGru.style.opacity = '1';
         if (legLstm) legLstm.style.opacity = '1';
-        
+
         // Highlight best values
         if (maeCells[1]) maeCells[1].classList.add('highlight-val');
         if (rmseCells[1]) rmseCells[1].classList.add('highlight-val');
@@ -540,10 +540,10 @@ function initDemos() {
   /* --- 3. Typewise Growth Agent Simulator --- */
   const runAgentBtn = document.getElementById('btn-trigger-agent-simulation');
   const agentConsole = document.getElementById('agent-console-logs');
-  
+
   if (runAgentBtn && agentConsole) {
     let simulating = false;
-    
+
     const logs = [
       { text: 'System initialized. Connecting to Reddit scrapers...', delay: 200 },
       { text: 'Crawling r/SaaS, r/startups, and r/growth Hacking threads...', delay: 600 },
@@ -564,9 +564,9 @@ function initDemos() {
       runAgentBtn.disabled = true;
       runAgentBtn.textContent = 'Processing...';
       agentConsole.innerHTML = '';
-      
+
       let index = 0;
-      
+
       const printNextLog = () => {
         if (index >= logs.length) {
           simulating = false;
@@ -598,16 +598,16 @@ function initDemos() {
   const billAmount = document.getElementById('bill-amount');
   const receiptArea = document.getElementById('billflow-receipt-output');
   const receiptPriceText = document.getElementById('receipt-show-amount');
-  
+
   const chimeBtn = document.getElementById('btn-trigger-chime');
   const volSlider = document.getElementById('chime-volume');
   const volVal = document.getElementById('vol-val');
-  
+
   if (uipBtn && billAmount && receiptArea && receiptPriceText) {
     uipBtn.addEventListener('click', () => {
       const amt = parseFloat(billAmount.value).toFixed(2);
       if (isNaN(amt) || amt <= 0) return;
-      
+
       receiptPriceText.textContent = `₹${amt}`;
       receiptArea.style.display = 'flex';
     });
@@ -932,21 +932,21 @@ function initGameQADemo() {
         { text: 'WARNING: Player velocity=(0.00, 0.00) despite Right+Jump input @ (412, 88)', delay: 650, cls: 'log-warn' },
         { text: 'CRITICAL [SOFTLOCK]: Geometry seam trap clustered (radius 12px)', delay: 600, cls: 'log-warn' },
         { text: '> Exported: repro_softlock_412_88.mp4 (5.0s) + Jira Ticket #GQA-104', delay: 500, cls: 'log-success' },
-        { text: '> CI/CD Quality Gate: EXIT CODE 1 (1 Critical Blocker Halted)', delay: 400, cls: 'log-warn' }
+        { text: '> Simulated quality gate: EXIT CODE 1 (1 Critical Blocker Halted)', delay: 400, cls: 'log-warn' }
       ],
       chaos: [
         { text: '> [TCP :9050] Connected to Godot 4.x gameqa_bridge.gd', delay: 200 },
         { text: '> Spawning Bot: Chaos Fuzzer (rapid input permutation)', delay: 450 },
         { text: 'CRITICAL [OOB VOID]: Negative-space fallthrough at y=-1420 (x=894)', delay: 700, cls: 'log-warn' },
         { text: '> Exported: repro_oob_894.mp4 + HTML Audit Dashboard', delay: 500, cls: 'log-success' },
-        { text: '> CI/CD Quality Gate: EXIT CODE 1 (OOB Blocker Detected)', delay: 400, cls: 'log-warn' }
+        { text: '> Simulated quality gate: EXIT CODE 1 (OOB Blocker Detected)', delay: 400, cls: 'log-warn' }
       ],
       explore: [
         { text: '> [TCP :9050] Connected to Godot 4.x gameqa_bridge.gd', delay: 200 },
         { text: '> Spawning Bot: Progressive Exploration (500 steps)', delay: 450 },
         { text: 'TELEMETRY: Avg 60.0 FPS | 0 Softlocks | 0 OOB Fallthroughs', delay: 650, cls: 'log-success' },
         { text: '> Exported: reports/audit_dashboard.html (Coverage: 94.2%)', delay: 500, cls: 'log-success' },
-        { text: '> CI/CD Quality Gate: EXIT CODE 0 (Build Cleared)', delay: 400, cls: 'log-success' }
+        { text: '> Simulated quality gate: EXIT CODE 0 (Build Cleared)', delay: 400, cls: 'log-success' }
       ]
     };
 
@@ -1004,50 +1004,50 @@ function playCashChime(volume) {
   try {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return;
-    
+
     const ctx = new AudioContextClass();
-    
+
     // Check state (some browsers lock ctx on load)
     if (ctx.state === 'suspended') {
       ctx.resume();
     }
-    
+
     const now = ctx.currentTime;
-    
+
     // Synth Node 1: Short metallic click
     const osc1 = ctx.createOscillator();
     const gain1 = ctx.createGain();
-    
+
     osc1.type = 'triangle';
     osc1.frequency.setValueAtTime(600, now);
     osc1.frequency.exponentialRampToValueAtTime(100, now + 0.08);
-    
+
     gain1.gain.setValueAtTime(volume * 0.4, now);
     gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-    
+
     osc1.connect(gain1);
     gain1.connect(ctx.destination);
-    
+
     // Synth Node 2: High frequency ring (chime)
     const osc2 = ctx.createOscillator();
     const gain2 = ctx.createGain();
-    
+
     osc2.type = 'sine';
     osc2.frequency.setValueAtTime(1500, now + 0.02);
     osc2.frequency.exponentialRampToValueAtTime(2200, now + 0.12);
     osc2.frequency.linearRampToValueAtTime(1900, now + 0.35);
-    
+
     gain2.gain.setValueAtTime(0.001, now);
     gain2.gain.linearRampToValueAtTime(volume * 0.8, now + 0.04);
     gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-    
+
     osc2.connect(gain2);
     gain2.connect(ctx.destination);
-    
+
     // Play nodes
     osc1.start(now);
     osc1.stop(now + 0.1);
-    
+
     osc2.start(now + 0.02);
     osc2.stop(now + 0.5);
   } catch (err) {
@@ -1061,7 +1061,7 @@ function playCashChime(volume) {
 function initScrollFallback() {
   // Check if standard CSS scroll timelines are supported
   const hasNativeScrollTimeline = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
-  
+
   if (!hasNativeScrollTimeline) {
     // CSS timeline is missing. Register IntersectionObserver fallback for smooth entry scale-up
     const observer = new IntersectionObserver((entries) => {
@@ -1077,7 +1077,7 @@ function initScrollFallback() {
     });
 
     const elementsToReveal = document.querySelectorAll('.scroll-reveal, .projects-grid .project-card, .leadership-card, .skill-category, .experience-card-item');
-    
+
     elementsToReveal.forEach(el => {
       // Set initial styles
       el.style.opacity = '0';
@@ -1085,7 +1085,7 @@ function initScrollFallback() {
       el.style.transition = 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
       observer.observe(el);
     });
-    
+
     // Also reveal hero items
     document.querySelectorAll('.scroll-fade').forEach(el => {
       el.style.opacity = '1';
@@ -1143,7 +1143,7 @@ function initContactForm() {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    
+
     let isFormValid = true;
     Object.values(fields).forEach(field => {
       const isFieldValid = validateField(field);
@@ -1177,7 +1177,7 @@ function initContactForm() {
 
       // Trigger user's mail client with prefilled data
       window.location.href = mailtoUrl;
-      
+
       document.getElementById('contact-status').textContent = 'Send from your email app. If it did not open, email suryanshxharma@gmail.com directly.';
       if (btn) {
         btn.classList.remove('loading');
@@ -1586,6 +1586,7 @@ function initGTACursor() {
   const cursor = document.getElementById('gta-custom-cursor');
   if (!cursor || window.matchMedia('(max-width: 768px)').matches) return;
 
+  let cursorFrame = 0;
   let mouseX = -1000;
   let mouseY = -1000;
   let cursorX = -1000;
@@ -1593,6 +1594,8 @@ function initGTACursor() {
   let isInitialized = false;
 
   window.addEventListener('mousemove', (e) => {
+    if (document.documentElement.dataset.mode !== 'arcade') return;
+    if (!cursorFrame) cursorFrame = requestAnimationFrame(animateCursor);
     mouseX = e.clientX;
     mouseY = e.clientY;
     if (!isInitialized) {
@@ -1617,12 +1620,12 @@ function initGTACursor() {
       cursorY += (mouseY - cursorY) * 0.35;
       cursor.style.transform = `translate3d(${cursorX - 11}px, ${cursorY - 11}px, 0)`;
     }
-    requestAnimationFrame(animateCursor);
+    cursorFrame = Math.abs(mouseX - cursorX) + Math.abs(mouseY - cursorY) > .2
+      ? requestAnimationFrame(animateCursor) : 0;
   };
-  animateCursor();
 
   const interactiveSelectors = 'a, button, input, textarea, select, .project-card, .stat-card, .highlight-card, .leadership-card, .skill-item, .terminal-btn-cmd, .gta-radio-btn, .btn-dialog-trigger';
-  
+
   document.body.addEventListener('mouseover', (e) => {
     if (e.target.closest(interactiveSelectors)) {
       cursor.classList.add('hovering');
@@ -2115,7 +2118,7 @@ function initCheatCodes() {
   document.addEventListener('keydown', (e) => {
     // Ignore input if user is typing in form or terminal
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-    
+
     keyBuffer += e.key.toLowerCase();
     if (keyBuffer.length > 25) {
       keyBuffer = keyBuffer.slice(-25);
@@ -2205,6 +2208,8 @@ function setPortfolioMode(mode, remember = true, cinematic = false) {
   const mainHeader = document.getElementById('main-header');
 
   document.documentElement.setAttribute('data-mode', mode);
+  document.getElementById('mode-toggle-btn').setAttribute('aria-label', mode === 'pro' ? 'Arcade' : 'Professional');
+  document.dispatchEvent(new Event('portfolio-mode-change'));
   if (remember) preferences.setItem('portfolio-mode', mode);
 
   if (mode === 'pro') {
@@ -2426,7 +2431,7 @@ function initProjectCardMiniDemos() {
   const gpPresets = {
     human: { stage: 'SMB 1-1 // HUMAN BASELINE', time: '67.80s (4,068f)', width: '28%' },
     pruned: { stage: 'SMB 1-1 // PRUNED HOPS', time: '19.08s (1,145f)', width: '84%' },
-    record: { stage: 'SMB 1-1 // SUB-19S RECORD', time: '18.93s (1,136f)', width: '96%' }
+    record: { stage: 'SMB 1-1 // PERSONAL RUN', time: '18.93s (1,136f)', width: '96%' }
   };
   gpBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
@@ -2770,16 +2775,17 @@ function setupGlyphRoseScene(canvas) {
     scrollPct: 0,
     smoothScroll: 0,
     reqId: null,
-    dpr: Math.min(window.devicePixelRatio || 1, 2)
+    dpr: Math.min(window.devicePixelRatio || 1, innerWidth < 780 ? 1 : 1.5)
   };
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, innerWidth < 780 ? 1 : 1.5);
     pro3DState.dpr = dpr;
     canvas.width = window.innerWidth * dpr;
     canvas.height = window.innerHeight * dpr;
     canvas.style.width = `${window.innerWidth}px`;
     canvas.style.height = `${window.innerHeight}px`;
+    if (pro3DState.active && matchMedia('(prefers-reduced-motion: reduce)').matches) animatePro3D();
   }
   resize();
   window.addEventListener('resize', resize);
@@ -2857,7 +2863,13 @@ function updatePro3DRunningState() {
 function animatePro3D() {
   if (!pro3DState.active || !pro3DState.ctx) return;
 
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nowFrame = performance.now();
+  if (!prefersReduced && nowFrame - (pro3DState.lastFrame || 0) < (innerWidth < 780 ? 40 : 28)) {
+    pro3DState.reqId = requestAnimationFrame(animatePro3D);
+    return;
+  }
+  pro3DState.lastFrame = nowFrame;
   if (prefersReduced) {
     pro3DState.forming = false;
     pro3DState.formation = 1;
@@ -3280,6 +3292,13 @@ function initV2Portfolio() {
     filters.append(button);
   }
   const buttons = [...document.querySelectorAll('#project-filters button')];
+  for (const btn of buttons) {
+    if (['all','featured'].includes(btn.dataset.filter)) {
+      const featured = btn.dataset.filter === 'featured';
+      const size = data.projects.filter(p => !featured || p.featured).length;
+      btn.textContent = (featured ? 'Featured' : 'All') + ' (' + size + ')';
+    }
+  }
   const count = document.getElementById('project-count');
   const discovered = new Set();
   const progress = document.getElementById('missions');
@@ -3324,7 +3343,46 @@ function initV2Portfolio() {
   }
   buttons.forEach(btn => btn.onclick = () => filterProjects(btn.dataset.filter));
   tech.onchange = () => filterProjects(buttons.find(b => b.classList.contains('active')).dataset.filter);
-  filterProjects('all');
+  const defaultCategory = () => document.documentElement.dataset.mode === 'arcade' || location.pathname === '/projects' ? 'all' : 'featured';
+  filterProjects(defaultCategory());
+  document.addEventListener('portfolio-mode-change', () => {
+    if (!tech.value && ['featured','all'].includes(buttons.find(b => b.classList.contains('active'))?.dataset.filter)) filterProjects(defaultCategory());
+  });
+  document.getElementById('browse-all').onclick = () => {
+    tech.value = '';
+    filterProjects('all');
+  };
+  const evidence = window.PORTFOLIO_EVIDENCE;
+  const timeline = document.querySelector('#experience .experience-timeline-container');
+  for (const job of evidence.employment.slice().reverse()) {
+    const card = document.createElement('article');
+    card.className = 'experience-card-item';
+    const title = document.createElement('h3');
+    title.textContent = job.role + ' · ' + job.organization;
+    const summary = document.createElement('p');
+    summary.textContent = job.dates + ' · ' + job.outcome;
+    card.append(title,summary);
+    timeline.prepend(card);
+  }
+  if (evidence.awsCredentials.length) {
+    const list = document.createElement('ul');
+    const heading = document.createElement('h3');
+    heading.textContent = 'AWS certifications';
+    for (const credential of evidence.awsCredentials) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = credential.verificationUrl;
+      link.textContent = credential.title;
+      item.append(link);
+      list.append(item);
+    }
+    document.querySelector('#certifications + a').after(heading,list);
+  }
+  document.getElementById('merged-work').innerHTML = evidence.merged.map(([repo,number,summary]) =>
+    `<li><a href="https://github.com/${repo}/pull/${number}"><strong>${repo.split('/')[1]} #${number} ↗</strong><span>${summary}</span></a></li>`).join('');
+  document.getElementById('certifications').innerHTML = evidence.certifications.map(name => `<li>${name}</li>`).join('');
+  document.getElementById('more-projects').innerHTML = data.projects.filter(p => !p.featured).map(p =>
+    `<li><a href="/projects/${p.slug}" data-route="/projects/${p.slug}"><strong>${p.shortTitle} ↗</strong><span>${p.technologies.slice(0,3).join(' · ')}</span></a></li>`).join('');
 
   // 3. Hydrate Research Highlights Grid
   const researchGrid = document.getElementById('homepage-research-grid');

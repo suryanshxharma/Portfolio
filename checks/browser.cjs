@@ -1,3 +1,4 @@
+const base = 'http://127.0.0.1:' + Number(process.env.PORT || 3000)
 const assert=require('assert/strict')
 async function smoke(p){
 p.setDefaultTimeout(6000)
@@ -8,7 +9,7 @@ async function assertDark() {
   assert.equal(await p.getAttribute('html','data-theme'),'dark')
   assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'dark')
 }
-await p.goto('http://127.0.0.1:3000/')
+await p.goto(base+'/')
 await assertDark()
 const click=s=>p.locator(s).first().click(), visible=s=>p.locator(s).first().isVisible(), esc=()=>p.keyboard.press('Escape')
 await p.emulateMedia({reducedMotion:'reduce'})
@@ -24,7 +25,7 @@ await p.goBack();assert(!await visible('#v2-page-view'));await p.goForward();ass
 await p.setViewportSize({width:1440,height:900})
 const paths=await p.evaluate(()=>[...PORTFOLIO_DATA.projects.map(x=>'/projects/'+x.slug),...PORTFOLIO_DATA.research.studies.map(x=>'/research/'+x.slug),...PORTFOLIO_DATA.articles.map(x=>'/blog/'+x.slug)])
 for(let path of paths){
-await p.goto('http://127.0.0.1:3000'+path)
+await p.goto(base+path)
 assert(await visible('#v2-page-view h1'),path)
 if(path.includes('/projects/')){
 await click('[data-open-dialog]');assert(await visible('dialog[open]'))
@@ -40,8 +41,8 @@ if(path.includes('gameqa'))await click('#btn-run-gameqa-audit')
 await esc();assert(!await visible('dialog[open]'))
 }}
 console.log('details passed')
-await p.goto('http://127.0.0.1:3000/research');
-await p.goto('http://127.0.0.1:3000/arcade');
+await p.goto(base+'/research');
+await p.goto(base+'/arcade');
 await esc();assert(await visible('#sa-pause-menu'));await esc()
 await click('#mode-toggle-btn');assert.equal(await p.getAttribute('html','data-mode'),'pro')
 await p.reload();assert.equal(await p.getAttribute('html','data-mode'),'pro')
@@ -49,8 +50,8 @@ await p.fill('#terminal-input','whoami');await p.press('#terminal-input','Enter'
 await click('.btn-submit');assert.equal(await p.getAttribute('#contact-name','aria-invalid'),'true')
 await p.fill('#terminal-input','who');await p.press('#terminal-input','Tab');assert.equal(await p.inputValue('#terminal-input'),'whoami')
 await p.press('#terminal-input','Tab');assert(!(await p.evaluate(()=>document.activeElement.id==='terminal-input')))
-await p.goto('http://127.0.0.1:3000/projects/unknown');assert.equal(await p.textContent('#v2-page-view h1'),'Page unavailable')
-await p.goto('http://127.0.0.1:3000/');await click('#choose-mode');await click('#btn-choose-pro');await click('#btn-dismiss-welcome')
+const missing=await p.goto(base+'/projects/unknown');if(missing.status()!==404)assert.equal(await p.textContent('#v2-page-view h1'),'Page unavailable')
+await p.goto(base+'/');await click('#choose-mode');await click('#btn-choose-pro');await click('#btn-dismiss-welcome')
 assert.doesNotMatch(await p.innerText('#hero'), /JUIT/)
 const playing = id => p.waitForFunction(id => {
   const player = document.getElementById(id)
@@ -122,7 +123,7 @@ await click('#gta-radio-toggle')
 await esc()
 await click('#mode-toggle-btn')
 assert(await player.evaluate(el => el.paused))
-await p.setViewportSize({width:1440,height:900});await p.goto('http://127.0.0.1:3000/projects');await p.waitForTimeout(400);
+await p.setViewportSize({width:1440,height:900});await p.goto(base+'/projects');await p.waitForTimeout(400);
 console.log('smoke passed')
 }
 
@@ -132,7 +133,7 @@ async function main() {
     const page = await browser.newPage({viewport:{width:320,height:850}});
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.route('**/*', route => route.request().url().startsWith('http://127.0.0.1:3000/') ? route.continue() : route.abort());
+    await page.route('**/*', route => route.request().url().startsWith(base+'/') ? route.continue() : route.abort());
     await smoke(page);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }

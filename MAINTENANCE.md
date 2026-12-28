@@ -1,29 +1,23 @@
-# Maintenance Guide
+# Maintaining the portfolio
 
-## 1. Adding a New Project
-1. Add the project object (including `caseStudy`) to `PROJECTS` in `src/data/portfolio-data.js`.
-2. Add the corresponding `<article class="project-card">` and `<dialog>` in `index.html` with matching `cardId` and `dialogId`.
-3. Register any interactive mini-demo in `initProjectCardMiniDemos()` and modal demo in `initDemos()` inside `script.js`, plus its terminal slug in `commands`.
-4. Add the new `/projects/<slug>` URL to `sitemap.xml` and update `tests/portfolio-v2.test.mjs`.
+## Add a project
 
-## 2. Updating Research Studies & Engineering Notes
-- Edit `PORTFOLIO_DATA.research.studies` or `PORTFOLIO_DATA.articles` in `src/data/portfolio-data.js`. Changes automatically propagate to the homepage grids and `/research/:slug` / `/blog/:slug` views.
+1. Copy a project record in `src/data/portfolio-data.js`. Give it a permanent lowercase slug, unique mission and dossier identifiers, cardId and dialogId. Set featured deliberately. Update the project count and featured assertions in the tests when the inventory changes.
+2. Write the problem, intended users, personal contribution, architecture, implementation decisions, evaluation and limitations. Set executionType to explain what runs in the portfolio. Use a public githubUrl only for matching code.
+3. Add a matching key to `src/data/evidence.js` with tradeoff, evidence and reproduce. Optional commands, source and label can link a reproducible run. Distinguish a planned experiment from observed results. Record the dataset, split, units, seeds, baseline and artifact revision when available.
+4. Add the matching card and dialog in `index.html`. Keep heading IDs unique. Bind the demo in `script.js`, provide keyboard controls and reset it when closed. Update terminal commands, mission copy and any hardcoded counts. Extend `checks/browser.cjs` to exercise it.
+5. Category buttons and technology options derive from the records. For future cloud, DevOps or MLOps work, supply actual infrastructure configuration, deployment logs or model evaluation artifacts. Never include credentials or private client data.
 
-## 3. Updating Resume & Assets
-- Replace `Suryansh_Sharma_Resume.pdf` at the repository root (keep the filename or update `owner.resumeUrl` and `index.html` links).
+## Add a study or article
 
-## 4. Running Tests Locally
-```bash
-node --test tests/portfolio-v2.test.mjs
-```
+Copy a study under `research.studies` and give it a unique slug and valid projectSlug. Supply the question and hypothesis in the matching evidence record. Describe setup, metrics, baselines, outcomes, limitations, references and reproduction. Keep independent work labeled unpublished until there is a public publication record.
 
-## Content and behavior
+For an engineering note, copy an entry in `articles`. Edit the slug, title, category, reading time, summary and body fields. Check the rendered article and its links. Project, study and article routes are generated from these arrays. For a new top-level route also update pages.js, the router and vercel.json.
 
-- Verify metrics against logs before changing cards, case studies, research notes, terminal results or dossier rows. Record dataset, split, sample count, uncertainty and source in CONTENT_VERIFICATION.md.
-- For a publication, add a study with verified authors, title, date, status, citation, codeUrl and projectSlug. Use a real venue and DOI only after confirmation. Add its route to the sitemap. For an article, include a slug, summary, readingTime, category, relatedProject and sections with heading and body. Optional fields include code, equation, image under /pics/ with alt, and rows with a header row. Use trusted local data only.
-- Update experience and achievements in the HTML, corresponding terminal commands and shared data. For new commands use initTerminal and its help output. Never execute user input. For new missions match the cardId and dialogId with native HTML controls. Discovery is automatic. Add Easter eggs to initCheatCodes and check typing inside forms.
-- Theme tokens and breakpoints live in style.css. Use new filenames when replacing cached images. Keep vercel.json rewrites, sitemap.xml, metadata and the preview synchronized. Run both test suites before a preview deployment.
+## Credentials and work
 
-## Arcade soundtrack
+Add verified roles to `employment` in evidence.js using role, organization, dates and outcome. Update the freelance timeline directly in index.html. Add verified AWS credentials with title and verificationUrl in awsCredentials. Empty groups stay hidden. Check the public issuer page first. Add merged contributions as [owner/repo, PR number, summary] after confirming author and merged status. Edit the separate Infosys list only with résumé or issuer evidence.
 
-The six local stereo MP3s under audio/ are original instrumental cues created with Sound. The eight-second intro starts Flash FM under the sting at 25% progress. At 70% the station settles to background volume. Keep the track continuous when dismissing the overlay. The tuning effect plays only when changing stations. Keep the intro timeline in initGTALoadingScreen synchronized with the rendered duration. The four 48-second radio tracks loop through one shared media element. Edit radioStations in script.js and the matching station buttons in index.html together. Only selected audio is loaded. The preview server supports audio/mpeg and byte ranges. Use the browser checks after changing audio assets.
+## Release checks
+
+Run `node build.mjs`, copy `dist/sitemap.xml` to `sitemap.xml` when paths change and run `node --test`. Use a fresh output directory for releases to avoid retaining deleted assets. Refresh 1200 × 630 social screenshots when the design changes. Follow [the browser checks](TEST_REPORT.md). Confirm the production origin across build.mjs, index.html, router.js and robots.txt before changing domains.

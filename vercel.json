@@ -32,55 +32,57 @@
   "rewrites": [
     {
       "source": "/about",
-      "destination": "/index.html"
+      "destination": "/pages/about.html"
     },
     {
       "source": "/projects",
-      "destination": "/index.html"
+      "destination": "/pages/projects.html"
     },
     {
       "source": "/projects/:slug",
-      "destination": "/index.html"
+      "destination": "/pages/projects/:slug.html"
     },
     {
       "source": "/research",
-      "destination": "/index.html"
+      "destination": "/pages/research.html"
     },
     {
       "source": "/research/:slug",
-      "destination": "/index.html"
+      "destination": "/pages/research/:slug.html"
     },
     {
       "source": "/experience",
-      "destination": "/index.html"
+      "destination": "/pages/experience.html"
     },
     {
       "source": "/blog",
-      "destination": "/index.html"
+      "destination": "/pages/blog.html"
     },
     {
       "source": "/blog/:slug",
-      "destination": "/index.html"
+      "destination": "/pages/blog/:slug.html"
     },
     {
       "source": "/contact",
-      "destination": "/index.html"
+      "destination": "/pages/contact.html"
     },
     {
       "source": "/arcade",
-      "destination": "/index.html"
+      "destination": "/pages/arcade.html"
     },
     {
       "source": "/skills",
-      "destination": "/index.html"
+      "destination": "/pages/skills.html"
     },
     {
       "source": "/achievements",
-      "destination": "/index.html"
+      "destination": "/pages/achievements.html"
     },
     {
       "source": "/terminal",
-      "destination": "/index.html"
+      "destination": "/pages/terminal.html"
     }
-  ]
+  ],
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist"
 }

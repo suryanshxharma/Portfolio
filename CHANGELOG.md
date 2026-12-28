@@ -1,4 +1,14 @@
-# Changelog — Portfolio V2
+# Changelog
+
+## Portfolio V3
+
+- Put engineering work first while keeping the freelance introduction and the arcade experience.
+- Featured three projects, added technology filtering, and expanded the evidence and reproduction sections for all nine cases.
+- Added archived Lunar Lander comparisons and recorded runs, plus merged contribution links and credential sources.
+- Updated typography, keyboard focus, reduced motion, rendering and contrast.
+- Added static share metadata, route validation and browser download checks.
+
+## Portfolio V2
 
 ## Preserved
 - Full GTA Vice City / San Andreas Arcade experience (`#gta-loading-screen`, 11 artwork slides, 6-star wanted meter, cash counter, radio wheel, San Andreas pause menu, printable police dossier, cheat codes `HESOYAM` / `AEZAKMI` / `PROFESSIONALSKIT` / `LEAVEMEALONE`).
