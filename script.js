@@ -1141,49 +1141,89 @@ function initContactForm() {
     });
   });
 
-  form.addEventListener('submit', (e) => {
+  const btn = form.querySelector('.btn-submit');
+  const status = document.getElementById('contact-status');
+  const address = document.getElementById('contact-email-link').textContent.trim();
+  const report = (text, state = '') => {
+    status.dataset.state = state;
+    status.textContent = text;
+  };
+  const unavailable = () => {
+    for (const field of [fields.name, fields.email]) {
+      if (!field.el.value) {
+        field.el.required = false;
+        field.el.closest('.form-group').hidden = true;
+      }
+    }
+    btn.querySelector('.btn-text').textContent = 'Copy Message';
+    report('Direct sending is unavailable. Copy your message and email it to ' + address + '.');
+  };
+  let copyOnly = false;
+  const checkAvailability = async () => {
+    try {
+      const response = await fetch('/api/contact', {signal: AbortSignal.timeout(5000)});
+      if (response.ok && (await response.json()).available) return;
+    } catch {}
+    copyOnly = true;
+    if (!btn.disabled) unavailable();
+  };
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      observer.disconnect();
+      checkAvailability();
+    }
+  }, {rootMargin:'300px'});
+  observer.observe(form);
+
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-
-    let isFormValid = true;
-    Object.values(fields).forEach(field => {
-      const isFieldValid = validateField(field);
-      if (!isFieldValid) isFormValid = false;
-    });
-
-    if (form.elements.website_url.value) return;
-    if (!isFormValid) {
+    if (btn.disabled || form.elements.website_url.value) return;
+    if (copyOnly) {
+      if (!validateField(fields.message)) return fields.message.el.focus();
+      try {
+        const draft = [fields.message.el.value, fields.name.el.value, fields.email.el.value].filter(Boolean).join('\n\n');
+        await navigator.clipboard.writeText(draft);
+        report('Message copied. Paste it into an email to ' + address + '.');
+      } catch {
+        fields.message.el.select();
+        report('Copy the selected message and email it to ' + address + '.');
+      }
+      return;
+    }
+    if (!Object.values(fields).map(validateField).every(Boolean)) {
       form.querySelector('[aria-invalid="true"]').focus();
       return;
     }
-
-    // Simulate submission loading spinner
-    const btn = form.querySelector('.btn-submit');
-    if (btn) {
-      btn.classList.add('loading');
-      btn.disabled = true;
+    const payload = Object.fromEntries(new FormData(form));
+    btn.classList.add('loading');
+    btn.disabled = true;
+    report('Sending…');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(payload), signal: AbortSignal.timeout(12000)
+      });
+      if (response.status === 503) {
+        copyOnly = true;
+        return unavailable();
+      }
+      if (response.status === 429) return report('Too many attempts. Try again in a minute.', 'error');
+      if (response.status === 400) return report('Check your name, email address and message.', 'error');
+      if (!response.ok || (await response.json()).ok !== true) throw Error();
+    } catch {
+      report('Sending could not be confirmed. Your draft is here. You can also email ' + address + '.', 'error');
+      return;
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove('loading');
     }
-
-    setTimeout(() => {
-      // Preload and launch direct email client with message body
-      const name = encodeURIComponent(fields.name.el.value.trim());
-      const email = encodeURIComponent(fields.email.el.value.trim());
-      const userMsg = encodeURIComponent(fields.message.el.value.trim());
-
-      const mailtoUrl = `mailto:suryanshxharma@gmail.com?subject=Portfolio%20Inquiry%20from%20${name}&body=Name%3A%20${name}%0AEmail%3A%20${email}%0A%0AMessage%3A%0A${userMsg}`;
-
+    if (Object.entries(fields).every(([key, field]) => field.el.value === payload[key])) form.reset();
+    report('Message sent. Thanks for getting in touch!', 'success');
+    if (document.documentElement.dataset.mode === 'arcade') {
       addReputationStar();
       addCash(250000);
-      triggerGTAMissionPassed('CONTACT INITIATED!', '+$250,000 RESPECT');
-
-      // Trigger user's mail client with prefilled data
-      window.location.href = mailtoUrl;
-
-      document.getElementById('contact-status').textContent = 'Send from your email app. If it did not open, email suryanshxharma@gmail.com directly.';
-      if (btn) {
-        btn.classList.remove('loading');
-        btn.disabled = false;
-      }
-    }, 800);
+      triggerGTAMissionPassed('MESSAGE SENT!', '+$250,000 RESPECT');
+    }
   });
 }
 
@@ -2251,38 +2291,27 @@ function initProAccentSwitcher() {
 }
 
 function initCopyEmailButton() {
-  const btn = document.getElementById('btn-copy-email');
-  if (!btn) return;
-
-  btn.addEventListener('click', async () => {
-    const email = 'suryanshxharma@gmail.com';
-    const tooltip = btn.querySelector('.copy-tooltip');
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(email);
-      } else {
-        const textarea = document.createElement('textarea');
-        textarea.value = email;
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
+  const link = document.getElementById('contact-email-link');
+  for (const btn of document.querySelectorAll('#btn-copy-email, #copy-contact-email')) {
+    const label = btn.querySelector('.copy-tooltip') || btn;
+    const original = label.textContent;
+    let timer;
+    btn.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(link.textContent.trim());
+        btn.classList.add('copied');
+        label.textContent = 'Copied!';
+      } catch {
+        window.getSelection().selectAllChildren(link);
+        label.textContent = 'Email selected';
       }
-
-      btn.classList.add('copied');
-      if (tooltip) tooltip.textContent = 'Copied! ✓';
-      playGTALoadedChime();
-
-      setTimeout(() => {
+      timer = setTimeout(() => {
         btn.classList.remove('copied');
-        if (tooltip) tooltip.textContent = 'Copy';
+        label.textContent = original;
       }, 2200);
-    } catch (err) {
-      if (tooltip) tooltip.textContent = 'Press Ctrl+C';
-    }
-  });
+    });
+  }
 }
 
 /* ==========================================================================

@@ -1859,35 +1859,34 @@
                   </ul>
                 </div>
 
-                <form class="contact-form scroll-reveal" id="portfolio-contact-form" novalidate>
+                <form class="contact-form scroll-reveal" id="portfolio-contact-form" method="post" action="/api/contact" novalidate>
                   <!-- Honeypot spam guard -->
                   <input type="text" name="website_url" id="contact-honeypot" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
                   <div class="form-group">
-                    <input type="text" id="contact-name" aria-describedby="error-name" name="name" required placeholder=" ">
+                    <input type="text" id="contact-name" maxlength="100" aria-describedby="error-name" name="name" required placeholder=" ">
                     <label for="contact-name">Your Name</label>
                     <span class="field-error-message" id="error-name">Please enter your name.</span>
                   </div>
 
                   <div class="form-group">
-                    <input type="email" id="contact-email" aria-describedby="error-email" name="email" required placeholder=" ">
+                    <input type="email" id="contact-email" maxlength="254" aria-describedby="error-email" name="email" required placeholder=" ">
                     <label for="contact-email">Email Address</label>
                     <span class="field-error-message" id="error-email">Please enter a valid email.</span>
                   </div>
 
                   <div class="form-group">
-                    <textarea id="contact-message" aria-describedby="error-message" name="message" required placeholder=" " rows="5"></textarea>
+                    <textarea id="contact-message" maxlength="4000" aria-describedby="error-message" name="message" required placeholder=" " rows="5"></textarea>
                     <label for="contact-message">Your Message</label>
                     <span class="field-error-message" id="error-message">Message cannot be empty.</span>
                   </div>
 
-                  <p id="contact-status" role="status">Review and send in your email app.</p><a href="/Suryansh_Sharma_Resume.pdf" download>Download resume (PDF)</a><div class="contact-actions-row">
+                  <p id="contact-status" role="status" aria-live="polite"></p>
+                  <div class="contact-actions-row">
                     <button type="submit" class="btn btn-primary btn-submit">
-                      <span class="btn-text">Open email draft</span>
+                      <span class="btn-text">Send Message</span>
                       <span class="btn-spinner" aria-hidden="true"></span>
                     </button>
-                    <a href="mailto:suryanshxharma@gmail.com?subject=Opportunity%20Discussion%20with%20Suryansh&body=Hi%20Suryansh%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20was%20impressed%20by%20your%20work%20in%20Machine%20Learning%20and%20full-stack%20systems.%20I'd%20love%20to%20connect%20regarding%20an%20opportunity.%0A%0ABest%20regards%2C" class="btn btn-secondary btn-direct-mail" id="btn-quick-mailto" title="Open in your default email client with a preloaded message">
-                      <span>Direct Mail (Preloaded) ✉️</span>
-                    </a>
+                    <button type="button" class="btn btn-secondary" id="copy-contact-email">Copy Email</button>
                   </div>
                 </form>
               </div>

@@ -13,6 +13,6 @@
 - `src/data/evidence.js` associates project slugs with trade-offs, source notes and reproduction steps. Evaluation rows hold mean return, standard deviation and landing count for each condition. The condition switch changes the displayed evidence without starting a model.
 - `media/` contains silent recorded episodes, posters and four social previews. `pics/` and `audio/` supply existing arcade assets. Video elements use native controls and defer loading. Browser audio starts through user interaction.
 - `style.css` controls dark presentation, mode-specific layout, responsive behavior, reduced motion and focus styles. Canvas work is decorative and separate from the text content.
-- The contact form opens a draft in the visitor’s mail client. No portfolio server processes or stores messages.
+- The contact form posts JSON to `api/contact.js`. This server-side function validates the fields, rejects honeypot submissions and limits requests per IP per warm instance. The limit is best-effort across multiple instances. Resend receives plain text with a fixed recipient and the visitor’s reply address. The function does not persist message bodies. The browser clears an unchanged draft only after provider acceptance.
 
 The static build keeps application infrastructure out of the portfolio runtime. The local preview supports gzip and media byte ranges. Its route matching approximates the Vercel configuration. Test a hosted preview before promoting changes to production.

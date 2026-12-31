@@ -1614,6 +1614,7 @@ html[data-theme="light"] .badge-emblem {
   gap: var(--space-lg);
 }
 
+.form-group[hidden] {display:none}
 .form-group {
   position: relative;
   display: flex;
@@ -4245,25 +4246,12 @@ html[data-mode="pro"] .p-stat {
   flex-wrap: wrap;
 }
 
-.btn-direct-mail {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 0.9rem;
-  padding: 10px 18px;
-  border-radius: var(--radius-sm);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  text-decoration: none;
-  transition: all var(--transition-fast);
-}
-
-.btn-direct-mail:hover {
-  background: rgba(0, 240, 255, 0.15);
-  border-color: var(--gta-cyan);
-  color: #ffffff;
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
-}
+#contact-status {font-size:.94rem;line-height:1.5;overflow-wrap:anywhere;color:#c4cfdf}
+#contact-status:empty {display:none}
+#contact-status[data-state="error"] {color:#ffabbf}
+#contact-status[data-state="success"] {color:#85efc7}
+.btn-submit:disabled {cursor:wait}
+.contact-actions-row .btn {min-height:44px;flex:1 1 140px}
 
 /* Welcome Mode Choice Modal */
 .mode-welcome-overlay {

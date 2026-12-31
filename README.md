@@ -12,7 +12,7 @@ I work on reinforcement learning, applied AI and software engineering. This site
 - **GameQA AI** explains how a Godot bridge feeds playtesting agents and how the test harness reports blockers.
 - **Crop disease detection** follows the local hybrid model through interpretation and evaluation, including the limits of the reported validation results.
 
-The portfolio runs entirely in the browser. Demonstrations illustrate behavior locally. Project backends, model weights and training jobs run separately.
+The portfolio uses a static frontend and a Vercel function for contact messages. Demonstrations illustrate behavior locally. Project backends, model weights and training jobs run separately.
 
 ## Local development
 
@@ -39,3 +39,9 @@ Choose Arcade or Enter GTA Experience to launch the intro with sound. The intro 
 ## Documentation
 
 [Architecture](ARCHITECTURE.md) · [Adding projects and articles](MAINTENANCE.md) · [Before and after](PORTFOLIO_AUDIT.md) · [Test results](TEST_REPORT.md) · [Evidence and owner review](CONTENT_VERIFICATION.md) · [Changes](CHANGELOG.md)
+
+## Contact delivery
+
+Set `RESEND_API_KEY` in the Vercel project's production environment and redeploy. Use a sending-only key. Set `RESEND_FROM` to a sender on a verified domain. The default Resend test sender only works when the recipient is the address used for the Resend account. Never include a key in a browser script or the repository.
+
+The static preview has no API. Visitors can copy a message or the email address when delivery is unavailable. Run `node --test` for mocked delivery tests. The Chrome checks also intercept contact requests to prevent real sends.

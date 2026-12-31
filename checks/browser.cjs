@@ -159,7 +159,34 @@ async function main() {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.route('**/*', route => route.request().url().startsWith(base+'/') ? route.continue() : route.abort());
+    // Stub every contact request. This suite must never send mail.
+    let outcome = 502;
+    await page.route('**/api/contact', route => route.request().method() === 'GET'
+      ? route.fulfill({json:{available:true}})
+      : route.fulfill({status:outcome,json:{ok:outcome===200}}));
     await smoke(page);
+    await page.goto(base+'/contact');
+    await page.fill('#contact-name','Visitor');
+    await page.fill('#contact-email','visitor@example.com');
+    await page.fill('#contact-message','Sample message');
+    await page.click('.btn-submit');
+    await page.waitForSelector('#contact-status[data-state=error]');
+    assert.equal(await page.inputValue('#contact-message'),'Sample message');
+    outcome=200;
+    await page.click('.btn-submit');
+    await page.waitForSelector('#contact-status[data-state=success]');
+    assert.equal(await page.inputValue('#contact-message'),'');
+    await page.context().grantPermissions(['clipboard-read','clipboard-write']);
+    await page.click('#copy-contact-email');
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'suryanshxharma@gmail.com');
+    await page.route('**/api/contact', route => route.fulfill({json:{available:false}}));
+    await page.goto(base+'/contact');
+    await page.locator('.btn-submit:has-text("Copy Message")').waitFor();
+    assert(!await page.locator('#contact-name').isVisible());
+    await page.fill('#contact-message','Offline draft');
+    await page.click('.btn-submit');
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'Offline draft');
+    console.log('contact controls passed');
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 }
