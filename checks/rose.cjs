@@ -22,6 +22,11 @@ async function main() {
       assert.equal(await p.getAttribute('#pro-glyph-sound','aria-pressed'),'false');
       assert.equal(await p.evaluate(()=>document.body.scrollWidth-innerWidth),0);
       if (process.env.ROSE_SHOTS) await p.screenshot({path:process.env.ROSE_SHOTS+'/hero'+width+'.png'});
+      await p.waitForSelector('#pro-glyph-hud[data-stage="scatter"]');
+      await p.waitForFunction(()=>parseInt(document.querySelector('#pro-glyph-counter').textContent)<60);
+      await p.waitForSelector('#pro-glyph-hud[data-stage="stem"]');
+      console.log(width,'automatic restart');
+      await p.waitForSelector('#pro-glyph-hud[data-stage="leaves"]');
       await p.click('#pro-glyph-replay');
       await p.waitForSelector('#pro-glyph-hud[data-stage="stem"]');
       await p.emulateMedia({reducedMotion:'reduce'});

@@ -6,6 +6,7 @@ function createGlyphRose(canvas) {
     attribute vec4 bud, bloom, ink;
     uniform vec4 motion; // growth, time, yaw, pitch
     uniform vec3 view;
+    uniform float scatter;
     varying vec3 color;
     varying vec2 cell;
     varying float visibility;
@@ -24,6 +25,33 @@ function createGlyphRose(canvas) {
         p.x+=.19*sin(seed*145.+age*4.);
         p.y+=age*.48;
         growth*=sin(age*3.14159)*.8;
+      }
+      if(scatter>0.){
+        if(dust>0.){
+          growth*=1.-smoothstep(.0,.55,scatter);
+        }else if(bloom.w>.5){
+          // The opening time is shared by all points on a petal. Keep them
+          // together through the first turn, then loosen the individual glyphs.
+          float layer=clamp((bloom.w-.56)/.14,0.,1.);
+          float phase=bloom.w*591.;
+          float start=.36*layer+.065*(1.+sin(phase));
+          float age=clamp((scatter-start)/.55,0.,1.);
+          float lift=age*age*(3.-2.*age);
+          float turn=lift*(1.5+.55*sin(phase));
+          mat2 spin=mat2(cos(turn),sin(turn),-sin(turn),cos(turn));
+          vec2 outward=normalize(p.xz+vec2(.0001));
+          vec2 wind=vec2(cos(phase),sin(phase));
+          p.xz=spin*(p.xz+lift*(outward*.34+wind*.61));
+          p.y+=sin(age*3.14159)*(.08+.21*cos(phase))-age*age*1.56;
+          float release=smoothstep(.29,.94,age);
+          p+=release*vec3(.58*cos(a),.74*(seed-.5),.54*sin(a));
+          growth*=1.-smoothstep(.34+.23*seed,.81+.19*seed,age);
+        }else{
+          // Dissolve the calyx, leaves and stem from the top down.
+          float age=smoothstep(.56-.49*bud.w,1.-.36*bud.w,scatter);
+          p+=age*vec3(.36*cos(a),.34*seed,.28*sin(a));
+          growth*=1.-age;
+        }
       }
       p.x+=.022*sin(t*.76)*smoothstep(-1.4,.5,p.y);
       float yaw=motion.z,pitch=motion.w;
@@ -171,11 +199,13 @@ function createGlyphRose(canvas) {
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   const motion=gl.getUniformLocation(program,'motion'),view=gl.getUniformLocation(program,'view');
+  const scatterLocation=gl.getUniformLocation(program,'scatter');
   const count=size/12;
-  return {count,draw(f,t,yaw,pitch){
+  return {count,draw(f,t,yaw,pitch,scatter=0){
     const w=canvas.width,h=canvas.height,unit=Math.min(w/2.35,h/2.83);
     gl.viewport(0,0,w,h);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.uniform1f(scatterLocation,scatter);
     gl.uniform4f(motion,f,t,yaw,pitch);
     gl.uniform3f(view,2*unit/w,2*unit/h,unit*(compact ? .047 : .033));
     gl.drawArrays(gl.POINTS,0,count);

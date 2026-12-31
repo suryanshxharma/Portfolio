@@ -5865,7 +5865,7 @@ html[data-mode="pro"] .benchmark meter::-webkit-meter-optimum-value {background:
 
 html[data-mode="pro"] .pro-glyph-hud {overflow:hidden;min-height:42px}
 .pro-glyph-hud::after {content:"";position:absolute;bottom:0;left:0;height:2px;width:var(--growth,0%);background:linear-gradient(90deg,#32d7a2 0%,#78ebc3 36%,#ff629e 82%)}
-#pro-glyph-hud:is([data-stage="opening"],[data-stage="bloom"],[data-stage="bud"]) .pro-glyph-dot {background:#ff70aa;box-shadow:0 0 10px #fb4a96}
+#pro-glyph-hud:is([data-stage="scatter"],[data-stage="opening"],[data-stage="bloom"],[data-stage="bud"]) .pro-glyph-dot {background:#ff70aa;box-shadow:0 0 10px #fb4a96}
 #pro-glyph-counter {min-width:4ch;text-align:right}
 #pro-glyph-replay[hidden] {display:none}
 @media(min-width:961px){

@@ -2672,6 +2672,9 @@ function setupGlyphRoseScene(canvas) {
 }
 
 const bloomDuration = 8800;
+const scatterStart = bloomDuration + 3400;
+const scatterDuration = 3000;
+const roseCycle = scatterStart + scatterDuration;
 
 function updatePro3DRunningState() {
   const state = pro3DState;
@@ -2714,26 +2717,29 @@ function animatePro3D() {
   state.reqId = still ? null : requestAnimationFrame(animatePro3D);
   if (!still && now - state.lastFrame < (innerWidth < 780 ? 39 : 29)) return;
   state.lastFrame = now;
-  const f = state.formation = still ? 1 : Math.min(1, (now-state.startTime)/bloomDuration);
+  const elapsed = still ? bloomDuration : (now-state.startTime) % roseCycle;
+  const f = state.formation = Math.min(1,elapsed/bloomDuration);
+  const scatter = Math.max(0,(elapsed-scatterStart)/scatterDuration);
   const bucket = Math.floor(f * 8);
   if (!still && bucket && bucket !== state.lastPluckBucket) {
     playProPluck(bloomNotes[bucket-1],.066,.36*Math.sin(bucket*2.4));
     state.lastPluckBucket = bucket;
   }
-  const stage = f < .24 ? 'stem' : f < .405 ? 'leaves' : f < .63 ? 'bud' : f < .98 ? 'opening' : 'bloom';
+  const stage = scatter > 0 ? 'scatter' : f < .24 ? 'stem' : f < .405 ? 'leaves' : f < .63 ? 'bud' : f < .98 ? 'opening' : 'bloom';
   if (stage !== state.hud.dataset.stage || state.still !== still) {
     state.still = still;
     state.hud.dataset.stage = stage;
     const [fn,label] = {
       stem:['grow_stem','growing stem'], leaves:['grow_leaves','growing leaves'],
       bud:['grow_petals','forming bud'], opening:['open_petals','unfolding'],
+      scatter:['scatter','scattering'],
       bloom:['render_frame',rose ? Math.round(rose.count/1000)+'k glyphs' : 'full bloom']
     }[stage];
     state.fn.textContent = 'rose.py > '+fn+'()';
     state.stage.textContent = label;
     document.getElementById('pro-glyph-replay').hidden = still;
   }
-  const progress = Math.round(100*f);
+  const progress = Math.round(100*f*(1-scatter));
   if (state.progress !== progress) {
     state.progress = progress;
     state.counter.textContent = progress+'%';
@@ -2751,7 +2757,7 @@ function animatePro3D() {
   const t = still ? 0 : (now-state.startTime)/1000;
   const yaw = .22 + (still ? 0 : .22*Math.sin(.46*t)+mouse.x*.32);
   const pitch = .38 + (still ? 0 : .025*Math.sin(.61*t)+mouse.y*.082);
-  rose.draw(f,t,yaw,pitch);
+  rose.draw(f,t,yaw,pitch,scatter);
 }
 
 /* ==========================================================================
