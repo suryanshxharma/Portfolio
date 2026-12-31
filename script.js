@@ -2232,26 +2232,22 @@ function initProAccentSwitcher() {
   const dots = document.querySelectorAll('.accent-dot');
   if (!dots.length) return;
 
-  const savedAccent = preferences.getItem('pro-accent') || 'indigo';
-  document.documentElement.setAttribute('data-pro-accent', savedAccent);
-
-  dots.forEach(dot => {
-    if (dot.getAttribute('data-accent') === savedAccent) {
-      dot.classList.add('active');
-    } else {
-      dot.classList.remove('active');
+  function selectAccent(accent) {
+    document.documentElement.dataset.proAccent = accent;
+    for (const dot of dots) {
+      const selected = dot.dataset.accent === accent;
+      dot.classList.toggle('active', selected);
+      dot.setAttribute('aria-pressed', String(selected));
     }
-
+  }
+  selectAccent(document.documentElement.dataset.proAccent);
+  for (const dot of dots) {
+    dot.setAttribute('aria-label', dot.title);
     dot.addEventListener('click', () => {
-      const accent = dot.getAttribute('data-accent');
-      document.documentElement.setAttribute('data-pro-accent', accent);
-      preferences.setItem('pro-accent', accent);
-
-      dots.forEach(d => d.classList.remove('active'));
-      dot.classList.add('active');
-      playGTAMenuClickSound();
+      selectAccent(dot.dataset.accent);
+      preferences.setItem('pro-accent', dot.dataset.accent);
     });
-  });
+  }
 }
 
 function initCopyEmailButton() {

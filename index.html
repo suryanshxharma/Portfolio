@@ -103,6 +103,8 @@
         getItem(key) { try { return localStorage.getItem(key); } catch { return null; } },
         setItem(key, value) { try { localStorage.setItem(key, value); } catch {} }
       };
+      const accent = preferences.getItem('pro-accent');
+      document.documentElement.dataset.proAccent = ['indigo','emerald','cyan','amber'].includes(accent) ? accent : 'emerald';
       document.documentElement.dataset.mode = location.pathname === '/arcade' ? 'arcade' : 'pro';
     })();
   </script>
@@ -653,8 +655,8 @@
         </button>
 
         <!-- Pro Mode Accent Color Switcher (Visible in Pro Mode) -->
-        <div class="pro-accent-picker" id="pro-accent-picker" title="Switch Pro Accent Color" style="display: none;">
-          <button type="button" class="accent-dot active" data-accent="indigo" style="--accent-c: #6366f1;" title="Linear Indigo"></button>
+        <div class="pro-accent-picker" id="pro-accent-picker" role="group" aria-label="Professional accent color" title="Switch Pro Accent Color" style="display: none;">
+          <button type="button" class="accent-dot" data-accent="indigo" style="--accent-c: #6366f1;" title="Linear Indigo"></button>
           <button type="button" class="accent-dot" data-accent="emerald" style="--accent-c: #10b981;" title="Quant Emerald"></button>
           <button type="button" class="accent-dot" data-accent="cyan" style="--accent-c: #00f0ff;" title="Cyber Cyan"></button>
           <button type="button" class="accent-dot" data-accent="amber" style="--accent-c: #f59e0b;" title="Venture Amber"></button>

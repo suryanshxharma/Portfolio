@@ -17,6 +17,27 @@ assert(await p.evaluate(()=>['radio-player','arcade-intro'].every(id=>document.g
 await assertDark()
 const click=s=>p.locator(s).first().click(), visible=s=>p.locator(s).first().isVisible(), esc=()=>p.keyboard.press('Escape')
 await p.emulateMedia({reducedMotion:'reduce'})
+for (const width of [1440, 320]) {
+  await p.setViewportSize({width,height:850})
+  const colors = new Set()
+  for (const accent of ['indigo','emerald','cyan','amber']) {
+    const dot = p.locator('.accent-dot[data-accent="'+accent+'"]')
+    await dot.click()
+    assert.equal(await dot.getAttribute('aria-pressed'),'true')
+    assert.equal(await p.locator('.accent-dot[aria-pressed=true]').count(),1)
+    await p.waitForFunction(previous => {
+      const style = selector => getComputedStyle(document.querySelector(selector))
+      const color = style('.hero-role .pro-copy').color
+      return !previous.includes(color) && style('.hero-actions .btn-primary').backgroundColor === color &&
+        style('.logo-accent').color === color && style('#project-filters .active').backgroundColor === color
+    }, [...colors])
+    colors.add(await p.locator('.hero-role .pro-copy').evaluate(el=>getComputedStyle(el).color))
+  }
+  assert.equal(colors.size,4)
+  await p.reload()
+  assert.equal(await p.getAttribute('html','data-pro-accent'),'amber')
+}
+console.log('accent picker passed')
 await click('#mobile-menu-toggle');await click('#nav-menu [href="#projects"]')
 await click('[data-filter="featured"]')
 assert.equal(await p.locator('.project-card:visible').count(),3)

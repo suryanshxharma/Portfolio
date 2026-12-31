@@ -3477,8 +3477,8 @@ html[data-mode="pro"][data-theme="light"] body {
 }
 
 html[data-mode="pro"] .logo-accent {
-  color: #10b981 !important;
-  text-shadow: 0 0 12px rgba(16, 185, 129, 0.4) !important;
+  color: var(--color-accent) !important;
+  text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.4) !important;
 }
 
 html[data-mode="pro"] .nav-link-badge {
@@ -3488,28 +3488,28 @@ html[data-mode="pro"] .nav-link-badge {
 html[data-mode="pro"] .nav-link:hover,
 html[data-mode="pro"] .nav-link.active {
   color: #ffffff !important;
-  background: rgba(16, 185, 129, 0.12) !important;
+  background: rgba(var(--accent-rgb), 0.12) !important;
   text-shadow: none !important;
 }
 
 html[data-mode="pro"] .nav-link.active::after {
-  background: linear-gradient(90deg, #10b981, #f43f5e) !important;
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.6) !important;
+  background: linear-gradient(90deg, var(--color-primary), #f43f5e) !important;
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.6) !important;
 }
 
 html[data-mode="pro"] .gta-section-badge {
-  background: rgba(16, 185, 129, 0.08) !important;
-  border-color: rgba(16, 185, 129, 0.28) !important;
-  color: #34d399 !important;
+  background: rgba(var(--accent-rgb), 0.08) !important;
+  border-color: rgba(var(--accent-rgb), 0.28) !important;
+  color: var(--color-accent) !important;
   box-shadow: none !important;
   font-family: var(--font-mono) !important;
 }
 
 html[data-mode="pro"] .mode-toggle-btn {
-  background: rgba(16, 185, 129, 0.18) !important;
-  border-color: rgba(16, 185, 129, 0.6) !important;
+  background: rgba(var(--accent-rgb), 0.18) !important;
+  border-color: rgba(var(--accent-rgb), 0.6) !important;
   color: #ffffff !important;
-  box-shadow: 0 0 16px rgba(16, 185, 129, 0.28) !important;
+  box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.28) !important;
   display: inline-flex !important;
   visibility: visible !important;
   opacity: 1 !important;
@@ -3518,7 +3518,7 @@ html[data-mode="pro"] .mode-toggle-btn {
 }
 
 html[data-mode="pro"] .mode-toggle-btn:hover {
-  background: linear-gradient(135deg, #10b981, #e11d48) !important;
+  background: rgba(var(--accent-rgb), .28) !important;
   border-color: transparent !important;
   color: #ffffff !important;
   transform: scale(1.04);
@@ -3990,9 +3990,9 @@ html[data-mode="pro"] .gta-section-badge {
   display: inline-block;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: #34d399;
-  background: rgba(16, 185, 129, 0.08);
-  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: var(--color-accent);
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   padding: 4px 10px;
   border-radius: var(--radius-xs);
   margin-bottom: 10px;
@@ -4007,7 +4007,7 @@ html[data-mode="pro"] .leadership-card,
 html[data-mode="pro"] .service-card {
   background: rgba(7, 11, 20, 0.76);
   backdrop-filter: blur(12px);
-  border-color: rgba(16, 185, 129, 0.2);
+  border-color: rgba(var(--accent-rgb), 0.2);
 }
 
 html[data-mode="pro"] .project-card:hover,
@@ -4017,11 +4017,11 @@ html[data-mode="pro"] .service-card:hover {
 }
 
 html[data-mode="pro"] .mission-dossier-header {
-  border-bottom: 1px solid rgba(16, 185, 129, 0.18);
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.18);
 }
 
 html[data-mode="pro"] .dossier-badge {
-  color: #34d399;
+  color: var(--color-accent);
 }
 
 html[data-mode="pro"] .dossier-status {
@@ -4030,38 +4030,39 @@ html[data-mode="pro"] .dossier-status {
 
 html[data-mode="pro"] .header {
   background: rgba(3, 5, 10, 0.78);
-  border-bottom: 1px solid rgba(16, 185, 129, 0.18);
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.18);
   backdrop-filter: blur(14px);
 }
 
 html[data-mode="pro"] .btn-primary {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  border-color: rgba(52, 211, 153, 0.45);
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+  background: var(--color-accent);
+  color: #081023;
+  border-color: rgba(var(--accent-rgb), 0.45);
+  box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.25);
 }
 
 html[data-mode="pro"] .btn-primary:hover {
-  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
-  box-shadow: 0 8px 26px rgba(16, 185, 129, 0.4);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 26px rgba(var(--accent-rgb), 0.4);
 }
 
 html[data-mode="pro"] .terminal-window,
 html[data-mode="pro"] .contact-form-card,
 html[data-mode="pro"] .contact-info-card {
   background: rgba(6, 10, 19, 0.8);
-  border-color: rgba(16, 185, 129, 0.24);
+  border-color: rgba(var(--accent-rgb), 0.24);
   backdrop-filter: blur(14px);
 }
 
 html[data-mode="pro"] .tag {
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  color: #6ee7b7;
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  color: var(--color-accent);
 }
 
 html[data-mode="pro"] .timeline-dot {
-  background: #10b981;
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.7);
+  background: var(--color-primary);
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.7);
 }
 
 /* Pro Formation Entrance Animation */
@@ -4742,21 +4743,28 @@ html[data-theme="light"] .process-step h4 {
   transform: scale(1.15);
 }
 
-/* Accent Themes */
-html[data-mode="pro"][data-pro-accent="emerald"] {
-  --color-primary: #10b981;
+/* Keep the bright foreground legible against dark surfaces. */
+html[data-mode="pro"] {
+  --accent-rgb: 16, 185, 129;
   --color-secondary: #059669;
-  --color-accent: #34d399;
+  --color-accent: #78ebc3;
+  --color-primary: rgb(var(--accent-rgb));
+  --color-border: rgba(var(--accent-rgb), .32);
+}
+html[data-mode="pro"][data-pro-accent="indigo"] {
+  --accent-rgb: 99, 102, 241;
+  --color-secondary: #4f46e5;
+  --color-accent: #b4baff;
 }
 html[data-mode="pro"][data-pro-accent="cyan"] {
-  --color-primary: #00f0ff;
+  --accent-rgb: 0, 240, 255;
   --color-secondary: #0284c7;
-  --color-accent: #38bdf8;
+  --color-accent: #69ebff;
 }
 html[data-mode="pro"][data-pro-accent="amber"] {
-  --color-primary: #f59e0b;
+  --accent-rgb: 245, 158, 11;
   --color-secondary: #d97706;
-  --color-accent: #fbbf24;
+  --color-accent: #ffcb68;
 }
 
 /* ==========================================================================
@@ -5763,10 +5771,10 @@ html[data-mode="arcade"] .pro-copy {display:none!important}
 html[data-mode="pro"] .hero-role {font-size:clamp(1.24rem,2.1vw,1.85rem);max-width:32ch;text-wrap:balance;letter-spacing:-.035em}
 html[data-mode="pro"] .hero-title {font-weight:750}
 html[data-mode="pro"] .hero-title .gradient-text {background:none;color:#f5f7fc;-webkit-text-fill-color:currentColor}
-html[data-mode="pro"] .hero-role .pro-copy {color:#6ee7bf}
+html[data-mode="pro"] .hero-role .pro-copy {color:var(--color-accent)}
 html[data-mode="pro"] .hero-actions {display:flex;flex-wrap:wrap;gap:12px;max-width:640px}
 html[data-mode="pro"] .hero-actions .btn {padding:13px 18px;min-height:46px;white-space:nowrap}
-html[data-mode="pro"] .hero-actions .btn-primary {background:#78ebc3;color:#04231a}
+html[data-mode="pro"] .hero-actions .btn-primary {background:var(--color-accent);color:#081023}
 html[data-mode="pro"] .hero-actions .btn-secondary {background:#141e27;color:#edf5ff;border:1px solid #445562}
 html[data-mode="pro"] .hero-actions .btn-outline {background:none;border:0;padding-inline:6px;color:#c9d4e6}
 html[data-mode="pro"] .hero-subtitle {color:#becada;max-width:51ch;font-size:1.07rem}
@@ -5789,7 +5797,7 @@ html[data-mode="pro"] .project-description {font-size:.94rem;line-height:1.65;co
 #project-filters {justify-content:flex-start;gap:8px}
 #project-filters button,#tech-filter {font:500 .85rem var(--font-body,sans-serif);padding:9px 13px;border-radius:8px;min-height:40px}
 #project-filters button:not(.active) {color:#d0d9e7}
-html[data-mode="pro"] #project-filters button.active {background:#a3f3d6;color:#032b20;box-shadow:none}
+html[data-mode="pro"] #project-filters button.active {background:var(--color-accent);color:#081023;border-color:var(--color-accent);box-shadow:none}
 #project-count {font-size:.92rem;color:#b6c5d6}
 .proof {position:relative;z-index:2}
 .proof-columns,.runs {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,78px);margin-top:32px}
@@ -5848,7 +5856,7 @@ html[data-mode="pro"] #project-filters button.active {background:#a3f3d6;color:#
 html[data-mode="pro"].pro-forming .hero-content {animation:none}
 html[data-mode="pro"] .btn-hero-resume {background:#13212c!important;box-shadow:none!important}
 html[data-mode="pro"] .hero-actions .btn-outline {font-size:.92rem}
-html[data-mode="pro"] .hero-actions .btn-outline:hover {color:#a4f5da;text-decoration:underline}
+html[data-mode="pro"] .hero-actions .btn-outline:hover {color:var(--color-accent);text-decoration:underline}
 @media(min-width:961px){
  html[data-mode="pro"] .hero-subtitle {margin-inline:0;max-width:57ch}
  html[data-mode="pro"] .hero-actions {gap:8px;max-width:680px}
@@ -5863,3 +5871,9 @@ html[data-mode="pro"] .hero-actions .btn-outline:hover {color:#a4f5da;text-decor
 .terminal-output .text-dim {color:#acb8c8}
 .receipt-divider {color:#525252;opacity:1}
 html[data-mode="pro"] .project-links .btn {white-space:normal}
+
+
+html[data-mode="pro"] :is(.proof a,.proof strong,.evidence-link,.benchmark a,.pro-glyph-text),html[data-mode="pro"] .flow li::before {color:var(--color-accent)}
+html[data-mode="pro"] .flow li {border-color:var(--color-primary)}
+html[data-mode="pro"] .benchmark meter::-webkit-meter-optimum-value {background:var(--color-accent)}
+#pro-accent-picker .accent-dot:focus-visible {outline:2px solid white;outline-offset:1px}
