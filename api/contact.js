@@ -1,4 +1,4 @@
-// Server-only Vercel function. Visitors cannot choose the sender or recipient.
+const { createHash } = require('node:crypto');
 const contactEmail = require('../lib/contact-email.js');
 const inbox = 'suryanshxharma@gmail.com';
 const attempts = new Map();
@@ -41,20 +41,38 @@ module.exports = async function contact(req, res) {
   if (!key) return fail(503);
   const ip = req.headers['x-vercel-forwarded-for'] || req.socket?.remoteAddress || 'unknown';
   if (limited(ip)) return fail(429);
-  try {
+  const from = process.env.RESEND_FROM?.trim() || 'Portfolio <onboarding@resend.dev>';
+  const send = async (payload, timeout, headers = {}) => {
     const response = await fetch('https://api.resend.com/emails', {
       method:'POST',
-      headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
-      signal: AbortSignal.timeout(8000),
-      body:JSON.stringify({
-        from: process.env.RESEND_FROM || 'Portfolio <onboarding@resend.dev>',
-        to: [inbox], reply_to: email,
-        subject: 'Portfolio inquiry from ' + name,
-        html: contactEmail({name, email, message}),
-        text: name + ' <' + email + '>\n\n' + message
-      })
+      headers:{Authorization:'Bearer '+key,'Content-Type':'application/json', ...headers},
+      signal: AbortSignal.timeout(timeout),
+      body: JSON.stringify({from, ...payload})
     });
-    if (!response.ok || !(await response.json()).id) return fail(502);
-    return res.status(200).json({ok:true});
+    if (!response.ok || !(await response.json()).id) throw Error('Email rejected');
+  };
+  try {
+    await send({
+      to: [inbox], reply_to: email,
+      subject: 'Portfolio inquiry from ' + name,
+      html: contactEmail.inquiry({name, email, message}),
+      text: name + ' <' + email + '>\n\n' + message
+    }, 8000);
   } catch { return fail(502); }
+
+  // The Resend sandbox can only reach the account owner.
+  if (!/@resend\.dev>?$/i.test(from) && email.toLowerCase() !== inbox) {
+    // Deduplicate confirmations across instances in ten-minute windows.
+    const recipient = createHash('sha256').update(email.toLowerCase()).digest('hex');
+    const bucket = Math.floor(Date.now() / 600000);
+    try {
+      await send({
+        to: [email], reply_to: inbox, ...contactEmail.thankYou()
+      }, 2500, {'Idempotency-Key': 'contact-thanks/' + recipient + '/' + bucket});
+    } catch {
+      // Never prompt a repeat submission after accepting the inquiry.
+      console.warn('Portfolio thank-you email could not be confirmed.');
+    }
+  }
+  return res.status(200).json({ok:true});
 };

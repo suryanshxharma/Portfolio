@@ -166,6 +166,7 @@ async function main() {
       : route.fulfill({status:outcome,json:{ok:outcome===200}}));
     await smoke(page);
     await page.goto(base+'/contact');
+    assert.equal(await page.getAttribute('#open-contact-mail','href'),'mailto:suryanshxharma@gmail.com');
     await page.fill('#contact-name','Visitor');
     await page.fill('#contact-email','visitor@example.com');
     await page.fill('#contact-message','Sample message');

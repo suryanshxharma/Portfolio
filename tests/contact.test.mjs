@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import contact from '../api/contact.js'
 
+delete process.env.RESEND_FROM
 const body = {name:'Visitor',email:'visitor@example.com',message:'Hello'}
 async function call(data=body,method='POST',ip='test'){
   const res = { setHeader(){},status(code){this.code=code;return this},json(data){this.data=data} }
@@ -49,4 +50,30 @@ test('inquiry HTML escapes the sender and message and preserves plain text and r
   assert.ok(sent.html.includes('A &amp; B &lt;Team&gt;'))
   assert.ok(sent.html.includes('One<br>Two<br>&lt;img src=x&gt; &amp; &quot;three&quot;'))
   assert.doesNotMatch(sent.html, /<img|<Team>/i)
+})
+
+test('verified sender confirms only accepted inquiries with fixed branded copy', async t => {
+  process.env.RESEND_API_KEY='fake'
+  process.env.RESEND_FROM='Suryansh <hello@example.com>'
+  t.after(()=>{delete process.env.RESEND_FROM})
+  const send=t.mock.method(globalThis,'fetch',async()=>Response.json({id:'accepted'}))
+  const submission={...body,name:'Untrusted Name',message:'Untrusted message'}
+  assert.equal((await call(submission,'POST','verified')).code,200)
+  assert.equal(send.mock.callCount(),2)
+  const {headers,body:payload}=send.mock.calls[1].arguments[1]
+  const receipt=JSON.parse(payload)
+  assert.deepEqual(receipt.to,[body.email])
+  assert.equal(receipt.reply_to,'suryanshxharma@gmail.com')
+  assert.match(receipt.html,/MESSAGE RECEIVED/)
+  assert.match(receipt.text,/Thanks for reaching out/)
+  assert.doesNotMatch(payload,/Untrusted/)
+  assert.ok(headers['Idempotency-Key'].startsWith('contact-thanks/'))
+  send.mock.mockImplementation(async()=>Response.json({}, {status:403}))
+  assert.equal((await call(body,'POST','verified')).code,502)
+  assert.equal(send.mock.callCount(),3)
+  send.mock.mockImplementationOnce(async()=>Response.json({id:'accepted'}))
+  t.mock.method(console,'warn',()=>{})
+  assert.equal((await call(body,'POST','verified')).code,200)
+  assert.equal(send.mock.callCount(),5)
+  assert.equal(console.warn.mock.callCount(),1)
 })

@@ -44,4 +44,6 @@ Choose Arcade or Enter GTA Experience to launch the intro with sound. The intro 
 
 Set `RESEND_API_KEY` in the Vercel project's production environment and redeploy. Use a sending-only key. Set `RESEND_FROM` to a sender on a verified domain. The default Resend test sender only works when the recipient is the address used for the Resend account. Never include a key in a browser script or the repository.
 
+With a verified `RESEND_FROM`, the contact endpoint sends a branded thank-you after Resend accepts the inquiry. Replies go to the portfolio inbox. Confirmations use fixed copy and a per-address idempotency key for each ten-minute window. The test sender skips visitor confirmations. Open Mail launches a direct email and bypasses the form.
+
 The static preview has no API. Visitors can copy a message or the email address when delivery is unavailable. Run `node --test` for mocked delivery tests. The Chrome checks also intercept contact requests to prevent real sends.

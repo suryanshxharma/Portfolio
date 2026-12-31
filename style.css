@@ -4251,7 +4251,11 @@ html[data-mode="pro"] .p-stat {
 #contact-status[data-state="error"] {color:#ffabbf}
 #contact-status[data-state="success"] {color:#85efc7}
 .btn-submit:disabled {cursor:wait}
-.contact-actions-row .btn {min-height:44px;flex:1 1 140px}
+.contact-actions-row .btn {min-height:44px;flex:1 1 auto;padding-inline:14px;justify-content:center;white-space:nowrap}
+@media (max-width:540px) {
+  .contact-actions-row .btn-submit {flex-basis:100%}
+  .contact-actions-row .btn {padding-inline:8px;font-size:.92rem}
+}
 
 /* Welcome Mode Choice Modal */
 .mode-welcome-overlay {
