@@ -1143,7 +1143,25 @@ function initContactForm() {
 
   const btn = form.querySelector('.btn-submit');
   const status = document.getElementById('contact-status');
-  const address = document.getElementById('contact-email-link').textContent.trim();
+  const emailLink = document.getElementById('contact-email-link');
+  const address = emailLink.textContent.trim();
+  const mail = document.getElementById('open-contact-mail');
+  const defaultDraft = new URL(mail.href);
+  const template = defaultDraft.searchParams.get('body');
+  const subject = encodeURIComponent(defaultDraft.searchParams.get('subject'));
+  function updateMailDraft() {
+    const name = fields.name.el.value.trim() || '[Your name]';
+    const message = fields.message.el.value;
+    const body = message.trim() ? message.replace(/\r?\n/g, '\r\n') : template.replace('[Your name]', () => name);
+    const href = 'mailto:' + address + '?subject=' + subject + '&body=' + encodeURIComponent(body);
+    mail.href = href;
+    emailLink.href = href;
+  }
+  form.addEventListener('input', updateMailDraft);
+  form.addEventListener('reset', () => queueMicrotask(updateMailDraft));
+  mail.addEventListener('click', updateMailDraft);
+  emailLink.addEventListener('click', updateMailDraft);
+  updateMailDraft();
   const report = (text, state = '') => {
     status.dataset.state = state;
     status.textContent = text;

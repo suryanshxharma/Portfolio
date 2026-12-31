@@ -166,7 +166,16 @@ async function main() {
       : route.fulfill({status:outcome,json:{ok:outcome===200}}));
     await smoke(page);
     await page.goto(base+'/contact');
-    assert.equal(await page.getAttribute('#open-contact-mail','href'),'mailto:suryanshxharma@gmail.com');
+    const draft = async () => new URL(await page.getAttribute('#open-contact-mail','href'));
+    const initial = await draft();
+    assert.equal(initial.protocol,'mailto:');
+    assert.equal(initial.pathname,'suryanshxharma@gmail.com');
+    assert.equal(initial.searchParams.get('subject'),'Connecting through your portfolio');
+    assert.match(initial.searchParams.get('body'),/^Hi Suryansh,[\s\S]*Best,\r\n\[Your name\]$/);
+    await page.fill('#contact-name','A & B');
+    assert((await draft()).searchParams.get('body').endsWith('A & B'));
+    await page.fill('#contact-message','Hello!\nAI & C++ #1? 🪴');
+    assert.equal((await draft()).searchParams.get('body'),'Hello!\r\nAI & C++ #1? 🪴');
     await page.fill('#contact-name','Visitor');
     await page.fill('#contact-email','visitor@example.com');
     await page.fill('#contact-message','Sample message');
@@ -177,6 +186,7 @@ async function main() {
     await page.click('.btn-submit');
     await page.waitForSelector('#contact-status[data-state=success]');
     assert.equal(await page.inputValue('#contact-message'),'');
+    assert.equal((await draft()).href,initial.href);
     await page.context().grantPermissions(['clipboard-read','clipboard-write']);
     await page.click('#copy-contact-email');
     assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'suryanshxharma@gmail.com');
