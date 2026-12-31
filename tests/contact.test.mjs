@@ -36,3 +36,17 @@ test('contact sends only to owner and requires provider confirmation',async t=>{
   assert.equal((await call()).code,429)
   assert.equal(mock.mock.callCount(),4)
 })
+
+test('inquiry HTML escapes the sender and message and preserves plain text and replies', async t => {
+  process.env.RESEND_API_KEY='fake'
+  const send = t.mock.method(globalThis,'fetch',async()=>Response.json({id:'sample'}))
+  const data = {name:'A & B <Team>',email:'visitor+test@example.com',message:'One\r\nTwo\n<img src=x> & "three"'}
+  assert.equal((await call(data,'POST','template')).code,200)
+  const sent=JSON.parse(send.mock.calls[0].arguments[1].body)
+  assert.equal(sent.reply_to,data.email)
+  assert.equal(sent.text,data.name+' <'+data.email+'>\n\n'+data.message)
+  assert.ok(sent.html.includes('href="mailto:'+data.email+'"'))
+  assert.ok(sent.html.includes('A &amp; B &lt;Team&gt;'))
+  assert.ok(sent.html.includes('One<br>Two<br>&lt;img src=x&gt; &amp; &quot;three&quot;'))
+  assert.doesNotMatch(sent.html, /<img|<Team>/i)
+})

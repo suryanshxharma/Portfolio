@@ -1,4 +1,5 @@
 // Server-only Vercel function. Visitors cannot choose the sender or recipient.
+const contactEmail = require('../lib/contact-email.js');
 const inbox = 'suryanshxharma@gmail.com';
 const attempts = new Map();
 
@@ -49,6 +50,7 @@ module.exports = async function contact(req, res) {
         from: process.env.RESEND_FROM || 'Portfolio <onboarding@resend.dev>',
         to: [inbox], reply_to: email,
         subject: 'Portfolio inquiry from ' + name,
+        html: contactEmail({name, email, message}),
         text: name + ' <' + email + '>\n\n' + message
       })
     });
