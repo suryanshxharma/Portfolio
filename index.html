@@ -570,9 +570,6 @@
   <div class="glow-orb orb-2" aria-hidden="true"></div>
   <div class="glow-orb orb-3" aria-hidden="true"></div>
 
-  <!-- WebGL 3D Interactive Canvas Layer (Pro Mode) -->
-  <canvas id="pro-3d-canvas" class="pro-3d-canvas" aria-hidden="true"></canvas>
-
   <!-- GTA Scroll Background Artwork Cross-Fader -->
   <div id="gta-scroll-bg" class="gta-scroll-bg-container" aria-hidden="true">
     <div class="gta-scroll-slide slide-hero active" data-art="/pics/gta_slide_1.webp" data-bg-section="hero"></div>
@@ -712,6 +709,7 @@
       <div class="mode-tools"><button type="button" class="btn btn-outline btn-enter-gta" id="btn-enter-gta" title="Play the arcade intro with sound">
             <span>Enter GTA Experience</span>
           </button><button id="choose-mode">Choose interface</button> <button id="replay-intro">Play arcade intro</button> <button id="arcade-audio" aria-pressed="false">Arcade sound off</button><span id="missions" role="status"></span></div>
+      <canvas id="pro-3d-canvas" class="pro-3d-canvas" aria-hidden="true"></canvas>
       <!-- Pro Mode Live Generative Telemetry HUD (Hidden in GTA Mode) -->
       <div class="pro-glyph-hud" id="pro-glyph-hud">
         <span class="pro-glyph-dot"></span>
@@ -2587,6 +2585,7 @@
   <script src="/src/data/evidence.js"></script>
   <script src="/src/data/pages.js"></script>
   <script src="/src/core/router.js"></script>
+  <script src="/src/core/rose.js"></script>
   <script src="/script.js"></script>
 </body>
 

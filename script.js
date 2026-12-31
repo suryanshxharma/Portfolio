@@ -2474,36 +2474,24 @@ function initProjectCardMiniDemos() {
 /* ==========================================================================
    TASK 1: PRO MODE INTERACTIVE 3D NEURAL PARTICLE WEBGL ENGINE
    ========================================================================== */
-let pro3DState = {
-  active: false,
-  renderer: null,
-  scene: null,
-  camera: null,
-  points: null,
-  lines: null,
-  coreMesh: null,
-  mouse: { x: 0, y: 0, targetX: 0, targetY: 0 },
-  reqId: null
+const pro3DState = {
+  active:false, formation:0, reqId:null, mouse:{x:0,y:0,targetX:0,targetY:0}
 };
 
 function initPro3DWebGL() {
   const canvas = document.getElementById('pro-3d-canvas');
   if (!canvas) return;
   setupGlyphRoseScene(canvas);
-  new IntersectionObserver(updatePro3DRunningState).observe(document.getElementById('hero'));
+  new IntersectionObserver(updatePro3DRunningState, {threshold:[0,.25,.5]}).observe(canvas);
   document.addEventListener('visibilitychange', updatePro3DRunningState);
 }
 
 function triggerProFormationSequence() {
-  if (pro3DState) {
-    pro3DState.formation = 0;
-    pro3DState.forming = true;
-    pro3DState.startTime = performance.now();
-    pro3DState.lastPluckBucket = -1;
-  }
-  document.documentElement.classList.remove('pro-forming');
-  void document.documentElement.offsetWidth;
-  document.documentElement.classList.add('pro-forming');
+  pro3DState.formation = 0;
+  pro3DState.startTime = performance.now();
+  pro3DState.pausedAt = null;
+  pro3DState.lastPluckBucket = 0;
+  if (pro3DState.active && !pro3DState.reqId) animatePro3D();
   if (proAudioState.enabled) {
     startProSoundscape();
   }
@@ -2610,219 +2598,40 @@ function playProPluck(freq, level, pan = 0, delay = 0) {
 }
 
 function setupGlyphRoseScene(canvas) {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  const state = pro3DState;
+  state.canvas = canvas;
+  state.reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  state.stage = document.getElementById('pro-glyph-stage');
+  state.counter = document.getElementById('pro-glyph-counter');
+  state.fn = document.getElementById('pro-glyph-fn');
+  state.hud = document.getElementById('pro-glyph-hud');
 
-  const GLYPHS = '0123456789abcdef#*@+.:=%~';
-  const GOLDEN = Math.PI * (3 - Math.sqrt(5));
-  const points = [];
-  const driftParticles = [];
-
-  // 1. Stem (grow_stem) - bottom y=1.15 up to calyx y=-0.22
-  const stemSteps = 52;
-  const stemRing = 7;
-  for (let i = 0; i < stemSteps; i++) {
-    const tNorm = i / (stemSteps - 1);
-    const y = 1.15 - tNorm * 1.37;
-    const bendX = 0.14 * Math.sin(1.4 * y + 0.5);
-    const bendZ = 0.08 * Math.cos(1.1 * y);
-    const radius = 0.036 + 0.018 * Math.sin(tNorm * Math.PI);
-    for (let j = 0; j < stemRing; j++) {
-      const az = (j / stemRing) * Math.PI * 2 + i * 0.25;
-      points.push({
-        type: 'stem',
-        threshold: tNorm * 0.28,
-        x: bendX + radius * Math.cos(az),
-        y,
-        z: bendZ + radius * Math.sin(az),
-        glyph: GLYPHS[(i * 7 + j) % GLYPHS.length],
-        color: j % 2 === 0 ? '#10b981' : '#34d399',
-        size: 10.5,
-        phase: i * 0.2 + j
-      });
-    }
+  function redraw() {
+    if (!state.active) return;
+    cancelAnimationFrame(state.reqId);
+    state.reqId = requestAnimationFrame(animatePro3D);
   }
-
-  // 2. Serrated Leaves (grow_leaves)
-  const leafConfigs = [
-    { baseY: 0.42, dir: -1, tilt: -0.55, yaw: 0.35, len: 0.62, threshStart: 0.26 },
-    { baseY: 0.68, dir: 1, tilt: -0.45, yaw: -0.4, len: 0.56, threshStart: 0.34 }
-  ];
-  leafConfigs.forEach((cfg) => {
-    const rows = 20;
-    const cols = 10;
-    for (let r = 0; r < rows; r++) {
-      const u = r / (rows - 1);
-      const width = 0.22 * Math.sin(Math.pow(u, 0.72) * Math.PI) * (0.85 + 0.15 * Math.sin(u * 26));
-      for (let c = 0; c < cols; c++) {
-        const v = (c / (cols - 1)) * 2 - 1;
-        const lx = cfg.dir * u * cfg.len;
-        const ly = cfg.baseY + u * cfg.tilt * 0.45 + 0.08 * Math.sin(u * Math.PI) + Math.abs(v) * 0.03;
-        const lz = v * width + cfg.yaw * u * 0.25;
-        points.push({
-          type: 'leaf',
-          threshold: cfg.threshStart + u * 0.2,
-          x: lx + 0.08 * Math.sin(1.4 * cfg.baseY),
-          y: ly,
-          z: lz,
-          glyph: GLYPHS[(r * 5 + c * 3) % GLYPHS.length],
-          color: Math.abs(v) > 0.72 ? '#6ee7b7' : (r % 2 === 0 ? '#10b981' : '#059669'),
-          size: 10,
-          phase: r * 0.3 + c
-        });
-      }
-    }
+  new ResizeObserver(redraw).observe(canvas);
+  state.reduced.addEventListener('change', () => {
+    updatePro3DRunningState();
+    redraw();
   });
-
-  // 3. Sepals (grow_sepals) under the bloom calyx
-  for (let sIdx = 0; sIdx < 5; sIdx++) {
-    const sAngle = (sIdx / 5) * Math.PI * 2 + 0.3;
-    for (let r = 0; r < 8; r++) {
-      const u = r / 7;
-      for (let c = 0; c < 4; c++) {
-        const v = (c / 3) * 2 - 1;
-        const spread = v * 0.22 * (1 - u * 0.85);
-        const rad = 0.08 + u * 0.22;
-        const sy = -0.21 + 0.08 * Math.pow(u, 1.4) + 0.02 * Math.sin(u * Math.PI);
-        points.push({
-          type: 'leaf',
-          threshold: 0.42 + u * 0.08,
-          x: rad * Math.cos(sAngle + spread),
-          y: sy,
-          z: rad * Math.sin(sAngle + spread),
-          glyph: GLYPHS[(sIdx * 5 + r + c) % GLYPHS.length],
-          color: u > 0.6 ? '#6ee7b7' : '#10b981',
-          size: 9.5,
-          phase: sIdx + u
-        });
-      }
-    }
-  }
-
-  // 4. Sculpted Cupped Golden-Angle Spiral Petals (grow_petals)
-  // Dense ASCII shading ramp from dark inner shadow to bright specular rim
-  const SHADE_RAMP = '.:-=+*#%@';
-  const PETALS = 48;
-  for (let p = 0; p < PETALS; p++) {
-    const k = p / (PETALS - 1); // 0 = tight inner bud, 1 = outer open petal
-    const theta0 = p * GOLDEN;
-    const baseR = 0.05 + Math.pow(k, 0.78) * 0.46;
-    const petalHeight = 0.36 - k * 0.08;
-    const flare = 0.18 + Math.pow(k, 1.15) * 0.54;
-    const rows = 11;
-    const cols = 8;
-
-    for (let r = 0; r < rows; r++) {
-      const u = r / (rows - 1); // 0 = base, 1 = curled lip
-      for (let c = 0; c < cols; c++) {
-        const v = (c / (cols - 1)) * 2 - 1; // -1..1 across petal width
-        // Heart/cupped petal width profile
-        const halfArc = (0.36 + k * 0.42) * Math.sin(Math.pow(u, 0.65) * Math.PI * 0.88 + 0.18);
-        const angle = theta0 + v * halfArc;
-
-        // Cupped curvature + outward curl at tip (u > 0.75) + gentle edge ruffle
-        const cup = Math.sin(u * Math.PI * 0.65) * (0.14 + k * 0.12);
-        const lipCurl = u > 0.72 ? Math.pow((u - 0.72) / 0.28, 2) * (0.12 + k * 0.16) : 0;
-        const ruffle = 0.022 * Math.sin(v * Math.PI * 2.5 + k * 5) * u;
-        const rad = baseR * (0.45 + 0.55 * u) + cup + lipCurl + (1 - Math.abs(v)) * 0.03 * u;
-
-        const px = rad * Math.cos(angle);
-        const pz = rad * Math.sin(angle);
-        const py = -0.20 - petalHeight * Math.pow(u, 0.85) + (1 - v * v) * 0.04 * (1 - u) + lipCurl * 0.55 + ruffle;
-
-        // Lighting & shading based on height (u), outer layer (k), and rim
-        const light = Math.min(1, Math.max(0, 0.15 + u * 0.62 + k * 0.22 - (1 - u) * 0.2));
-        const shadeIdx = Math.min(SHADE_RAMP.length - 1, Math.floor(light * SHADE_RAMP.length));
-
-        let color = '#e11d48';
-        if (u > 0.82 && k > 0.35) color = '#fecdd3'; // Bright specular rim
-        else if (u > 0.62) color = '#fda4af';
-        else if (u > 0.35) color = '#fb7185';
-        else if (k < 0.35 || u < 0.22) color = '#881337'; // Deep velvet core
-
-        points.push({
-          type: 'petal',
-          threshold: 0.45 + k * 0.38 + u * 0.06,
-          x: px,
-          y: py,
-          z: pz,
-          glyph: SHADE_RAMP[shadeIdx],
-          color,
-          size: 8.6 + light * 2.4,
-          phase: p * 0.4 + u * 2
-        });
-      }
-    }
-  }
-
-  // 4. Ambient Drift Particles (engine/particles.py > drift)
-  for (let i = 0; i < 65; i++) {
-    driftParticles.push({
-      x: (Math.random() - 0.5) * 1.4,
-      y: -0.9 + Math.random() * 2.0,
-      z: (Math.random() - 0.5) * 1.0,
-      vy: 0.002 + Math.random() * 0.004,
-      vx: (Math.random() - 0.5) * 0.003,
-      glyph: GLYPHS[i % GLYPHS.length],
-      color: i % 4 === 0 ? '#34d399' : '#fb7185',
-      alpha: 0.2 + Math.random() * 0.5,
-      size: 9 + Math.random() * 4
-    });
-  }
-
-  // 5. Subtle Background Glyph Matrix Columns
-  const bgColumns = [];
-  for (let i = 0; i < 26; i++) {
-    bgColumns.push({
-      xPct: (i + 0.5) / 26,
-      yPct: Math.random(),
-      speed: 0.04 + Math.random() * 0.06,
-      glyph: GLYPHS[(i * 3) % GLYPHS.length],
-      color: i % 3 === 0 ? '#fb7185' : '#10b981'
-    });
-  }
-
-  pro3DState = {
-    active: false,
-    ctx,
-    canvas,
-    points,
-    driftParticles,
-    bgColumns,
-    formation: 0,
-    forming: true,
-    startTime: performance.now(),
-    lastPluckBucket: -1,
-    mouse: { x: 0, y: 0, targetX: 0, targetY: 0 },
-    scrollPct: 0,
-    smoothScroll: 0,
-    reqId: null,
-    dpr: Math.min(window.devicePixelRatio || 1, innerWidth < 780 ? 1 : 1.5)
-  };
-
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, innerWidth < 780 ? 1 : 1.5);
-    pro3DState.dpr = dpr;
-    canvas.width = window.innerWidth * dpr;
-    canvas.height = window.innerHeight * dpr;
-    canvas.style.width = `${window.innerWidth}px`;
-    canvas.style.height = `${window.innerHeight}px`;
-    if (pro3DState.active && matchMedia('(prefers-reduced-motion: reduce)').matches) animatePro3D();
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  window.addEventListener('mousemove', (e) => {
-    const halfX = window.innerWidth / 2;
-    const halfY = window.innerHeight / 2;
-    pro3DState.mouse.targetX = (e.clientX - halfX) / halfX;
-    pro3DState.mouse.targetY = (e.clientY - halfY) / halfY;
+  canvas.addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    state.rose = null;
+    canvas.classList.add('rose-still');
+    redraw();
   });
-
-  window.addEventListener('scroll', () => {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    pro3DState.scrollPct = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-  }, { passive: true });
+  canvas.addEventListener('webglcontextrestored', () => {
+    state.rose = createGlyphRose(canvas);
+    canvas.classList.toggle('rose-still', !state.rose);
+    redraw();
+  });
+  window.addEventListener('pointermove', e => {
+    if (!state.active || state.reduced.matches || e.pointerType === 'touch') return;
+    state.mouse.targetX = e.clientX / innerWidth * 2 - 1;
+    state.mouse.targetY = e.clientY / innerHeight * 2 - 1;
+  }, {passive:true});
 
   const replayBtn = document.getElementById('pro-glyph-replay');
   if (replayBtn) {
@@ -2862,230 +2671,87 @@ function setupGlyphRoseScene(canvas) {
   updatePro3DRunningState();
 }
 
+const bloomDuration = 8800;
+
 function updatePro3DRunningState() {
-  const currentMode = document.documentElement.getAttribute('data-mode') || 'arcade';
-  const running = currentMode === 'pro' && pro3DState.ctx && !document.hidden &&
-    !document.body.classList.contains('v2-view-open') && document.getElementById('hero').getBoundingClientRect().bottom > 0;
-  if (running && !pro3DState.active) {
-    pro3DState.active = true;
-    if (pro3DState.formation < 0.05) {
-      pro3DState.startTime = performance.now();
-      pro3DState.forming = true;
+  const state = pro3DState;
+  if (!state.canvas) return;
+  const rect = state.canvas.getBoundingClientRect();
+  const visible = Math.min(rect.bottom,innerHeight)-Math.max(rect.top,0);
+  const running = visible > 0 && document.documentElement.dataset.mode === 'pro' && !document.hidden &&
+    !document.body.classList.contains('v2-view-open');
+  // Wait until the emerging stem is visible on stacked phone layouts.
+  if (running && !state.active && !state.formation && !state.reduced.matches &&
+      innerWidth <= 960 && visible < rect.height * .5) return;
+  if (running === state.active) return;
+  state.active = running;
+  if (running) {
+    if (state.rose === undefined) {
+      state.rose = createGlyphRose(state.canvas);
+      state.canvas.classList.toggle('rose-still', !state.rose);
     }
+    const now = performance.now();
+    state.startTime = state.pausedAt ? state.startTime + now - state.pausedAt : now;
+    state.pausedAt = null;
     animatePro3D();
-  } else if (!running && pro3DState.active) {
-    pro3DState.active = false;
-    if (pro3DState.reqId) {
-      cancelAnimationFrame(pro3DState.reqId);
-      pro3DState.reqId = null;
-    }
+  } else {
+    state.pausedAt = performance.now();
+    cancelAnimationFrame(state.reqId);
+    state.reqId = null;
   }
 }
 
 function animatePro3D() {
-  if (!pro3DState.active || !pro3DState.ctx) return;
-
-  const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const nowFrame = performance.now();
-  if (!prefersReduced && nowFrame - (pro3DState.lastFrame || 0) < (innerWidth < 780 ? 40 : 28)) {
-    pro3DState.reqId = requestAnimationFrame(animatePro3D);
-    return;
+  const state = pro3DState;
+  if (!state.active) return;
+  const {canvas, rose, mouse} = state;
+  const still = state.reduced.matches || !rose;
+  if (state.still && !still) {
+    state.startTime = performance.now() - bloomDuration;
+    state.lastPluckBucket = 8;
   }
-  pro3DState.lastFrame = nowFrame;
-  if (prefersReduced) {
-    pro3DState.forming = false;
-    pro3DState.formation = 1;
-  }
-
-  const { ctx, canvas, points, driftParticles, mouse, dpr } = pro3DState;
-  const w = canvas.width / dpr;
-  const h = canvas.height / dpr;
   const now = performance.now();
-
-  // Advance formation sequence (0 -> 1 over ~4.2 seconds)
-  if (pro3DState.forming) {
-    const elapsed = (now - pro3DState.startTime) / 4200;
-    pro3DState.formation = Math.min(1, elapsed);
-    const bucket = Math.floor(pro3DState.formation * 8);
-    if (bucket !== pro3DState.lastPluckBucket && bucket > 0) {
-      pro3DState.lastPluckBucket = bucket;
-      playProPluck(bloomNotes[bucket - 1], .066, .36 * Math.sin(bucket * 2.4));
-    }
-    if (pro3DState.formation >= 1) {
-      pro3DState.forming = false;
-    }
+  state.reqId = still ? null : requestAnimationFrame(animatePro3D);
+  if (!still && now - state.lastFrame < (innerWidth < 780 ? 39 : 29)) return;
+  state.lastFrame = now;
+  const f = state.formation = still ? 1 : Math.min(1, (now-state.startTime)/bloomDuration);
+  const bucket = Math.floor(f * 8);
+  if (!still && bucket && bucket !== state.lastPluckBucket) {
+    playProPluck(bloomNotes[bucket-1],.066,.36*Math.sin(bucket*2.4));
+    state.lastPluckBucket = bucket;
   }
-
-  const f = pro3DState.formation;
-  const hudFn = document.getElementById('pro-glyph-fn');
-  const hudStage = document.getElementById('pro-glyph-stage');
-  const hudCounter = document.getElementById('pro-glyph-counter');
-  if (hudFn && hudStage && hudCounter) {
-    const frameNum = Math.round(f * 456);
-    hudCounter.textContent = `${frameNum} / 456`;
-    if (f < 0.28) {
-      hudFn.textContent = 'episodes/rose.py > grow_stem()';
-      hudStage.textContent = 'growing stem';
-    } else if (f < 0.48) {
-      hudFn.textContent = 'episodes/rose.py > grow_leaves()';
-      hudStage.textContent = 'growing leaves';
-    } else if (f < 0.88) {
-      hudFn.textContent = 'episodes/rose.py > grow_petals()';
-      hudStage.textContent = 'forming petals';
-    } else if (pro3DState.smoothScroll > 0.52 && pro3DState.smoothScroll < 0.88) {
-      hudFn.textContent = 'engine/particles.py > drift()';
-      hudStage.textContent = 'releasing glyphs';
-    } else {
-      hudFn.textContent = 'engine/renderer.py > render_frame()';
-      hudStage.textContent = 'blooming • 59k glyphs';
-    }
+  const stage = f < .24 ? 'stem' : f < .405 ? 'leaves' : f < .63 ? 'bud' : f < .98 ? 'opening' : 'bloom';
+  if (stage !== state.hud.dataset.stage || state.still !== still) {
+    state.still = still;
+    state.hud.dataset.stage = stage;
+    const [fn,label] = {
+      stem:['grow_stem','growing stem'], leaves:['grow_leaves','growing leaves'],
+      bud:['grow_petals','forming bud'], opening:['open_petals','unfolding'],
+      bloom:['render_frame',rose ? Math.round(rose.count/1000)+'k glyphs' : 'full bloom']
+    }[stage];
+    state.fn.textContent = 'rose.py > '+fn+'()';
+    state.stage.textContent = label;
+    document.getElementById('pro-glyph-replay').hidden = still;
   }
-
-  // Smooth mouse & scroll interpolation
-  mouse.x += (mouse.targetX - mouse.x) * 0.06;
-  mouse.y += (mouse.targetY - mouse.y) * 0.06;
-  pro3DState.smoothScroll += (pro3DState.scrollPct - pro3DState.smoothScroll) * 0.07;
-
-  const s = pro3DState.smoothScroll;
-  const t = now * 0.001;
-
-  // Clear canvas
-  ctx.save();
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, w, h);
-
-
-  // Position & scale react to viewport + scroll
-  const isDesktop = w >= 960;
-  const heroX = isDesktop ? w * 0.74 : w * 0.5;
-  const scrollX = isDesktop ? w * (0.74 - Math.sin(s * Math.PI) * 0.24) : w * 0.5;
-  const centerX = heroX + (scrollX - heroX) * Math.min(1, s * 3);
-  const centerY = h * (0.52 - Math.sin(s * Math.PI) * 0.04);
-  const scale = Math.min(w, h) * (isDesktop ? 0.34 : 0.29) * (1 - s * 0.12);
-
-  // 3D rotation from time + scroll + mouse
-  const yaw = t * 0.28 + s * Math.PI * 2.2 + mouse.x * 0.45;
-  const pitch = 0.22 + Math.sin(t * 0.5) * 0.05 + mouse.y * 0.25 + s * 0.25;
-  const cosY = Math.cos(yaw);
-  const sinY = Math.sin(yaw);
-  const cosP = Math.cos(pitch);
-  const sinP = Math.sin(pitch);
-
-  // Scroll-driven particle drift factor (peaks around Skills/Services)
-  const driftFactor = s > 0.45 && s < 0.92
-    ? Math.sin(((s - 0.45) / 0.47) * Math.PI) * 0.75
-    : 0;
-
-  // Global backdrop fade when scrolling over dense text sections
-  const baseOpacity = (s < 0.12 ? 0.94 : Math.max(0.36, 0.88 - s * 0.46));
-
-  // Subtle background glyph columns
-  if (pro3DState.bgColumns) {
-    ctx.font = '500 10px "JetBrains Mono", monospace';
-    ctx.textAlign = 'center';
-    for (let i = 0; i < pro3DState.bgColumns.length; i++) {
-      const col = pro3DState.bgColumns[i];
-      const y = ((col.yPct + t * col.speed) % 1) * h;
-      ctx.globalAlpha = 0.055;
-      ctx.fillStyle = col.color;
-      ctx.fillText(col.glyph, col.xPct * w, y);
-    }
+  const progress = Math.round(100*f);
+  if (state.progress !== progress) {
+    state.progress = progress;
+    state.counter.textContent = progress+'%';
+    state.hud.style.setProperty('--growth',progress+'%');
   }
-
-  // Luminous radial aura behind the rose
-  if (f > 0.15) {
-    const aura = ctx.createRadialGradient(centerX, centerY - scale * 0.25, 10, centerX, centerY - scale * 0.25, scale * 1.15);
-    aura.addColorStop(0, `rgba(244, 63, 94, ${(0.16 * baseOpacity * f).toFixed(3)})`);
-    aura.addColorStop(0.55, `rgba(16, 185, 129, ${(0.07 * baseOpacity * f).toFixed(3)})`);
-    aura.addColorStop(1, 'rgba(3, 5, 10, 0)');
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = aura;
-    ctx.fillRect(0, 0, w, h);
+  if (!rose) return;
+  const dpr = Math.min(devicePixelRatio || 1, 1.75);
+  const width = Math.round(canvas.clientWidth*dpr), height = Math.round(canvas.clientHeight*dpr);
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
   }
-
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-
-  // Project and sort points back-to-front occasionally or draw with depth alpha
-  const projected = [];
-  for (let i = 0; i < points.length; i++) {
-    const pt = points[i];
-    if (f < pt.threshold) continue;
-
-    const reveal = Math.min(1, (f - pt.threshold) / 0.08);
-
-    // Gentle living sway + scroll drift on outer petals
-    let x = pt.x + 0.015 * Math.sin(t * 1.4 + pt.y * 2.0);
-    let y = pt.y;
-    let z = pt.z;
-
-    if (driftFactor > 0 && pt.type === 'petal') {
-      const disp = driftFactor * (0.25 + 0.75 * ((i % 7) / 6));
-      x += Math.sin(t * 1.5 + pt.phase) * disp * 0.55;
-      y -= disp * (0.35 + 0.4 * Math.cos(pt.phase));
-      z += Math.cos(t * 1.3 + pt.phase) * disp * 0.45;
-    }
-
-    // Rotate Y then X
-    const rx = x * cosY - z * sinY;
-    const rz0 = x * sinY + z * cosY;
-    const ry = y * cosP - rz0 * sinP;
-    const rz = y * sinP + rz0 * cosP;
-
-    const persp = 2.6 / (2.6 + rz);
-    const sx = centerX + rx * scale * persp;
-    const sy = centerY + ry * scale * persp;
-    const depthAlpha = Math.max(0.18, Math.min(1, (persp - 0.55) * 1.5));
-
-    projected.push({
-      sx,
-      sy,
-      rz,
-      size: pt.size * persp * (0.85 + 0.15 * reveal),
-      alpha: baseOpacity * reveal * depthAlpha,
-      color: pt.color,
-      glyph: pt.glyph
-    });
-  }
-
-  // Sort back to front
-  projected.sort((a, b) => b.rz - a.rz);
-
-  for (let i = 0; i < projected.length; i++) {
-    const p = projected[i];
-    ctx.globalAlpha = p.alpha;
-    ctx.fillStyle = p.color;
-    ctx.font = `600 ${p.size.toFixed(1)}px "JetBrains Mono", monospace`;
-    ctx.fillText(p.glyph, p.sx, p.sy);
-  }
-
-  // Ambient drifting glyphs
-  if (f > 0.35) {
-    for (let i = 0; i < driftParticles.length; i++) {
-      const dp = driftParticles[i];
-      dp.y -= dp.vy * (1 + driftFactor * 2.5);
-      dp.x += dp.vx + Math.sin(t + i) * 0.0012;
-      if (dp.y < -1.2) {
-        dp.y = 0.9;
-        dp.x = (Math.random() - 0.5) * 1.3;
-      }
-      const rx = dp.x * cosY - dp.z * sinY;
-      const rz0 = dp.x * sinY + dp.z * cosY;
-      const persp = 2.6 / (2.6 + rz0);
-      const sx = centerX + rx * scale * persp;
-      const sy = centerY + dp.y * scale * persp;
-
-      ctx.globalAlpha = dp.alpha * baseOpacity * Math.min(1, (f - 0.35) * 2);
-      ctx.fillStyle = dp.color;
-      ctx.font = `500 ${(dp.size * persp).toFixed(1)}px "JetBrains Mono", monospace`;
-      ctx.fillText(dp.glyph, sx, sy);
-    }
-  }
-
-  ctx.restore();
-  if (!prefersReduced) {
-    pro3DState.reqId = requestAnimationFrame(animatePro3D);
-  }
+  mouse.x += (mouse.targetX-mouse.x)*.07;
+  mouse.y += (mouse.targetY-mouse.y)*.07;
+  const t = still ? 0 : (now-state.startTime)/1000;
+  const yaw = .22 + (still ? 0 : .22*Math.sin(.46*t)+mouse.x*.32);
+  const pitch = .38 + (still ? 0 : .025*Math.sin(.61*t)+mouse.y*.082);
+  rose.draw(f,t,yaw,pitch);
 }
 
 /* ==========================================================================

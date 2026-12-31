@@ -7,7 +7,7 @@ import vm from 'node:vm';
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 test('1. All JS files parse without syntax errors', () => {
-  for (const rel of ['src/data/portfolio-data.js', 'src/core/router.js', 'src/data/evidence.js', 'src/data/pages.js', 'script.js']) {
+  for (const rel of ['src/data/portfolio-data.js', 'src/core/router.js', 'src/core/rose.js', 'src/data/evidence.js', 'src/data/pages.js', 'script.js']) {
     const code = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     assert.doesNotThrow(() => new vm.Script(code, { filename: rel }));
   }
