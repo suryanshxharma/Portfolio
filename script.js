@@ -2151,13 +2151,11 @@ function initHybridModeSwitch() {
   const modeIcon = document.getElementById('mode-icon');
   const modeLabel = document.getElementById('mode-label');
 
-  // Check saved mode in localStorage (Portfolio V2 defaults to Professional mode)
-  const savedMode = document.documentElement.dataset.mode;
-  setPortfolioMode(savedMode, false);
+  setPortfolioMode(document.documentElement.dataset.mode);
   const intro = document.getElementById('gta-loading-screen');
   intro.classList.add('hidden');
   const replay = () => {
-    setPortfolioMode('arcade', true, true);
+    setPortfolioMode('arcade', true);
     intro.classList.remove('hidden');
     initGTALoadingScreen();
   };
@@ -2193,7 +2191,7 @@ function toggleHybridMode() {
   setPortfolioMode(newMode);
 }
 
-function setPortfolioMode(mode, remember = true, cinematic = false) {
+function setPortfolioMode(mode, cinematic = false) {
   if (mode === 'arcade') {
     document.querySelectorAll('[data-art]').forEach(el => el.style.backgroundImage = 'url(' + el.dataset.art + ')');
     document.querySelectorAll('[data-src]').forEach(el => el.src = el.dataset.src);
@@ -2210,7 +2208,6 @@ function setPortfolioMode(mode, remember = true, cinematic = false) {
   document.documentElement.setAttribute('data-mode', mode);
   document.getElementById('mode-toggle-btn').setAttribute('aria-label', mode === 'pro' ? 'Arcade' : 'Professional');
   document.dispatchEvent(new Event('portfolio-mode-change'));
-  if (remember) preferences.setItem('portfolio-mode', mode);
 
   if (mode === 'pro') {
     if (modeIcon) modeIcon.textContent = '💼';

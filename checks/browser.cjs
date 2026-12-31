@@ -9,7 +9,11 @@ async function assertDark() {
   assert.equal(await p.getAttribute('html','data-theme'),'dark')
   assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'dark')
 }
+await p.addInitScript(() => localStorage.setItem('portfolio-mode','arcade'))
 await p.goto(base+'/')
+assert.equal(await p.getAttribute('html','data-mode'),'pro')
+assert(!await p.locator('#gta-loading-screen').isVisible())
+assert(await p.evaluate(()=>['radio-player','arcade-intro'].every(id=>document.getElementById(id).paused)))
 await assertDark()
 const click=s=>p.locator(s).first().click(), visible=s=>p.locator(s).first().isVisible(), esc=()=>p.keyboard.press('Escape')
 await p.emulateMedia({reducedMotion:'reduce'})

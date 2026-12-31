@@ -103,8 +103,7 @@
         getItem(key) { try { return localStorage.getItem(key); } catch { return null; } },
         setItem(key, value) { try { localStorage.setItem(key, value); } catch {} }
       };
-      document.documentElement.dataset.mode = location.pathname === '/arcade' ||
-        (location.pathname === '/' && preferences.getItem('portfolio-mode') === 'arcade') ? 'arcade' : 'pro';
+      document.documentElement.dataset.mode = location.pathname === '/arcade' ? 'arcade' : 'pro';
     })();
   </script>
 </head>
